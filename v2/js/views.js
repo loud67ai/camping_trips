@@ -46,9 +46,34 @@
       'The locked times above were not changed; setup is in the dark either way. If the day runs long, trim a stop (for example an outdoor photo stop or part of the Big Texan stop).');
   }
 
+  function stopDetails(id) {
+    const p = T.places[id], bits = [p.addr];
+    if (p.phone) bits.push(h('a', { href: 'tel:' + p.tel }, p.phone));
+    if (p.hours) bits.push(p.hours);
+    if (p.gas) bits.push(p.gas);
+    if (p.parking) bits.push(p.parking);
+    const out = []; bits.forEach((b, i) => { if (i) out.push(' · '); out.push(b); });
+    return h('span', { class: 's' }, out);
+  }
+
+  // Final destination, complete route with all stops, and one link per stop (same data in both modes).
+  function mapsBlock(day) {
+    const m = WL.dayMapLinks(day), items = [];
+    if (m.final) items.push(h('li', null, h('a', Object.assign({ class: 'btn primary', href: WL.mapsPlace(m.final) }, ext), 'Final destination: ' + T.places[m.final].name), stopDetails(m.final)));
+    m.routes.forEach((r, i, a) => items.push(h('li', null, h('a', Object.assign({ class: 'btn primary', href: r.url }, ext), (a.length > 1 ? `Complete route, part ${i + 1} of ${a.length}: ` : 'Complete route with all stops: ') + r.from + ' → ' + r.to))));
+    m.stops.forEach((id, i) => items.push(h('li', null, h('a', Object.assign({ class: 'btn', href: WL.mapsPlace(id) }, ext), `Stop ${i + 1}: ${m.stopLabel(id)}${T.places[id].name}`), stopDetails(id))));
+    const nodes = [h('h3', null, 'Google Maps links'), day.routeNote ? h('p', { class: 'small' }, day.routeNote) : null, h('ul', { class: 'maplinks' }, items)];
+    if (m.backups.length) {
+      nodes.push(h('h3', null, 'Emergency backup stops'));
+      if (day.backupNote) nodes.push(h('p', { class: 'small' }, day.backupNote));
+      nodes.push(h('ul', { class: 'maplinks' }, m.backups.map(id => h('li', null, h('a', Object.assign({ class: 'btn', href: WL.mapsPlace(id) }, ext), 'Backup: ' + T.places[id].name), stopDetails(id)))));
+    }
+    return nodes;
+  }
+  V.mapsBlock = mapsBlock;
+
   function links(day) {
     const out = [];
-    WL.dayRoutes(day).forEach((r, i, a) => out.push(h('a', Object.assign({ class: 'btn primary', href: r.url }, ext), a.length > 1 ? `Route part ${i + 1}: ${r.from} → ${r.to}` : 'Google Maps route')));
     if (day.camp) out.push(h('a', { class: 'btn', href: 'campground.html?id=' + day.camp }, WL.campOf(day.camp).short + ' campground'));
     out.push(h('a', { class: 'btn', href: 'weather.html?d=' + day.n }, 'Weather'));
     if (day.trails) out.push(h('a', { class: 'btn', href: 'trails.html' }, 'MERUS trails'));
@@ -79,6 +104,7 @@
     else if (day.mapped) n.push(h('p', { class: 'small', html: tok(T.mappedOnly[day.mapped].note) }));
     if (day.after) n.push(h('div', { class: 'note', html: tok(day.after) }));
     if (day.timingCheck) n.push(timingCheck(day));
+    n.push(...mapsBlock(day));
     n.push(links(day));
     if (day.meals) n.push(h('p', { class: 'small' }, h('strong', null, 'Meals: '), `Breakfast — ${day.meals.b}. Lunch — ${day.meals.l}. Dinner — ${day.meals.d}.`));
     if (day.confirm && day.confirm.length) { n.push(h('h3', null, 'Confirm before you go')); n.push(confirmList(day.confirm)); }

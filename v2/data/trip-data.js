@@ -10,10 +10,10 @@ window.TRIP = {
     end: `2027-01-02`,
     mpg: 11,
     fuelPrice: 3.60,
-    tankTacoma: 21.1,
+    tankTacoma: 18.2,
     tankBronco: 20.8,
     southfork: { mi: 17, min: 34 },
-    method: `Method: miles and drive times for Days 1, 4, 5, 7 and 9 are the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Day 2 was re-mapped for the locked plan: each leg is the average of two independent open routers (OSRM and Valhalla, both OpenStreetMap-based, checked Dec 1, 2026), miles rounded to the nearest mile and times to the nearest 5 minutes, with no traffic or towing allowance. Fuel = miles ÷ mpg × price per gallon at ${'$'}3.60/gal and 11 mpg per vehicle. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
+    method: `Method: Day 1 miles and times are Google Maps directions for each leg between the named stops (checked Dec 1, 2026, "usual traffic"; where Google showed a range, the midpoint is used), cross-checked against two open routers (OSRM and Valhalla), which agree within 2 miles on every leg. Day 2 was re-mapped for the locked plan: each leg is the average of OSRM and Valhalla (OpenStreetMap-based, Dec 1, 2026). Days 4, 5, 7 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are rounded to the nearest mile and times to the nearest minute (Day 2: 5 minutes), with no towing allowance. Fuel = miles ÷ mpg × price per gallon at ${'$'}3.60/gal and 11 mpg per vehicle. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
     sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts) and the locked Day 2 plan of Dec 1, 2026. Verification sources are cited beside each fact.`
   },
 
@@ -29,11 +29,15 @@ window.TRIP = {
 
   places: {
     windmill: { name: `Windmill Marathon & Bakery`, addr: `6801 US-41, Evansville, IN 47711` },
-    loves356: { name: `Love's Travel Stop #356`, addr: `1401 S Main St, Sikeston, MO 63801` },
-    lovesStrafford: { name: `Love's Travel Stop`, addr: `400 MO-125, Strafford, MO` },
-    loves403: { name: `Love's Travel Stop #403`, addr: `437071 E 310 Rd, Big Cabin, OK 74332` },
+    sikeston: { name: `Love's Travel Stop #643`, addr: `1401 S Main St, Sikeston, MO 63801`, phone: `(573) 472-6428`, tel: `+15734726428`, ll: `36.854011,-89.583918`, pid: `ChIJAehQ7c9FeIgRKtn338fAuiM`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `RV-friendly parking, RV dump, 67 truck spaces` },
+    willow: { name: `Love's Travel Stop #783`, addr: `1310 E Main St, Willow Springs, MO 65793`, phone: `(417) 469-1170`, tel: `+14174691170`, ll: `36.975173,-91.940557`, pid: `ChIJedd_VqFn0IcR6eIhV0zhLvs`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `RV-friendly parking, RV dump, dog park, 55 truck spaces; US-60/US-63, Industrial Dr exit` },
+    strafford: { name: `Love's Travel Stop #458`, addr: `400 N State Highway 125, Strafford, MO 65757`, phone: `(417) 736-9043`, tel: `+14177369043`, ll: `37.27699,-93.11256`, pid: `ChIJv3D9xxKAxYcRM-mc9ygOcRY`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump, dog park; I-44 Exit 88. RV-friendly parking is not listed on the Love's page — park in the truck/RV area`, rvConfirm: true },
+    flyingj: { name: `Flying J Travel Center #706`, addr: `121 N 129th E Ave, Tulsa, OK 74116 (I-44 Exit 236)`, phone: `(918) 437-5477`, tel: `+19184375477`, hours: `Open 24 hours`, gas: `Unleaded (E15), plus, super`, parking: `75 prime + 55 general parking spaces; RV/trailer lanes not verified`, rvConfirm: true },
     territory: { name: `Territory Route 66 RV Park`, addr: `14144 Old 66 Rd, Hinton, OK 73047` },
-    lovesHinton: { name: `Love's Travel Stop (Hinton)`, addr: `4400 N Broadway St, Hinton, OK 73047` },
+    lovesHinton: { name: `Love's Travel Stop #385 (Hinton)`, addr: `4400 N Broadway Ave, Hinton, OK 73047`, phone: `(405) 542-3836`, tel: `+14055423836`, ll: `35.526555,-98.351492`, pid: `ChIJu9FQFNjQrYcRfdN9CSj0WPY`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump; I-40 Exit 101` },
+    joplin: { name: `Love's Travel Stop #282`, addr: `4013 Highway 43, Joplin, MO 64804 (I-44 Exit 4)`, phone: `(417) 206-0684`, tel: `+14172060684`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `RV-friendly parking, RV dump, 25 truck spaces` },
+    bigcabin: { name: `Love's Travel Stop #727`, addr: `437071 E 310 Rd, Big Cabin, OK 74332 (I-44 Exit 283)`, phone: `(918) 783-5300`, tel: `+19187835300`, hours: `Open 24 hours`, gas: `Unleaded (not itemized on the Love's page)`, parking: `82 truck spaces, 5 back-in RV spaces` },
+    taStrafford: { name: `TA Travel Center #0137`, addr: `225 E Evergreen St, Strafford, MO 65757`, phone: `(417) 736-2161`, tel: `+14177362161`, hours: `Open 24 hours`, gas: `Gasoline sold per fuel-price listing` },
     lucilles: { name: `Lucille's Service Station`, addr: `Hydro, OK` },
     clinton: { name: `Oklahoma Route 66 Museum`, addr: `2229 W Gary Blvd, Clinton, OK 73601` },
     elkcity: { name: `National Route 66 Museum`, addr: `2717 W 3rd St, Elk City, OK 73644` },
@@ -41,34 +45,36 @@ window.TRIP = {
     udrop: { name: `U-Drop Inn / Tower Station`, addr: `105 E 12th St, Shamrock, TX 79079` },
     devilsrope: { name: `Devil's Rope Museum`, addr: `100 Kingsley St, McLean, TX`, phone: `(806) 779-2225`, tel: `+18067792225`, hours: `Tue–Sat 10 AM–4 PM` },
     groom: { name: `Leaning Tower of Texas (Britten water tower)`, addr: `Groom, TX` },
-    loves229: { name: `Love's Travel Stop #229`, addr: `I-40 Exit 96, east of Amarillo, TX` },
+    loves229: { name: `Love's Travel Stop #229`, addr: `9701 I-40, Panhandle, TX 79068 (I-40 Exit 96, east of Amarillo)` },
     cadillac: { name: `Cadillac Ranch`, addr: `13651 I-40 Frontage Rd, Amarillo, TX 79124` },
     bigtexan: { name: `The Big Texan Steak Ranch`, addr: `7701 I-40 Access Rd, Amarillo, TX` },
     unitedAmarillo: { name: `United Supermarkets (Amarillo)`, addr: `4701 S Washington St, Amarillo, TX 79110` },
     unitedCanyon: { name: `United Express + United Supermarkets (Canyon)`, addr: `201 N 23rd St, Canyon, TX` },
-    hackberry: { name: `Hackberry Campground, Palo Duro Canyon State Park`, addr: `Palo Duro Canyon State Park, TX` },
-    lighthouse: { name: `Lighthouse Trailhead, Palo Duro Canyon State Park`, addr: `Palo Duro Canyon State Park, TX` },
-    merus: { name: `MERUS Adventure Park entrance`, addr: `4510 CR 9, Claude, TX 79019`, ll: `34.953799947592124,-101.46784182591728` },
-    merus311: { name: `MERUS Site 311`, addr: `East Rise Camp`, ll: `34.930048974379446,-101.45786800902884` },
+    hackberry: { name: `Hackberry Campground, Palo Duro Canyon State Park`, addr: `11450 Park Road 5, Canyon, TX 79015` },
+    lighthouse: { name: `Lighthouse Trailhead, Palo Duro Canyon State Park`, addr: `11450 Park Road 5, Canyon, TX 79015` },
+    merus: { name: `MERUS Adventure Park entrance`, addr: `4510 CR 9, Claude, TX 79019`, ll: `34.953799947592124,-101.46784182591728`, dirLL: true },
+    merus311: { name: `MERUS Site 311`, addr: `East Rise Camp`, ll: `34.930048974379446,-101.45786800902884`, dirLL: true },
     allsups: { name: `Allsup's #2399`, addr: `225 W 1st St, Claude, TX` },
     loves269: { name: `Love's Travel Stop #269`, addr: `1124 Central Fwy E, Wichita Falls, TX` },
     taTerrell: { name: `TA Travel Center`, addr: `1700 Wilson Rd, Terrell, TX` },
     bigpines: { name: `Big Pines Campground, Tyler State Park`, addr: `789 Park Road 16, Tyler, TX 75706` },
     dauphin: { name: `Dauphin Island Campground`, addr: `109 Bienville Blvd, Dauphin Island, AL 36528` },
-    washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708`, ll: `32.429171,-95.198948` },
-    planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542`, ll: `30.252991,-87.753050` },
+    washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708` },
+    planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542` },
     southfork: { name: `Southfork Ranch`, addr: `Parker, TX` },
     oilmuseum: { name: `East Texas Oil Museum`, addr: `Kilgore, TX` },
-    evansville: { name: `Home, Evansville`, addr: `8650 Manchester Ct, Evansville, IN 47725` }
+    evansville: { name: `Home (Evansville)`, addr: `8650 Manchester Ct, Evansville, IN 47725`, addrOnly: true }
   },
 
   legs: {
-    d1l1: { fuel: true, from: `windmill`, to: `loves356`, mi: 170, min: 187, stop: 25, stopNote: `Fuel, restroom, dog break` },
-    d1l2: { fuel: true, from: `loves356`, to: `lovesStrafford`, mi: 232, min: 219, stop: 25, extraStop: 25, stopNote: `Fuel, restroom, dog break`, extraNote: `Added fuel stop about midway (station not yet chosen)` },
-    d1l3: { fuel: true, from: `lovesStrafford`, to: `loves403`, mi: 136, min: 120, stop: 25, stopNote: `Fuel, restroom, dog break` },
-    d1l4: { from: `loves403`, to: `territory`, mi: 212, min: 185, stop: 0 },
+    d1l1: { fuel: true, from: `windmill`, to: `sikeston`, mi: 170, min: 189, stop: 25, stopNote: `Fuel, restroom, dog break` },
+    d1l2: { fuel: true, from: `sikeston`, to: `willow`, mi: 144, min: 135, stop: 25, stopNote: `Fuel, restroom, dog break` },
+    d1l3: { fuel: true, from: `willow`, to: `strafford`, mi: 87, min: 89, stop: 25, stopNote: `Fuel, packed lunch, dog break` },
+    d1l4: { fuel: true, from: `strafford`, to: `flyingj`, mi: 183, min: 160, stop: 25, stopNote: `Fuel, restroom, dog break` },
+    d1l5: { from: `flyingj`, to: `territory`, mi: 165, min: 149, stop: 0 },
+    d1x: { from: `territory`, to: `lovesHinton`, mi: 3, min: 5, stop: 0, topoff: true },
 
-    d2l1: { from: `territory`, to: `lucilles`, mi: 13, min: 25, stop: 30, stopNote: `Photo + dog walk` },
+    d2l1: { from: `territory`, to: `lucilles`, mi: 12, min: 15, stop: 30, stopNote: `Photo + dog walk` },
     d2l2: { from: `lucilles`, to: `clinton`, mi: 25, min: 30, stop: 60, notBefore: `09:00`, stopNote: `Museum (opens 9:00 AM)` },
     d2l3: { from: `clinton`, to: `elkcity`, mi: 30, min: 35, stop: 0, stopNote: `Drive-through / exterior photo only` },
     d2l4: { from: `elkcity`, to: `sandhills`, mi: 31, min: 35, stop: 0, stopNote: `Photo if open; Texola drive-through on the way` },
@@ -102,26 +108,31 @@ window.TRIP = {
   days: [
     {
       n: 1, date: `2026-12-25`, dow: `Fri`, title: `Evansville, Indiana to Hinton, Oklahoma`, short: `Drive to Hinton`,
-      depart: `05:45`, arrive: `19:16`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`],
+      depart: `05:45`, arrive: `19:27`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`, `d1l5`],
       weather: `hinton`, kind: `drive`,
-      alert: `After-dark arrival. Reach Hinton about {{arrive:1}}, after the {{sunset:1}} sunset and {{dark:1}} darkness. Plan to set up Sites 9 and 10 with lights. The {{mi:d1l2}}-mile Sikeston–Strafford leg is longer than the ~200-mile fuel plan at {{mpg}} mpg, so it includes an added {{extra:d1l2}}-minute fuel stop (station still to be chosen).`,
-      note: `Travel-center stops about every 200 miles: {{mi:d1l1}}, {{mi:d1l2}} (with an added fuel stop), {{mi:d1l3}} and {{mi:d1l4}}-mile legs. Total {{dayMi:1}} miles and about {{dayDrive:1}} driving, plus four fuel stops of {{stop:d1l1}} minutes each (one added), about {{dayElapsed:1}} on the schedule. Live traffic and route choices can change.`,
+      alert: `After-dark arrival. Reach Hinton about {{arrive:1}}, after the {{sunset:1}} sunset and {{dark:1}} darkness. Plan to set up Sites 9 and 10 with lights. Fuel plan: 4 stops, longest leg {{maxLeg:1}} miles. The Tacoma's {{tankTacoma}}-gallon tank at {{mpg}} mpg is {{tacRange}} miles with zero reserve, so do not stretch a leg; if the gauge drops faster than expected (headwind, cold, towing), use a backup stop below.`,
+      note: `Four fuel stops, every leg under 190 miles: {{mi:d1l1}}, {{mi:d1l2}} + {{mi:d1l3}} (Sikeston to Strafford is {{sum:d1l2,d1l3}} miles, split at Willow Springs), {{mi:d1l4}} and {{mi:d1l5}} miles. Total {{dayMi:1}} miles and about {{dayDrive:1}} driving, plus four {{stop:d1l1}}-minute fuel stops, about {{dayElapsed:1}} on the schedule. Live traffic and route choices can change.`,
       rows: [
         { t: `5:00–5:30 AM`, w: `Final packing, dog care, hitch, lights, and tire checks.`, n: `Start both vehicles full; check fuel range and weather.` },
         { t: `5:30 AM`, w: `Meet at Windmill Marathon & Bakery.`, n: `Confirm both tow vehicles and campers are ready; verify early access to the meeting location.` },
         { t: `5:45 AM`, w: `Depart Evansville for Sikeston.`, n: `{{mi:d1l1}} miles / {{dur:d1l1}} via I-57 South.` },
-        { t: `8:52–9:17 AM`, w: `Fuel, restroom, and dog break at {{place:loves356}}, {{addr:loves356}}.`, n: `{{stop:d1l1}}-minute stop; cumulative {{cum:d1l1}} miles.` },
-        { t: `9:17 AM–1:21 PM`, w: `Drive to {{place:lovesStrafford}}, {{addr:lovesStrafford}}, with an added fuel stop about midway.`, n: `{{mi:d1l2}} miles / {{dur:d1l2}} driving plus a {{extra:d1l2}}-minute stop. Choose and verify the midway station before travel.` },
-        { t: `1:21–1:46 PM`, w: `Fuel, restroom, and dog break at Love's in Strafford.`, n: `{{stop:d1l2}}-minute stop; cumulative {{cum:d1l2}} miles.` },
-        { t: `1:46–3:46 PM`, w: `Drive to {{place:loves403}}, {{addr:loves403}}.`, n: `{{mi:d1l3}} miles / about {{dur:d1l3}} via I-44 West.` },
-        { t: `3:46–4:11 PM`, w: `Fuel, restroom, and dog break at Love's #403.`, n: `{{stop:d1l3}}-minute stop; cumulative {{cum:d1l3}} miles.` },
-        { t: `4:11–7:16 PM`, w: `Drive to Territory Route 66 RV Park, Hinton, OK.`, n: `{{mi:d1l4}} miles / about {{dur:d1l4}}; arrive after sunset and darkness.` },
-        { t: `7:16–7:55 PM`, w: `Park, set up, and complete arrival checks in the dark.`, n: `Use the after-hours instructions and site map; arrange safe lighting for backing into Sites 9 and 10.` },
-        { t: `After setup`, w: `Dinner at Cherokee Restaurant, 201 S Walbaum Rd, Calumet, OK, if open.`, n: `Christmas Day hours are unconfirmed; keep a camp meal as a backup.` }
+        { t: `8:54–9:19 AM`, w: `Fuel stop 1: {{place:sikeston}}, {{addr:sikeston}}.`, n: `{{stop:d1l1}}-minute stop; cumulative {{cum:d1l1}} miles.` },
+        { t: `9:19–11:34 AM`, w: `Drive to Willow Springs, MO on US-60 ({{mi:d1l2}} miles).`, n: `About {{dur:d1l2}}.` },
+        { t: `11:34 AM–11:59 AM`, w: `Fuel stop 2: {{place:willow}}, {{addr:willow}}.`, n: `{{stop:d1l2}}-minute stop; cumulative {{cum:d1l2}} miles.` },
+        { t: `11:59 AM–1:28 PM`, w: `Drive to Strafford, MO ({{mi:d1l3}} miles).`, n: `About {{dur:d1l3}} on US-60 West to I-44.` },
+        { t: `1:28–1:53 PM`, w: `Fuel stop 3: {{place:strafford}}, {{addr:strafford}} (I-44 Exit 88). Packed lunch.`, n: `{{stop:d1l3}}-minute stop; cumulative {{cum:d1l3}} miles.` },
+        { t: `1:53–4:33 PM`, w: `Drive to Tulsa, OK ({{mi:d1l4}} miles).`, n: `About {{dur:d1l4}} on I-44 West (includes the Will Rogers Turnpike toll). Longest leg of the day.` },
+        { t: `4:33–4:58 PM`, w: `Fuel stop 4: {{place:flyingj}}, {{addr:flyingj}}.`, n: `{{stop:d1l4}}-minute stop; cumulative {{cum:d1l4}} miles. Fill up completely.` },
+        { t: `4:58–7:27 PM`, w: `Drive to Territory Route 66 RV Park, Hinton, OK ({{mi:d1l5}} miles).`, n: `About {{dur:d1l5}} via I-44 and I-40 West; arrive after sunset and darkness.` },
+        { t: `7:27–8:15 PM`, w: `Park, set up, and complete arrival checks in the dark.`, n: `Use the after-hours instructions and site map; arrange safe lighting for backing into Sites 9 and 10.` },
+        { t: `After setup`, w: `Top off both vehicles at {{place:lovesHinton}}, {{addr:lovesHinton}}.`, n: `About {{path:legs.d1x.mi}} miles from camp; Day 2 assumes full tanks. Then dinner at Cherokee Restaurant, 201 S Walbaum Rd, Calumet, OK, if open (Christmas hours unconfirmed; keep a camp meal as a backup).` }
       ],
-      after: `After dropping the campers at Territory Route 66 RV Park, top off both vehicles at {{gmap:lovesHinton|Love's Travel Stop, 4400 N Broadway St, Hinton, OK 73047}}. Day 2 assumes full tanks; confirm holiday access and the return to camp.`,
-      meals: { b: `Home / snacks`, l: `Packed lunch at a fuel stop`, d: `Cherokee Restaurant if open; camp meal backup` },
-      confirm: [`cherokee`, `territoryHours`, `d1stop`]
+      topoff: `lovesHinton`,
+      routeNote: `Google may offer the I-64 route for the first leg (same time, about 30 miles longer); choose the I-57 South route shown in the leg-by-leg list.`,
+      backups: [`joplin`, `bigcabin`, `taStrafford`],
+      backupNote: `Emergency backups only — not planned stops. If the Tacoma's gauge drops faster than expected, pull into one of these rather than pushing to the next planned stop. Love's #282 Joplin is about 85 miles past Strafford (I-44 Exit 4); Love's #727 Big Cabin is about 135 miles past Strafford and 48 miles before Tulsa (I-44 Exit 283); TA #0137 is at the Strafford exit, next to the planned Love's.`,
+      meals: { b: `Home / snacks`, l: `Packed lunch at the Strafford fuel stop`, d: `Cherokee Restaurant if open; camp meal backup` },
+      confirm: [`cherokee`, `territoryHours`, `d1xmas`, `d1rv`]
     },
     {
       n: 2, date: `2026-12-26`, dow: `Sat`, title: `Hinton to Hackberry Campground, Palo Duro Canyon, via Route 66`, short: `Route 66 to Palo Duro`,
@@ -158,6 +169,7 @@ window.TRIP = {
     {
       n: 3, date: `2026-12-27`, dow: `Sun`, title: `Palo Duro basecamp, Lighthouse Trail, and camp day`, short: `Hike + camp day`,
       depart: ``, arrive: ``, sunset: `5:39 PM`, dark: `6:09 PM`, camp: `hackberry`, legs: [], weather: `palo_duro`, kind: `camp`,
+      stopPlaces: [`lighthouse`],
       note: `No towing or intercity travel is planned; only the short drive to the trailhead and back (park-road mileage is not measured — allow 30 minutes each way). Verify Lighthouse Trail access, conditions, water, and dog rules before leaving camp. Option B swaps the camp day for a MERUS day trip.`,
       rows: [
         { t: `7:00–7:45 AM`, w: `Breakfast at camp and prepare for the hike.`, n: `Water for every person and dog, snacks, sun protection, first aid, waste bags.` },
@@ -212,7 +224,7 @@ window.TRIP = {
     },
     {
       n: 5, date: `2026-12-29`, dow: `Tue`, title: `Move from MERUS to Big Pines Campground, Tyler`, short: `MERUS to Tyler`,
-      depart: `07:15`, arrive: `17:30`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [`d5l1`, `d5l2`, `d5l3`, `d5l4`], weather: `tyler`, kind: `drive`, services: [`washateria`],
+      depart: `07:15`, arrive: `17:30`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [`d5l1`, `d5l2`, `d5l3`, `d5l4`], weather: `tyler`, kind: `drive`, services: [`washateria`], stopPlaces: [`southfork`],
       alert: `Arrival may be around or after the {{sunset:5}} sunset, and after the park office closes. Arrange after-hours entry with Tyler State Park before leaving MERUS.`,
       note: `Tow both campers from MERUS to Big Pines, {{dayMi:5}} miles via Claude, Wichita Falls, and Terrell ({{dayDrive:5}} of mapped driving; about {{dayElapsed:5}} on the schedule). Fuel at the first opportunity in Claude, combine the next fuel stop with lunch in Wichita Falls, and top off at TA Terrell. Southfork Ranch is optional only if well ahead (it adds about {{path:meta.southfork.mi}} miles / {{path:meta.southfork.min}} minutes plus the photo stop and is not in the totals). Laundry is nearby at the Washateria — see Day 6.`,
       rows: [
@@ -233,7 +245,7 @@ window.TRIP = {
     },
     {
       n: 6, date: `2026-12-30`, dow: `Wed`, title: `Big Pines basecamp and East Texas Oil Museum`, short: `Oil Museum + laundry`,
-      depart: ``, arrive: ``, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [], weather: `tyler`, kind: `camp`, services: [`washateria`],
+      depart: ``, arrive: ``, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [], weather: `tyler`, kind: `camp`, services: [`washateria`], stopPlaces: [`oilmuseum`, `washateria`],
       note: `No camper relocation is planned. Visit the East Texas Oil Museum in Kilgore, return to Big Pines for lunch and a relaxed afternoon, then prepare for the long New Year's Eve drive. This is the day to do laundry at the {{svc:washateria|Washateria}} (about {{dist:washateria}} miles from Big Pines).`,
       rows: [
         { t: `7:30–8:30 AM`, w: `Breakfast at Big Pines Campground.`, n: `Use camp supplies; keep the morning easy after Day 5.` },
@@ -274,7 +286,7 @@ window.TRIP = {
     },
     {
       n: 8, date: `2027-01-01`, dow: `Fri`, title: `Dauphin Island basecamp, fort, beach walks, and Airbnb scouting`, short: `Island day`,
-      depart: ``, arrive: ``, sunset: `5:05 PM`, dark: `5:35 PM`, camp: `dauphin`, legs: [], weather: `dauphin_island`, kind: `camp`, services: [`planesudz`],
+      depart: ``, arrive: ``, sunset: `5:05 PM`, dark: `5:35 PM`, camp: `dauphin`, legs: [], weather: `dauphin_island`, kind: `camp`, services: [`planesudz`], stopPlaces: [`planesudz`],
       note: `Keep the campers at the campground while the group tours one nearby fort, walks the beach, eats seafood, and scouts the island for a future Airbnb. Choose Fort Gaines or Fort Morgan based on ferry, holiday hours, weather, parking, and dog logistics. The Mobile Bay Ferry takes about 40 minutes and, per one secondary source, does not run on New Year's Day — confirm before planning Fort Morgan. Laundry option: {{svc:planesudz|Plane Sudz}} in Gulf Shores is across the bay (see its card for the route).`,
       rows: [
         { t: `7:00–8:00 AM`, w: `Breakfast at the campground and dog walk.`, n: `Pack water, beach gear, sunscreen, towels, waste bags, and a small cooler.` },
@@ -447,7 +459,8 @@ window.TRIP = {
   confirm: [
     { id: `cherokee`, text: `Cherokee Restaurant Christmas Day hours (published hours conflict between sources).` },
     { id: `territoryHours`, text: `Territory RV Park office/after-hours instructions for Christmas Day.` },
-    { id: `d1stop`, text: `Choose and verify the added midway fuel station on the Sikeston–Strafford leg.` },
+    { id: `d1xmas`, text: `Christmas Day operation of the Day 1 fuel stops (Sikeston, Willow Springs, Strafford, Tulsa, Hinton). Each operator lists the store as open 24 hours, but none states a Christmas Day schedule; backups are Joplin, Big Cabin, and TA #0137.` },
+    { id: `d1rv`, text: `Trailer lanes/parking at Strafford (Love's page lists no RV-friendly parking) and at Flying J Tulsa (RV/trailer lanes not listed).` },
     { id: `clintonFee`, text: `Clinton museum admission: Oklahoma Historical Society lists $10 adult; the City of Clinton page lists $7. Winter hours Tue–Sat 9–5 are consistent.` },
     { id: `unitedHours`, text: `United Supermarkets Amarillo Dec 26 holiday hours (regular hours listed 7 AM–11 PM). Also Route 66 museum / Canyon store holiday hours.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:15–6:30 PM arrival.` },

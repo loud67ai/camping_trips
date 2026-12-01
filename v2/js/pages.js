@@ -93,7 +93,7 @@
         const s = WL.dayStats(d);
         return h('section', { class: 'block' }, h('h2', null, `Day ${d.n} · ${d.short}`),
           s.mi ? h('p', null, `${WL.num(s.mi)} mi · ${WL.fmtDur(s.drive)} mapped · depart ${WL.fmtClock(WL.toMin(d.depart))}, arrive ${WL.arriveText(d)}`) : h('p', { class: 'small' }, 'No towing day; local drives only.'),
-          h('div', { class: 'btnrow' }, WL.dayRoutes(d).map((r, i, a) => h('a', Object.assign({ class: 'btn primary', href: r.url }, ext), a.length > 1 ? `Part ${i + 1}: ${r.from} → ${r.to}` : 'Google Maps route')), h('a', { class: 'btn', href: 'day.html?d=' + d.n }, 'Day plan')),
+          ...V.mapsBlock(d), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'day.html?d=' + d.n }, 'Day plan')),
           d.legs && d.legs.length ? V.legsList(d.legs) : null);
       }));
     },

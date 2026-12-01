@@ -109,25 +109,52 @@
   WL.totals = totals;
 
   /* ---------- maps ---------- */
-  const q = p => p.ll || (p.name + ', ' + p.addr);
-  const mapsPlace = id => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q(T.places[id]));
-  const mapsDir = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(q(T.places[a])) + '&destination=' + encodeURIComponent(q(T.places[b])) + '&travelmode=driving';
-  function dayRoutes(day) {
+  const clean = s => s.replace(/\s*\([^)]*\)/g, '');
+  const text = p => p.addrOnly ? clean(p.addr) : clean(p.name) + ', ' + clean(p.addr);
+  // Place links: verified coordinates + Google place id (Love's), or name + address text.
+  const mapsPlace = id => {
+    const p = T.places[id];
+    const base = 'https://www.google.com/maps/search/?api=1&query=';
+    if (p.pid) return base + encodeURIComponent(p.ll) + '&query_place_id=' + encodeURIComponent(p.pid);
+    return base + encodeURIComponent(p.dirLL ? p.ll : text(p));
+  };
+  // Directions use name + address text so every stop is kept as a named waypoint (MERUS keeps its entrance coordinates).
+  const dq = p => (p.ll && p.dirLL) ? p.ll : text(p);
+  const q = p => p.ll || text(p);
+  const mapsDir = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dq(T.places[a])) + '&destination=' + encodeURIComponent(dq(T.places[b])) + '&travelmode=driving';
+  function dayPoints(day) {
     const pts = []; (day.legs || []).forEach((id, i) => { const l = T.legs[id]; if (!i) pts.push(l.from); pts.push(l.to); });
     if (!pts.length && day.mapped) { const m = T.mappedOnly[day.mapped]; pts.push(m.from, m.to); }
+    return pts;
+  }
+  function dayRoutes(day) {
+    const pts = dayPoints(day);
     if (pts.length < 2) return [];
     const out = []; let i = 0;
     while (i < pts.length - 1) {
-      const j = Math.min(i + 10, pts.length - 1); const seg = pts.slice(i, j + 1);
-      const u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(q(T.places[seg[0]])) + '&destination=' + encodeURIComponent(q(T.places[seg[seg.length - 1]])) +
-        (seg.length > 2 ? '&waypoints=' + seg.slice(1, -1).map(p => encodeURIComponent(q(T.places[p]))).join('%7C') : '') + '&travelmode=driving';
+      const j = Math.min(i + 8, pts.length - 1); const seg = pts.slice(i, j + 1);
+      const u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dq(T.places[seg[0]])) + '&destination=' + encodeURIComponent(dq(T.places[seg[seg.length - 1]])) +
+        (seg.length > 2 ? '&waypoints=' + seg.slice(1, -1).map(p => encodeURIComponent(dq(T.places[p]))).join('%7C') : '') + '&travelmode=driving';
       out.push({ url: u, from: T.places[seg[0]].name, to: T.places[seg[seg.length - 1]].name });
       i = j;
     }
     return out;
   }
+  // Every day: (a) final destination, (b) complete route with all stops, (c) one link per stop.
+  function dayMapLinks(day) {
+    const pts = dayPoints(day);
+    const finalId = pts.length ? pts[pts.length - 1] : (T.campgrounds.find(c => c.id === day.camp) || {}).place;
+    const stopIds = pts.slice(1, -1).concat(day.topoff ? [day.topoff] : [], day.stopPlaces || []);
+    const seen = new Set(); const stops = [];
+    stopIds.forEach(id => { if (!seen.has(id) && id !== finalId) { seen.add(id); stops.push(id); } });
+    return {
+      final: finalId, routes: dayRoutes(day), stops,
+      stopLabel: id => (id === day.topoff ? 'Top-off: ' : ''),
+      backups: day.backups || []
+    };
+  }
   const loopUrl = () => 'https://www.google.com/maps/dir/' + ['evansville', 'territory', 'hackberry', 'merus', 'bigpines', 'dauphin', 'evansville'].map(p => encodeURIComponent(p === 'evansville' ? '8650 Manchester Ct, Evansville, IN 47725' : q(T.places[p]))).join('/');
-  Object.assign(WL, { mapsPlace, mapsDir, dayRoutes, loopUrl });
+  Object.assign(WL, { mapsPlace, mapsDir, dayRoutes, dayMapLinks, loopUrl });
 
   /* ---------- {{token}} resolution ---------- */
   function tok(str) {
@@ -157,6 +184,10 @@
         case 'path': { const v = get(a); return v == null ? '' : esc(v); }
         case 'durp': return fmtDur(Number(get(a)));
         case 'mpg': return String(T.meta.mpg);
+        case 'tankTacoma': return String(T.meta.tankTacoma);
+        case 'tacRange': return String(Math.round(T.meta.tankTacoma * T.meta.mpg));
+        case 'maxLeg': return String(Math.max.apply(null, dy().legs.map(id => T.legs[id].mi)));
+        case 'sum': return String(a.split(',').reduce((s, id) => s + T.legs[id].mi, 0));
         case 'price': return money(T.meta.fuelPrice);
         default: return m;
       }
