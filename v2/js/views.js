@@ -65,7 +65,7 @@
     const nodes = [h('h3', null, 'Google Maps links'), day.routeNote ? h('p', { class: 'small' }, day.routeNote) : null, h('ul', { class: 'maplinks' }, items)];
     if (m.backups.length) {
       nodes.push(h('h3', null, 'Emergency backup stops'));
-      if (day.backupNote) nodes.push(h('p', { class: 'small' }, day.backupNote));
+      if (day.backupNote) nodes.push(h('p', { class: 'small', html: tok(day.backupNote) }));
       nodes.push(h('ul', { class: 'maplinks' }, m.backups.map(id => h('li', null, h('a', Object.assign({ class: 'btn', href: WL.mapsPlace(id) }, ext), 'Backup: ' + T.places[id].name), stopDetails(id)))));
     }
     return nodes;
@@ -225,10 +225,10 @@
     nodes.push(h('h3', null, 'Services'));
     nodes.push(h('div', { class: 'grid' }, T.services.map(V.serviceCard)));
     const seen = new Set(), fuel = [];
-    Object.keys(T.legs).forEach(id => { const l = T.legs[id]; if (l.fuel && !seen.has(l.to)) { seen.add(l.to); fuel.push({ p: l.to, id }); } });
+    Object.keys(T.legs).forEach(id => { const l = T.legs[id], p = l.fuelPlace || l.to; if (l.fuel && !seen.has(p)) { seen.add(p); fuel.push({ p, id }); } });
     nodes.push(h('h3', null, 'Planned fuel stops'));
     const dayFor = id => T.days.find(d => (d.legs || []).includes(id)).n;
-    const list = [{ p: 'lovesHinton', n: 1, note: 'Top-off after dropping the campers' }].concat(fuel.map(f => ({ p: f.p, n: dayFor(f.id), note: T.legs[f.id].stopNote })));
+    const list = fuel.map(f => ({ p: f.p, n: dayFor(f.id), note: T.legs[f.id].stopNote }));
     nodes.push(h('ul', { class: 'check' }, list.map(x => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(x.p) }, ext), T.places[x.p].name), ' — ' + T.places[x.p].addr + ' · ', h('a', { href: 'day.html?d=' + x.n }, 'Day ' + x.n), ' · ' + x.note))));
     nodes.push(h('h3', null, 'Groceries'));
     nodes.push(h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))));

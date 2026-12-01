@@ -69,7 +69,7 @@
     let mi = 0, drive = 0, stops = 0;
     if (day.mapped) { const m = T.mappedOnly[day.mapped]; mi = m.mi; drive = m.min; }
     else (day.legs || []).forEach(id => { const l = T.legs[id]; mi += l.mi; drive += l.min; stops += (l.stop || 0) + (l.extraStop || 0); });
-    const elapsed = day.depart && day.arrive ? toMin(day.arrive) - toMin(day.depart) : null;
+    const elapsed = day.depart && (day.elapsedEnd || day.arrive) ? toMin(day.elapsedEnd || day.arrive) - toMin(day.depart) : null;
     return { mi, drive, stops, elapsed };
   }
 
@@ -187,6 +187,7 @@
         case 'tankTacoma': return String(T.meta.tankTacoma);
         case 'tacRange': return String(Math.round(T.meta.tankTacoma * T.meta.mpg));
         case 'maxLeg': return String(Math.max.apply(null, dy().legs.map(id => T.legs[id].mi)));
+        case 'reserveMi': return String(Math.round(T.meta.tankTacoma * T.meta.mpg) - Math.max.apply(null, dy().legs.map(id => T.legs[id].mi)));
         case 'sum': return String(a.split(',').reduce((s, id) => s + T.legs[id].mi, 0));
         case 'price': return money(T.meta.fuelPrice);
         default: return m;
