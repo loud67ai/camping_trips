@@ -34,8 +34,6 @@ window.TRIP = {
     bigcabin: { name: `Love's Travel Stop #727`, addr: `437071 E 310 Rd, Big Cabin, OK 74332 (I-44 Exit 283)`, phone: `(918) 783-5300`, tel: `+19187835300`, ll: `36.568104,-95.218264`, pid: `ChIJOawQh0PTt4cRhOCUgqO8nys`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `82 truck spaces plus 5 back-in RV spaces` },
     okc: { name: `Love's Travel Stop #205`, addr: `12225 N I-35, Oklahoma City, OK 73131 (I-35 Exit 137)`, phone: `(405) 478-5766`, tel: `+14054785766`, ll: `35.594066,-97.436685`, pid: `ChIJzeFe1wAisocRtbiE-FyEZ0o`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `Only 18 truck spaces; no RV-friendly parking listed`, rvConfirm: true },
     territory: { name: `Territory Route 66 RV Park`, addr: `14144 Old 66 Rd, Hinton, OK 73047` },
-    cherokee: { name: `Cherokee Restaurant`, addr: `201 S Walbaum Rd, Calumet, OK 73014`, phone: `(405) 884-2508`, tel: `+14058842508`, hours: `Posted 6 AM–10 PM (Fri–Sat 11 PM); Christmas Day not confirmed` },
-    cherokeeFuel: { name: `Cherokee Travel Plaza`, addr: `505 S Walbaum Rd, Calumet, OK 73014`, phone: `(405) 884-5585`, tel: `+14058845585`, hours: `Open 24 hours`, gas: `Phillips 66 gasoline (Google); next to the restaurant`, parking: `Dinner stop is without the campers` },
     strafford: { name: `Love's Travel Stop #458`, addr: `400 N State Highway 125, Strafford, MO 65757 (I-44 Exit 88)`, phone: `(417) 736-9043`, tel: `+14177369043`, ll: `37.27699,-93.11256`, pid: `ChIJv3D9xxKAxYcRM-mc9ygOcRY`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump, dog park` },
     taStrafford: { name: `TA Travel Center #0137`, addr: `225 E Evergreen St, Strafford, MO 65757`, phone: `(417) 736-2161`, tel: `+14177362161`, hours: `Open 24 hours`, gas: `Gasoline sold per fuel-price listing` },
     lucilles: { name: `Lucille's Service Station`, addr: `Hydro, OK` },
@@ -71,9 +69,7 @@ window.TRIP = {
     d1l2: { fuel: true, from: `pilot`, to: `oasis`, mi: 169, min: 153, stop: 25, stopNote: `Fuel, packed lunch, dog break` },
     d1l3: { fuel: true, from: `oasis`, to: `bigcabin`, mi: 193, min: 168, stop: 25, stopNote: `Fuel, restroom, dog break` },
     d1l4: { fuel: true, from: `bigcabin`, to: `okc`, mi: 149, min: 135, stop: 25, stopNote: `Fuel, restroom, dog break` },
-    d1l5: { from: `okc`, to: `territory`, mi: 63, min: 65, stop: 45, stopNote: `Drop the campers and set up in the dark` },
-    d1l6: { fuel: true, fuelPlace: `cherokeeFuel`, from: `territory`, to: `cherokee`, mi: 9, min: 12, stop: 75, stopNote: `Dinner and fuel top-off (campers stay at camp)` },
-    d1l7: { from: `cherokee`, to: `territory`, mi: 9, min: 12, stop: 0 },
+    d1l5: { from: `okc`, to: `territory`, mi: 63, min: 65, stop: 0 },
     d1b1: { from: `oasis`, to: `strafford`, mi: 57, min: 53, stop: 0, backup: true },
     d1b2: { from: `strafford`, to: `bigcabin`, mi: 136, min: 121, stop: 0, backup: true },
 
@@ -111,10 +107,10 @@ window.TRIP = {
   days: [
     {
       n: 1, date: `2026-12-25`, dow: `Fri`, title: `Evansville, Indiana to Hinton, Oklahoma`, short: `Drive to Hinton`,
-      depart: `05:45`, arrive: `18:20`, elapsedEnd: `20:44`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`, `d1l5`, `d1l6`, `d1l7`],
-      weather: `hinton`, kind: `drive`, stopPlaces: [`cherokeeFuel`],
+      depart: `05:45`, arrive: `18:20`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`, `d1l5`],
+      weather: `hinton`, kind: `drive`,
       alert: `After-dark arrival. Reach Hinton about {{arrive:1}}, after the {{sunset:1}} sunset and {{dark:1}} darkness; set up Sites 9 and 10 with lights. Fuel plan: 4 stops, longest leg {{maxLeg:1}} miles (Oasis to Love's #727). The Tacoma's {{tankTacoma}}-gallon tank at {{mpg}} mpg is {{tacRange}} miles with zero reserve, which leaves only about {{reserveMi:1}} miles on that leg. If the gauge drops faster than expected (headwind, cold, towing), top off at the Strafford backup (Love's #458, {{mi:d1b1}} miles past Oasis) instead of pushing on.`,
-      note: `Four fuel stops: {{mi:d1l1}}, {{mi:d1l2}}, {{mi:d1l3}} and {{mi:d1l4}} miles apart, then {{mi:d1l5}} miles to camp. Drop the campers, set up, then drive {{mi:d1l6}} miles to Cherokee for dinner and top off both vehicles at the Cherokee Travel Plaza next door so Day 2 starts full, and return {{mi:d1l7}} miles. Total {{dayMi:1}} miles including the {{sum:d1l6,d1l7}}-mile dinner round trip; {{dayDrive:1}} driving, about {{dayElapsed:1}} on the schedule to the return. Live traffic and route choices can change.`,
+      note: `Four fuel stops: {{mi:d1l1}}, {{mi:d1l2}}, {{mi:d1l3}} and {{mi:d1l4}} miles apart, then {{mi:d1l5}} miles to camp. Total {{dayMi:1}} miles; {{dayDrive:1}} driving, about {{dayElapsed:1}} from departure to arrival including the four fuel stops. The dinner stop and the evening fuel top-off are still to be chosen (Cherokee is closed). Live traffic and route choices can change.`,
       rows: [
         { t: `5:00–5:30 AM`, w: `Final packing, dog care, hitch, lights, and tire checks.`, n: `Start both vehicles full; check fuel range and weather.` },
         { t: `5:30 AM`, w: `Meet at Windmill Marathon & Bakery.`, n: `Confirm both tow vehicles and campers are ready; verify early access to the meeting location.` },
@@ -128,15 +124,14 @@ window.TRIP = {
         { t: `4:50–5:15 PM`, w: `Fuel stop 4: {{place:okc}}, {{addr:okc}}.`, n: `{{stop:d1l4}}-minute stop; cumulative {{cum:d1l4}} miles. Small lot, so use the fuel island and keep it short.` },
         { t: `5:15–6:20 PM`, w: `Drive to Territory Route 66 RV Park, Hinton, OK ({{mi:d1l5}} miles).`, n: `About {{dur:d1l5}} via I-40 West; arrive after sunset and darkness.` },
         { t: `6:20–7:05 PM`, w: `Drop the campers and set up Sites 9 and 10 in the dark.`, n: `Use the after-hours instructions and site map; arrange safe lighting for backing in.` },
-        { t: `7:05–7:17 PM`, w: `Drive to Cherokee Restaurant, 201 S Walbaum Rd, Calumet, OK ({{mi:d1l6}} miles).`, n: `About {{dur:d1l6}} without the campers.` },
-        { t: `7:17–8:32 PM`, w: `Dinner at Cherokee Restaurant, then top off both vehicles at {{place:cherokeeFuel}}, {{addr:cherokeeFuel}}.`, n: `About {{stop:d1l6}} minutes. Plaza is open 24 hours; restaurant Christmas hours are unconfirmed, so keep a camp meal as the backup and still top off.` },
-        { t: `8:32–8:44 PM`, w: `Drive back to Territory Route 66 RV Park ({{mi:d1l7}} miles).`, n: `Day 2 starts with both vehicles full.` }
+        { t: `After setup`, w: `Dinner stop: to be chosen.`, n: `Cherokee Restaurant is closed. Keep a camp meal as the backup.` },
+        { t: `Before bed`, w: `Top off both vehicles: station to be chosen (at the dinner stop or near camp).`, n: `Day 2 starts with both vehicles full; the Love's #205 stop is the last planned fuel today.` }
       ],
       routeNote: `The route starts at the Windmill meeting point. Google may offer a different road for the longest leg; keep to I-44 West.`,
       backups: [`strafford`, `taStrafford`],
       backupNote: `Emergency backups only, not planned stops, for the {{maxLeg:1}}-mile Oasis to Big Cabin leg. Love's #458 at I-44 Exit 88 is {{mi:d1b1}} miles past Oasis and leaves {{mi:d1b2}} miles to Big Cabin; TA #0137 is at the same exit.`,
-      meals: { b: `Home / snacks`, l: `Packed lunch at the Oasis fuel stop`, d: `Cherokee Restaurant if open; camp meal backup` },
-      confirm: [`cherokee`, `territoryHours`, `d1xmas`, `d1rv`]
+      meals: { b: `Home / snacks`, l: `Packed lunch at the Oasis fuel stop`, d: `To be chosen (Cherokee is closed); camp meal backup` },
+      confirm: [`d1dinner`, `territoryHours`, `d1xmas`, `d1rv`]
     },
     {
       n: 2, date: `2026-12-26`, dow: `Sat`, title: `Hinton to Hackberry Campground, Palo Duro Canyon, via Route 66`, short: `Route 66 to Palo Duro`,
@@ -146,7 +141,7 @@ window.TRIP = {
       alert: `Setup will be in the dark. Arrival at Hackberry is planned for about {{arrive:2}}; sunset is {{sunset:2}} and darkness {{dark:2}}. Plan lights for Sites 015 and 017. There is no Big Texan outing after arrival.`,
       note: `Locked plan (Dec 1, 2026): depart {{depart:2}} (breakfast and break camp 5:30–7:00). Clinton museum only; Elk City is a drive-through / exterior photo. U-Drop Inn Cafe is closed Dec 24–Jan 3, so Shamrock is exterior photos only and lunch is packed. Cadillac Ranch is kept. Dogs stay in the cars during the indoor museum stop. The Big Texan is a late lunch on the way through Amarillo, and groceries are at United Supermarkets in Amarillo (not Canyon). Mapped legs total {{dayMi:2}} miles / {{dayDrive:2}} driving.`,
       rows: [
-        { t: `5:30–7:00 AM`, w: `Breakfast, break camp, hitch, and checks at Territory Route 66 RV Park, Hinton. Depart 7:00 AM.`, n: `Start with both vehicles fueled from Day 1.` },
+        { t: `5:30–7:00 AM`, w: `Breakfast, break camp, hitch, and checks at Territory Route 66 RV Park, Hinton. Depart 7:00 AM.`, n: `Both vehicles should be full from the Day 1 evening top-off.` },
         { t: `7:15–7:45 AM`, w: `{{place:lucilles}}, Hydro: photo + dog walk (30 min).`, n: `Historic photo stop; not a fuel stop. About {{mi:d2l1}} miles from camp.` },
         { t: `7:45–9:00 AM`, w: `Drive to Clinton ({{mi:d2l2}} miles), arriving about 8:15 AM; the rest is slack / buffer.`, n: `The museum does not open until 9:00 AM, so the early start buys buffer rather than a full extra hour of sightseeing.` },
         { t: `9:00–10:00 AM`, w: `{{place:clinton}}, {{addr:clinton}}.`, n: `Winter hours Tue–Sat 9 AM–5 PM. Adult admission is ${'$'}10 per the Oklahoma Historical Society (the City of Clinton page still lists ${'$'}7) — confirm at the door. Dogs stay in the cars.` },
@@ -461,9 +456,9 @@ window.TRIP = {
   ],
 
   confirm: [
-    { id: `cherokee`, text: `Cherokee Restaurant Christmas Day hours (published hours conflict between sources).` },
+    { id: `d1dinner`, text: `Day 1 dinner stop and the evening fuel top-off are not chosen yet (Cherokee Restaurant is closed on Christmas). Pick a stop that is open Dec 25 and sells gasoline, or fuel separately, so Day 2 starts with full tanks.` },
     { id: `territoryHours`, text: `Territory RV Park office/after-hours instructions for Christmas Day.` },
-    { id: `d1xmas`, text: `Christmas Day operation of the Day 1 stops: Pilot #1225, Oasis Travel Plaza, Love's #727 and #205, and Cherokee Travel Plaza. Pilot and Love's pages list them open 24 hours and Google lists the Plaza open 24 hours; Oasis is on an Apple Maps listing only. None states a Christmas schedule. Backups: Love's #458 and TA #0137 at Strafford.` },
+    { id: `d1xmas`, text: `Christmas Day operation of the Day 1 stops: Pilot #1225, Oasis Travel Plaza, and Love's #727 and #205. Pilot and Love's pages list them open 24 hours; Oasis is on an Apple Maps listing only. None states a Christmas schedule. Backups: Love's #458 and TA #0137 at Strafford.` },
     { id: `d1rv`, text: `Trailer parking at Oasis (independent stop, unverified) and Love's #205 Oklahoma City (18 truck spaces, no RV parking listed); Pilot #1225 lists no RV lanes. Also the 193-mile Oasis to Love's #727 leg leaves only about 7 miles of Tacoma range.` },
     { id: `clintonFee`, text: `Clinton museum admission: Oklahoma Historical Society lists $10 adult; the City of Clinton page lists $7. Winter hours Tue–Sat 9–5 are consistent.` },
     { id: `unitedHours`, text: `United Supermarkets Amarillo Dec 26 holiday hours (regular hours listed 7 AM–11 PM). Also Route 66 museum / Canyon store holiday hours.` },
