@@ -117,6 +117,7 @@
   const mapsPlace = id => {
     const p = T.places[id];
     const base = 'https://www.google.com/maps/search/?api=1&query=';
+    if (p.mapq) return base + encodeURIComponent(p.mapq);
     if (p.pid) return base + encodeURIComponent(p.ll) + '&query_place_id=' + encodeURIComponent(p.pid);
     return base + encodeURIComponent(p.dirLL ? p.ll : text(p));
   };

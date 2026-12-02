@@ -14,7 +14,7 @@ window.TRIP = {
     tankBronco: 20.8,
     southfork: { mi: 17, min: 34 },
     d2fuel: { mi: 178.6 },
-    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 plan, routed with Valhalla (OpenStreetMap-based): 752.2 miles, 12 hr 06 min driving, 2 hr 05 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Days 4, 5, 7 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel = miles ÷ mpg × price per gallon at ${'$'}3.60/gal and 11 mpg per vehicle. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
+    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 Option B plan, routed with Valhalla (OpenStreetMap-based): six legs adding to 718.0 miles, 11 hr 06 min driving, 2 hr 25 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Days 4, 5, 7 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel = miles ÷ mpg × price per gallon at ${'$'}3.60/gal and 11 mpg per vehicle. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
     sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts) and the Day 1 and Day 2 drive plans and meal planning of Dec 2, 2026. Verification sources are cited beside each fact.`
   },
 
@@ -29,14 +29,14 @@ window.TRIP = {
   },
 
   places: {
-    windmill: { name: `Windmill Marathon & Bakery`, addr: `6801 US-41, Evansville, IN 47711` },
-    sikeston: { name: `Love's Travel Stop #643`, addr: `1401 S Main St, Sikeston, MO 63801`, phone: `(573) 472-6428`, tel: `+15734726428`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `67 truck spaces; RV-friendly parking and RV dump` },
-    willow: { name: `Love's Travel Stop #783`, addr: `1310 E Main St, Willow Springs, MO 65793 (US-60/63, Industrial Dr exit)`, phone: `(417) 469-1170`, tel: `+14174691170`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `55 truck spaces; RV-friendly parking, dog park` },
+    windmill: { name: `Windmill Marathon & Bakery`, addr: `6801 US-41, Evansville, IN 47711`, phone: `(812) 626-0057`, tel: `+18126260057` },
+    pilot: { name: `Pilot Travel Center #1225`, addr: `9810 Perrin Rd, Mascoutah, IL 62258 (I-64 Exit 23)`, phone: `(618) 566-2021`, tel: `+16185662021`, hours: `Open 24 hours`, gas: `Gasoline and diesel`, parking: `Truck parking; RV lanes not listed` },
+    rolla: { name: `Love's Travel Stop #341`, addr: `3500 Hy Point Ind. Park Dr, Rolla, MO (I-44 Exit 189)`, phone: `(573) 426-5683`, tel: `+15734265683`, mapq: `Love's Travel Stop, Rolla, MO 37.981593,-91.71933`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `89 truck spaces, RV dump, dog park` },
     strafford: { name: `Love's Travel Stop #458`, addr: `400 N State Highway 125, Strafford, MO 65757 (I-44 Exit 88)`, phone: `(417) 736-9043`, tel: `+14177369043`, ll: `37.27699,-93.11256`, pid: `ChIJv3D9xxKAxYcRM-mc9ygOcRY`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump, dog park` },
-    tulsa: { name: `Flying J Travel Center #706`, addr: `121 N 129th E Ave, Tulsa, OK 74116 (I-44 Exit 236)`, phone: `(918) 437-5477`, tel: `+19184375477`, hours: `Open 24 hours`, gas: `Gasoline and diesel`, parking: `Listed as RV friendly` },
-    dennys: { name: `Denny's`, addr: `121 N 129th E Ave, Tulsa, OK 74116 (next to Flying J #706)`, phone: `(918) 437-5800`, tel: `+19184375800`, hours: `Open 24 hours; Denny's says its restaurants are open 365 days a year, including Christmas Day` },
+    bigcabin: { name: `Love's Travel Stop #727`, addr: `437071 E 310 Rd, Big Cabin, OK 74332 (I-44 Exit 283)`, phone: `(918) 783-5300`, tel: `+19187835300`, ll: `36.568104,-95.218264`, pid: `ChIJOawQh0PTt4cRhOCUgqO8nys`, hours: `Store open 24 hours`, gas: `Unleaded, midgrade, premium`, parking: `82 truck spaces plus 5 back-in RV spaces` },
+    stroud: { name: `Love's Travel Stop #169`, addr: `Mile 178, Turner Turnpike, Stroud, OK 74079 (I-44 Exit Mile 178, westbound only)`, phone: `(918) 968-2208`, tel: `+19189682208`, mapq: `Love's Travel Stop Stroud Oklahoma`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `159 truck spaces, 4 RV parking spots, RV hookup, dog park` },
     territory: { name: `Territory Route 66 RV Park`, addr: `14144 Old 66 Rd, Hinton, OK 73047` },
-    hintonLoves: { name: `Love's Travel Stop #385`, addr: `4400 N Broadway, Hinton, OK 73047 (I-40 Exit 101)`, phone: `(405) 542-3836`, tel: `+14055423836`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump` },
+    hintonLoves: { name: `Love's Travel Stop #385`, addr: `4400 N Broadway St, Hinton, OK 73047 (I-40 Exit 101)`, phone: `(405) 542-3836`, tel: `+14055423836`, hours: `Open 24 hours (Apple Maps listing)`, gas: `Unleaded, midgrade, premium`, parking: `90 truck spaces, RV dump` },
     lucilles: { name: `Lucille's Service Station`, addr: `3004 US Route 66, Hydro, OK 73048` },
     clinton: { name: `Oklahoma Route 66 Museum`, addr: `2229 W Gary Blvd, Clinton, OK 73601`, phone: `(580) 323-7866`, tel: `+15803237866` },
     elkcity: { name: `National Route 66 Museum`, addr: `2717 W 3rd St, Elk City, OK 73644`, phone: `(580) 225-3542`, tel: `+15802253542` },
@@ -67,11 +67,12 @@ window.TRIP = {
   },
 
   legs: {
-    d1l1: { fuel: true, from: `windmill`, to: `sikeston`, mi: 169.3, min: 177, stop: 20, stopNote: `Fuel` },
-    d1l2: { fuel: true, from: `sikeston`, to: `willow`, mi: 146.5, min: 143, stop: 40, stopNote: `Fuel + picnic lunch out, dogs out` },
-    d1l3: { fuel: true, from: `willow`, to: `strafford`, mi: 87.6, min: 90, stop: 20, stopNote: `Fuel` },
-    d1l4: { fuel: true, from: `strafford`, to: `tulsa`, mi: 183.1, min: 165, stop: 45, stopNote: `Fuel + dinner at Denny's` },
-    d1l5: { from: `tulsa`, to: `territory`, mi: 165.7, min: 151, stop: 0 },
+    d1l1: { fuel: true, from: `windmill`, to: `pilot`, mi: 142.4, min: 131, stop: 20, stopNote: `Fuel` },
+    d1l2: { fuel: true, from: `pilot`, to: `rolla`, mi: 125.1, min: 118, stop: 20, stopNote: `Fuel` },
+    d1l3: { fuel: true, from: `rolla`, to: `strafford`, mi: 101.4, min: 93, stop: 40, stopNote: `Fuel + picnic lunch out, dogs out` },
+    d1l4: { fuel: true, from: `strafford`, to: `bigcabin`, mi: 136.4, min: 126, stop: 20, stopNote: `Fuel` },
+    d1l5: { fuel: true, from: `bigcabin`, to: `stroud`, mi: 105.3, min: 99, stop: 45, stopNote: `Fuel + dinner` },
+    d1l6: { from: `stroud`, to: `territory`, mi: 107.4, min: 99, stop: 0 },
 
     d2l1: { from: `territory`, to: `lucilles`, mi: 7.6, min: 13, stop: 10, stopNote: `Photo and read the signs; no dog stop` },
     d2l2: { from: `lucilles`, to: `clinton`, mi: 28.7, min: 35, wait: 2, stop: 45, notBefore: `09:00`, stopNote: `Museum; arrive about 8:58, opens 9:00 (2-minute wait); dogs stay in the cars` },
@@ -107,34 +108,36 @@ window.TRIP = {
   days: [
     {
       n: 1, date: `2026-12-25`, dow: `Fri`, title: `Evansville, Indiana to Hinton, Oklahoma`, short: `Drive to Hinton`,
-      depart: `05:45`, arrive: `19:56`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`, `d1l5`],
-      weather: `hinton`, kind: `drive`, topoff: `hintonLoves`, stopPlaces: [`dennys`],
-      alert: `After-dark arrival. Reach Hinton about {{arrive:1}}, well after the {{sunset:1}} sunset and {{dark:1}} darkness. Top off at Love's #385 in Hinton (about 10 minutes), then set up Sites 9 and 10 in the dark with lights. Longest fuel leg is {{maxLeg:1}} miles (Strafford to Tulsa); the Tacoma's {{tankTacoma}}-gallon tank at {{mpg}} mpg is {{tacRange}} miles with zero reserve, so that leg leaves about {{reserveMi:1}} miles.`,
-      note: `Final Day 1 plan (Dec 2, 2026), Valhalla-routed. Four fuel stops: Love's Sikeston, Love's Willow Springs, Love's Strafford and Flying J Tulsa, then {{mi:d1l5}} miles to camp. Total {{dayMi:1}} miles; {{dayDrive:1}} driving plus {{dayStops:1}} of stops, {{depart:1}} to {{arrive:1}}. Lunch is a picnic at Willow Springs and dinner is Denny's next to Flying J Tulsa, so there is no meal to make at camp. Live traffic and route choices can change.`,
+      depart: `05:45`, arrive: `19:16`, sunset: `5:24 PM`, dark: `5:54 PM`, camp: `territory`, legs: [`d1l1`, `d1l2`, `d1l3`, `d1l4`, `d1l5`, `d1l6`],
+      weather: `hinton`, kind: `drive`, topoff: `hintonLoves`,
+      alert: `After-dark arrival. Reach Hinton about {{arrive:1}}, well after the {{sunset:1}} sunset and {{dark:1}} darkness. Top off at Love's #385 in Hinton (about 10 minutes), then set up Sites 9 and 10 in the dark with lights. Longest fuel leg is {{maxLeg:1}} miles (Windmill to Mascoutah); the Tacoma's {{tankTacoma}}-gallon tank at {{mpg}} mpg is {{tacRange}} miles with zero reserve, so that leg leaves about {{reserveMi:1}} miles.`,
+      note: `Final Day 1 plan, Option B (Dec 2, 2026), the shortest route, Valhalla-routed (Google Maps shows 714 mi / 10 hr 51 min for it). Five fuel stops: Pilot Mascoutah, Love's Rolla, Love's Strafford, Love's Big Cabin and Love's Stroud, then {{mi:d1l6}} miles to camp. Total {{dayMi:1}} miles; {{dayDrive:1}} driving plus {{dayStops:1}} of stops, {{depart:1}} to {{arrive:1}}. Lunch is a picnic at Strafford and dinner is at Love's Stroud, so there is no meal to make at camp. Live traffic and route choices can change.`,
       rows: [
         { t: `5:00–5:30 AM`, w: `Final packing, dog care, hitch, lights, and tire checks.`, n: `Start both vehicles full; check fuel range and weather.` },
-        { t: `5:30 AM`, w: `Meet at {{place:windmill}}, {{addr:windmill}}.`, n: `Breakfast: Windmill doughnuts (see Meals). Confirm both tow vehicles and campers are ready.` },
-        { t: `5:45 AM`, w: `Depart Evansville for Sikeston, MO.`, n: `{{mi:d1l1}} miles / {{dur:d1l1}}.` },
-        { t: `8:42–9:02 AM`, w: `Fuel stop 1: {{place:sikeston}}, {{addr:sikeston}}.`, n: `{{stop:d1l1}}-minute fuel stop; cumulative {{cum:d1l1}} miles.` },
-        { t: `9:02–11:25 AM`, w: `Drive to Willow Springs, MO ({{mi:d1l2}} miles).`, n: `About {{dur:d1l2}}.` },
-        { t: `11:25 AM–12:05 PM`, w: `Fuel stop 2: {{place:willow}}, {{addr:willow}}. Fuel plus picnic lunch.`, n: `{{stop:d1l2}} minutes; cumulative {{cum:d1l2}} miles. Get the picnic out here; dogs out.` },
-        { t: `12:05–1:35 PM`, w: `Drive to Strafford, MO ({{mi:d1l3}} miles).`, n: `About {{dur:d1l3}}.` },
-        { t: `1:35–1:55 PM`, w: `Fuel stop 3: {{place:strafford}}, {{addr:strafford}}.`, n: `{{stop:d1l3}}-minute fuel stop; cumulative {{cum:d1l3}} miles.` },
-        { t: `1:55–4:40 PM`, w: `Drive to Tulsa, OK ({{mi:d1l4}} miles).`, n: `About {{dur:d1l4}}. Longest leg of the day.` },
-        { t: `4:40–5:25 PM`, w: `Fuel stop 4 and dinner: {{place:tulsa}}, {{addr:tulsa}}, plus {{place:dennys}}.`, n: `{{stop:d1l4}} minutes for fuel and dinner; cumulative {{cum:d1l4}} miles. Denny's {{path:places.dennys.phone}}.` },
-        { t: `5:25–7:56 PM`, w: `Drive to Territory Route 66 RV Park, Hinton, OK ({{mi:d1l5}} miles).`, n: `About {{dur:d1l5}}; arrive after sunset and darkness. Sites 9 and 10.` },
-        { t: `7:56 PM`, w: `Arrive at Territory Route 66 RV Park, Hinton, OK. Total {{dayMi:1}} miles.`, n: `Use the after-hours instructions and site map.` },
-        { t: `After arrival`, w: `Top off both vehicles at {{place:hintonLoves}}, {{addr:hintonLoves}}.`, n: `About 10 minutes, so Day 2 starts full.` },
+        { t: `5:30 AM`, w: `Meet at {{place:windmill}}, {{addr:windmill}}, {{path:places.windmill.phone}}.`, n: `Breakfast: Windmill doughnuts (see Meals). Confirm both tow vehicles and campers are ready.` },
+        { t: `5:45 AM`, w: `Depart Evansville for Mascoutah, IL.`, n: `{{mi:d1l1}} miles / {{dur:d1l1}} via I-64 West.` },
+        { t: `7:56–8:16 AM`, w: `Fuel stop 1: {{place:pilot}}, {{addr:pilot}}, {{path:places.pilot.phone}}.`, n: `{{stop:d1l1}}-minute fuel stop; cumulative {{cum:d1l1}} miles.` },
+        { t: `8:16–10:14 AM`, w: `Drive to Rolla, MO ({{mi:d1l2}} miles).`, n: `About {{dur:d1l2}} on I-44 West through St. Louis.` },
+        { t: `10:14–10:34 AM`, w: `Fuel stop 2: {{place:rolla}}, {{addr:rolla}}, {{path:places.rolla.phone}}.`, n: `{{stop:d1l2}}-minute fuel stop; cumulative {{cum:d1l2}} miles. Dog park.` },
+        { t: `10:34 AM–12:07 PM`, w: `Drive to Strafford, MO ({{mi:d1l3}} miles).`, n: `About {{dur:d1l3}}.` },
+        { t: `12:07–12:47 PM`, w: `Fuel stop 3 and picnic lunch: {{place:strafford}}, {{addr:strafford}}, {{path:places.strafford.phone}}.`, n: `{{stop:d1l3}} minutes for fuel plus picnic lunch, dogs out; cumulative {{cum:d1l3}} miles. Open 24 hours, dog park, RV dump, 90 truck spaces.` },
+        { t: `12:47–2:53 PM`, w: `Drive to Big Cabin, OK ({{mi:d1l4}} miles).`, n: `About {{dur:d1l4}} on I-44 West through Joplin.` },
+        { t: `2:53–3:13 PM`, w: `Fuel stop 4: {{place:bigcabin}}, {{addr:bigcabin}}, {{path:places.bigcabin.phone}}.`, n: `{{stop:d1l4}}-minute fuel stop; cumulative {{cum:d1l4}} miles. 82 truck spaces.` },
+        { t: `3:13–4:52 PM`, w: `Drive to Stroud, OK ({{mi:d1l5}} miles).`, n: `About {{dur:d1l5}} via Tulsa.` },
+        { t: `4:52–5:37 PM`, w: `Fuel stop 5 and dinner: {{place:stroud}}, {{addr:stroud}}, {{path:places.stroud.phone}}.`, n: `{{stop:d1l5}} minutes for fuel plus dinner; cumulative {{cum:d1l5}} miles. McDonald's, Godfather's Pizza and Love's Fresh Kitchen on site; dog park.` },
+        { t: `5:37–7:16 PM`, w: `Drive to Territory Route 66 RV Park, Hinton, OK ({{mi:d1l6}} miles).`, n: `About {{dur:d1l6}} via I-44 and I-40 West; arrive after sunset and darkness. Sites 9 and 10.` },
+        { t: `7:16 PM`, w: `Arrive at Territory Route 66 RV Park, Hinton, OK, {{path:campgrounds.territory.phone}}. Total {{dayMi:1}} miles.`, n: `Use the after-hours instructions and site map.` },
+        { t: `After arrival`, w: `Top off both vehicles at {{place:hintonLoves}}, {{addr:hintonLoves}}.`, n: `About 10 minutes, so Day 2 starts full. The station is about 1.9 miles (about 5 minutes) from the RV park.` },
         { t: `After the top-off`, w: `Camp setup in the dark at Sites 9 and 10.`, n: `Arrange safe lighting for backing in.` }
       ],
-      routeNote: `The route starts at the Windmill meeting point. Google may offer a different road; follow I-64 West, then US-60/63 and I-44 West as planned. The map links go to the verified station addresses (see the confirm list).`,
-      meals: { b: `Windmill doughnuts at the 5:30 AM meet`, l: `Picnic lunch, out at the Willow Springs stop (11:25 AM–12:05 PM)`, d: `Denny's next to Flying J Tulsa, 4:40–5:25 PM; no meal at camp on arrival` },
+      routeNote: `Route: I-64 West, then I-44 West through St. Louis, Rolla, Springfield, Joplin, Big Cabin, Tulsa and Stroud, then I-40 West to Hinton. This is the shortest route. Google may offer a different road; keep to it.`,
+      meals: { b: `Windmill doughnuts at the 5:30 AM meet`, l: `Picnic lunch, out at the Strafford stop (12:07–12:47 PM)`, d: `Love's Stroud, 4:52–5:37 PM; no meal at camp on arrival` },
       mealNotes: [
         `Breakfast: Windmill doughnuts at the 5:30 AM meet at Windmill Marathon & Bakery. The bakery bakes through the early morning with fresh doughnuts ready by 6 a.m., and the gas station/store is open 24 hours. For a 5:45 AM departure the doughnuts may need to be bought ahead (Dec 24). This is a note only: the bakery's Christmas Day hours are not confirmed.`,
-        `Lunch: picnic lunch, get the picnic stuff out at the Willow Springs stop, 11:25 AM–12:05 PM (40 minutes total, fuel plus picnic, dogs out).`,
-        `Dinner: Denny's next to Flying J Tulsa, 4:40–5:25 PM, 45 minutes total (fuel plus dinner). 121 N 129th E Ave, Tulsa, OK 74116, (918) 437-5800, open 24 hours; Denny's says its restaurants are open every day of the year including Christmas Day. This is the Day 1 dinner, so there is no meal to make at camp on arrival.`
+        `Lunch: picnic lunch, get the picnic stuff out at the Strafford stop, 12:07–12:47 PM (40 minutes total, fuel plus picnic, dogs out).`,
+        `Dinner: Love's #169, Stroud, 4:52–5:37 PM, 45 minutes total (fuel plus dinner). Mile 178, Turner Turnpike, Stroud, OK 74079, (918) 968-2208. Food on site: McDonald's, Godfather's Pizza and Love's Fresh Kitchen. This is the Day 1 dinner, so there is no meal to make at camp on arrival.`
       ],
-      confirm: [`d1windmill`, `d1addr`, `d1xmas`, `d1range`, `territoryHours`]
+      confirm: [`d1windmill`, `d1addr`, `d1xmas`, `d1stroud`, `territoryHours`]
     },
     {
       n: 2, date: `2026-12-26`, dow: `Sat`, title: `Hinton to Hackberry Campground, Palo Duro Canyon, via Route 66`, short: `Route 66 to Palo Duro`,
@@ -466,9 +469,9 @@ window.TRIP = {
 
   confirm: [
     { id: `d1windmill`, text: `Windmill doughnuts (Day 1 breakfast): the bakery is listed as baking through the early morning with fresh doughnuts ready by 6 a.m., and the gas station/store open 24 hours. For a 5:45 AM departure the doughnuts may need to be bought ahead (Dec 24). Christmas Day bakery hours are not confirmed.` },
-    { id: `d1addr`, text: `Day 1 stop addresses: the Dec 2 plan names "Love's #356, 1150 E Malone Ave, Sikeston" and "Love's, 1302 N Broadway, Hinton", but Love's lists #356 in North Baltimore, OH. The Sikeston Love's is #643 at 1401 S Main St and the Hinton Love's is #385 at 4400 N Broadway, so the links use those. The leg miles and times were routed to the plan's addresses; re-check the first and last legs in Google Maps. The meeting point is kept at 6801 US-41 (the plan lists 1006 S Green River Rd).` },
-    { id: `d1xmas`, text: `Christmas Day operation of the Day 1 fuel stops: Love's #643 Sikeston, Love's #783 Willow Springs, Love's #458 Strafford, Flying J #706 Tulsa, and Love's #385 Hinton. Love's and Flying J list them open 24 hours (Apple Maps for #643, #783 and #385); none states a Christmas schedule. Denny's says it is open Christmas Day.` },
-    { id: `d1range`, text: `Tacoma range on the longest Day 1 leg: Strafford to Flying J Tulsa is 183.1 miles against about 200 miles with zero reserve (18.2 gal at 11 mpg), so about 17 miles are left. Fuel cannot be skipped at Strafford.` },
+    { id: `d1addr`, text: `Windmill meeting point: Day 1 uses the Highway 41 Windmill Marathon & Bakery, 6801 US-41, Evansville, IN 47711, (812) 626-0057 (confirmed as an existing listing on Apple Maps and MapQuest). An earlier plan used 1006 S Green River Rd; confirm that the Highway 41 Windmill is the one Aaron means.` },
+    { id: `d1xmas`, text: `Christmas Day operation of the Day 1 fuel stops: Pilot #1225 Mascoutah, Love's #341 Rolla, Love's #458 Strafford, Love's #727 Big Cabin, Love's #169 Stroud, and Love's #385 Hinton. Pilot and Love's list them open 24 hours (Apple Maps for #341, #169 and #385); none states a Christmas schedule. Food on site at Love's Stroud (McDonald's, Godfather's Pizza, Love's Fresh Kitchen) is not confirmed open on Christmas Day, and dinner depends on it.` },
+    { id: `d1stroud`, text: `Love's #169 Stroud is at Mile 178 on the Turner Turnpike with a westbound-only exit. Love's lists 4 RV parking spots plus RV hookup (the plan says 5). Google Maps labels this pin "Love's RV Hookup, 179 Turner Turnpike" at Love's own coordinates, so the Stop 5 link uses a name search that lands on it. The route uses a turnpike here and the toll was not researched. Confirm trailer parking, and that the exit and parking work with both campers.` },
     { id: `territoryHours`, text: `Territory RV Park office/after-hours instructions for Christmas Day.` },
     { id: `clintonFee`, text: `Clinton museum admission: Oklahoma Historical Society lists $10 adult; the City of Clinton page lists $7. Opening at 9 a.m. on Dec 26 was confirmed by Aaron on Dec 2.` },
     { id: `elkCityDec26`, text: `National Route 66 Museum, Elk City: listed open Mon–Sat 9–5 and closed Christmas Eve and Christmas only, so Dec 26 (Saturday) should be open. Adult admission $5 per the city's listing. Not confirmed with the museum.` },
