@@ -123,7 +123,7 @@
       WL.chrome({ title: 'Food & Groceries', eyebrow: 'Meals and stores' });
       const decided = T.days.filter(d => d.mealNotes), toPlan = T.days.filter(d => !d.mealNotes);
       const dayCard = (d, body) => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n} · ${WL.dateLabel(d)}`)), h('p', { class: 'small' }, d.title), body);
-      app.append(block('Meals, Days 1–3', ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) }))))), V.confirmList(['d1windmill', 'd3meals'])),
+      app.append(block('Meals, Days 1–3', ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) }))))), V.confirmList(['d3meals'])),
         block('Meals, Days 4–9: to be planned', h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
           ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `Original outline: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
         block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; Day 4 groceries are at United in Canyon.'), V.confirmList(['unitedHours', 'firewood'])));

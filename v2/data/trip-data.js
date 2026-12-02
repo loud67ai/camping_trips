@@ -353,7 +353,7 @@ window.TRIP = {
         { h: `Arrival and campground notes`, ul: [`Office/check-in windows per the confirmation: 8:00–9:00 AM and 2:00–6:00 PM; hours may vary on Christmas.`, `Bathrooms, showers, and laundry are inside the office building; follow the private access instructions in the confirmation.`, `Ice is $2.50 per bag at the office.`, `Keep dogs leashed outside the campers and pick up after them.`, `Gas fire pits are allowed (confirmed Sep 28, 2026). Burn bans may restrict wood or charcoal fires; ask staff. Fire pits must be on gravel and fully extinguished.`] },
         { h: `Cancellation policy in the confirmation`, ul: [`At least 48 hours before check-in: 90% refund.`, `24–48 hours before check-in: 50% refund.`, `Within 24 hours or after check-in: non-refundable.`], p: [`Verify the current policy with the campground before relying on it. Private booking links, access codes, and Wi-Fi credentials are intentionally not included here.`] }
       ],
-      confirm: [`territoryHours`]
+      confirm: []
     },
     {
       id: `hackberry`, name: `Hackberry Campground, Palo Duro Canyon State Park`, nights: `Dec 26–28 (2 nights)`, dayRef: 2, short: `Palo Duro Canyon, TX`,
@@ -468,11 +468,7 @@ window.TRIP = {
   ],
 
   confirm: [
-    { id: `d1windmill`, text: `Windmill doughnuts (Day 1 breakfast): the bakery is listed as baking through the early morning with fresh doughnuts ready by 6 a.m., and the gas station/store open 24 hours. For a 5:45 AM departure the doughnuts may need to be bought ahead (Dec 24). Christmas Day bakery hours are not confirmed.` },
-    { id: `d1addr`, text: `Windmill meeting point: Day 1 uses the Highway 41 Windmill Marathon & Bakery, 6801 US-41, Evansville, IN 47711, (812) 626-0057 (confirmed as an existing listing on Apple Maps and MapQuest). An earlier plan used 1006 S Green River Rd; confirm that the Highway 41 Windmill is the one Aaron means.` },
     { id: `d1xmas`, text: `Christmas Day operation of the Day 1 fuel stops: Pilot #1225 Mascoutah, Love's #341 Rolla, Love's #458 Strafford, Love's #727 Big Cabin, Love's #169 Stroud, and Love's #385 Hinton. Pilot and Love's list them open 24 hours (Apple Maps for #341, #169 and #385); none states a Christmas schedule. Food on site at Love's Stroud (McDonald's, Godfather's Pizza, Love's Fresh Kitchen) is not confirmed open on Christmas Day, and dinner depends on it.` },
-    { id: `d1stroud`, text: `Love's #169 Stroud is at Mile 178 on the Turner Turnpike with a westbound-only exit. Love's lists 4 RV parking spots plus RV hookup (the plan says 5). Google Maps labels this pin "Love's RV Hookup, 179 Turner Turnpike" at Love's own coordinates, so the Stop 5 link uses a name search that lands on it. The route uses a turnpike here and the toll was not researched. Confirm trailer parking, and that the exit and parking work with both campers.` },
-    { id: `territoryHours`, text: `Territory RV Park office/after-hours instructions for Christmas Day.` },
     { id: `clintonFee`, text: `Clinton museum admission: Oklahoma Historical Society lists $10 adult; the City of Clinton page lists $7. Opening at 9 a.m. on Dec 26 was confirmed by Aaron on Dec 2.` },
     { id: `elkCityDec26`, text: `National Route 66 Museum, Elk City: listed open Mon–Sat 9–5 and closed Christmas Eve and Christmas only, so Dec 26 (Saturday) should be open. Adult admission $5 per the city's listing. Not confirmed with the museum.` },
     { id: `d2hours`, text: `Dec 26 hours for The Big Texan Steak Ranch (planned 3:44 PM arrival) and the Cross of Our Lord are not verified. Hutch's #103 is listed open 24 hours.` },
