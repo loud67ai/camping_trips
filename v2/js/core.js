@@ -97,15 +97,11 @@
   }
   WL.arriveText = arriveText;
 
-  function totals(includeOptionB) {
+  function totals() {
     let mi = 0, drive = 0, elapsed = 0, gallonsBase = 0;
     T.days.forEach(d => {
       const s = dayStats(d); mi += s.mi; drive += s.drive; elapsed += s.elapsed || 0;
     });
-    if (includeOptionB) {
-      const b = T.days[2].optionB; const bs = dayStats({ legs: b.legs, depart: b.depart, arrive: b.arrive });
-      mi += bs.mi; drive += bs.drive; elapsed += bs.elapsed;
-    }
     return { mi: r1(mi), drive, elapsed, gallonsBase };
   }
   WL.totals = totals;

@@ -71,16 +71,15 @@
     return h('div', { class: 'btnrow' }, out);
   }
 
-  function optionBlock(day) {
-    const b = day.optionB;
-    const mk = (bday) => { const s = WL.dayStats(bday); return h('div', { class: 'chips' }, chip(WL.num(s.mi) + ' mi', 'Mapped miles'), chip(WL.fmtDur(s.drive), 'Mapped drive'), chip(WL.fmtDur(s.elapsed), 'Outing window')); };
-    const A = h('div', null, schedule(day.rows));
-    const B = h('div', { hidden: '' }, h('p', null, h('strong', null, b.title)), h('div', { class: 'note', html: tok(b.note) }), mk({ legs: b.legs, depart: b.depart, arrive: b.arrive }), schedule(b.rows), legsList(b.legs));
-    const bA = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'true' }, 'Option A: camp day');
-    const bB = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'false' }, 'Option B: MERUS day trip');
-    const set = showB => { A.hidden = showB; B.hidden = !showB; bA.setAttribute('aria-pressed', String(!showB)); bB.setAttribute('aria-pressed', String(showB)); bA.classList.toggle('primary', !showB); bB.classList.toggle('primary', showB); };
-    bA.addEventListener('click', () => set(false)); bB.addEventListener('click', () => set(true)); set(false);
-    return h('div', null, h('div', { class: 'btnrow', role: 'group', 'aria-label': 'Day 3 plan' }, bA, bB), A, B);
+  // Facts block (e.g. Lighthouse Trail) and grocery list; both render the same data in either mode.
+  function factsBlock(f) {
+    return h('div', null, h('h3', null, f.h), f.source ? h('p', { class: 'small' }, 'Source: ' + f.source) : null,
+      h('ul', { class: 'check' }, f.items.map(i => typeof i === 'string' ? h('li', { html: tok(i) }) : h('li', null, h('span', { class: 'tag confirm' }, 'to confirm'), ' ', i.t))));
+  }
+  function groceriesBlock(g) {
+    return h('div', { id: 'groceries' }, h('h3', null, g.h), h('p', { class: 'small', html: tok(g.note) }),
+      g.groups.map(gr => h('div', null, h('h4', null, gr.h), h('ul', { class: 'check' }, gr.items.map(i => h('li', null, i))))),
+      h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn', href: WL.mapsPlace(g.place) }, ext), 'Open ' + T.places[g.place].name + ' in Google Maps')));
   }
 
   // Meals for one day; Days 1–3 carry a longer note list.
@@ -95,13 +94,15 @@
     const n = [chips(day)];
     if (day.alert) n.push(h('div', { class: 'note alert', html: tok(day.alert) }));
     n.push(h('div', { class: 'note', html: tok(day.note) }));
-    n.push(day.optionB ? optionBlock(day) : schedule(day.rows));
+    n.push(schedule(day.rows));
+    if (day.facts) n.push(factsBlock(day.facts));
     if (day.legs && day.legs.length) { n.push(h('h3', null, 'Leg by leg')); n.push(legsList(day.legs)); }
     else if (day.mapped) n.push(h('p', { class: 'small', html: tok(T.mappedOnly[day.mapped].note) }));
     if (day.after) n.push(h('div', { class: 'note', html: tok(day.after) }));
     n.push(...mapsBlock(day));
     n.push(links(day));
     if (day.meals) n.push(mealsBlock(day));
+    if (day.groceries) n.push(groceriesBlock(day.groceries));
     if (day.confirm && day.confirm.length) { n.push(h('h3', null, 'Confirm before you go')); n.push(confirmList(day.confirm)); }
     return n;
   };
@@ -119,18 +120,15 @@
     const sT = h('input', { type: 'range', min: 6, max: 20, step: 1, value: T.meta.mpg, id: 'mpg-tacoma' });
     const sB = h('input', { type: 'range', min: 6, max: 20, step: 1, value: T.meta.mpg, id: 'mpg-bronco' });
     const oT = h('output', null, String(T.meta.mpg)), oB = h('output', null, String(T.meta.mpg));
-    const cb = h('input', { type: 'checkbox', id: 'opt-b' });
     wrap.append(h('div', { class: 'controls' },
       h('label', null, h('span', null, 'Tacoma mpg ', oT), sT), h('label', null, h('span', null, 'Bronco mpg ', oB), sB),
-      h('label', null, h('span', null, 'Fuel price'), h('span', null, WL.money(price) + ' / gal')),
-      h('label', null, h('span', null, 'Day 3 option'), h('span', null, cb, ' Include Option B (MERUS day trip)'))));
+      h('label', null, h('span', null, 'Fuel price'), h('span', null, WL.money(price) + ' / gal'))));
     const body = h('div');
     wrap.append(body);
     function draw() {
       const mT = Number(sT.value), mB = Number(sB.value); oT.textContent = mT; oB.textContent = mB;
       const rows = T.days.map(d => {
-        let st = WL.dayStats(d);
-        if (d.n === 3 && cb.checked) { const b = d.optionB; st = WL.dayStats({ legs: b.legs, depart: b.depart, arrive: b.arrive }); }
+        const st = WL.dayStats(d);
         return { d, st, local: !st.mi };
       });
       const tot = rows.reduce((a, r) => { a.mi += r.st.mi; a.drive += r.st.drive; a.el += r.st.elapsed || 0; return a; }, { mi: 0, drive: 0, el: 0 });
@@ -148,7 +146,7 @@
         h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, `Total · ${WL.num(tot.mi)} mi`), h('p', null, `Tacoma ${gT.toFixed(1)} gal · ${WL.money(gT * price)}`), h('p', null, `Bronco ${gB.toFixed(1)} gal · ${WL.money(gB * price)}`), h('p', null, h('strong', null, 'Combined ' + WL.money((gT + gB) * price)))));
       body.replaceChildren(tbl, cards, h('p', { class: 'source', html: 'Mapped road legs only; local drives to trailheads, Kilgore and island outings, and off-road miles are not measured. Day 5 excludes the optional Southfork detour. Days 7 and 9 use the itinerary\'s road estimates. Not live holiday traffic. ' + tok(T.meta.method) }));
     }
-    [sT, sB, cb].forEach(e => e.addEventListener('input', draw)); draw();
+    [sT, sB].forEach(e => e.addEventListener('input', draw)); draw();
     return wrap;
   };
 

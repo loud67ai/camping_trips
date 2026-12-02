@@ -87,9 +87,6 @@ window.TRIP = {
     d2l11: { fuel: true, from: `unitedAmarillo`, to: `unitedExpress`, mi: 0, min: 0, stop: 10, stopNote: `Fuel top-off, same lot as United` },
     d2l12: { from: `unitedExpress`, to: `hackberry`, mi: 24.9, min: 40, stop: 0 },
 
-    d3bl1: { from: `hackberry`, to: `merus`, mi: 51, min: 60, stop: 0 },
-    d3bl2: { from: `merus`, to: `hackberry`, mi: 51, min: 60, stop: 0 },
-
     d4l1: { fuel: true, from: `hackberry`, to: `unitedCanyon`, mi: 17, min: 28, stop: 55, stopNote: `Fuel at United Express + groceries` },
     d4l2: { from: `unitedCanyon`, to: `merus`, mi: 43, min: 47, stop: 45, stopNote: `Check-in + site setup` },
 
@@ -178,40 +175,68 @@ window.TRIP = {
       n: 3, date: `2026-12-27`, dow: `Sun`, title: `Palo Duro basecamp, Lighthouse Trail, and camp day`, short: `Hike + camp day`,
       depart: ``, arrive: ``, sunset: `5:39 PM`, dark: `6:09 PM`, camp: `hackberry`, legs: [], weather: `palo_duro`, kind: `camp`,
       stopPlaces: [`lighthouse`],
-      note: `No towing or intercity travel is planned; only the short drive to the trailhead and back (park-road mileage is not measured — allow 30 minutes each way). Verify Lighthouse Trail access, conditions, water, and dog rules before leaving camp. Option B swaps the camp day for a MERUS day trip.`,
+      note: `No towing or intercity travel is planned; only the short drive to the trailhead and back (park-road mileage is not measured — allow 30 minutes each way). Verify Lighthouse Trail access, conditions, water, and dog rules before leaving camp. All three meals are at the campsite.`,
       rows: [
-        { t: `7:00–7:45 AM`, w: `Breakfast at camp and prepare for the hike.`, n: `Water for every person and dog, snacks, sun protection, first aid, waste bags.` },
+        { t: `7:00–7:45 AM`, w: `Breakfast at camp: Aaron Breakfast Sandwiches, coffee or hot cocoa, then prepare for the hike.`, n: `Water for every person and dog, snacks, sun protection, first aid, waste bags.` },
         { t: `7:45–8:15 AM`, w: `Drive to the Lighthouse Trailhead.`, n: `Confirm parking and current trail conditions; keep campers secured.` },
         { t: `8:15–11:30 AM`, w: `Hike the Lighthouse Trail and return to the trailhead.`, n: `Relaxed pace; turn around early for heat, weather, dog, or group concerns.` },
         { t: `11:30 AM–12:00 PM`, w: `Return to camp and cool down.`, n: `Refresh water, clean up gear, check dogs for paw or heat problems.` },
-        { t: `12:00–1:00 PM`, w: `Lunch at the campsite.`, n: `Simple hot lunch; keep food secured.` },
+        { t: `12:00–1:00 PM`, w: `Lunch at the campsite: hot chili in one pot plus grilled cheese sandwiches.`, n: `No sink needed; jug water only for the pot. Keep food secured.` },
         { t: `1:00–3:30 PM`, w: `Hang out at camp and rest.`, n: `Reading, conversation, naps, cards, a low-key camper reset.` },
         { t: `3:30–4:30 PM`, w: `Optional short campground walk and camp setup.`, n: `Refill water, organize gear, and prepare dinner before daylight fades.` },
-        { t: `4:30–6:00 PM`, w: `Dinner preparation and dinner at camp.`, n: `Use a sheltered cooking area if windy or cold.` },
+        { t: `4:30–6:00 PM`, w: `Dinner preparation and dinner at camp: skillet tacos.`, n: `One skillet, eat at the picnic table, easy cleanup with jugs. Use a sheltered cooking area if windy or cold.` },
         { t: `6:00–8:30 PM`, w: `Evening at camp.`, n: `Conversation, cards, quiet music, stargazing if clear.` },
         { t: `8:30–9:00 PM`, w: `Final dog walk, cleanup, and quiet hours.`, n: `Secure food and gear; prepare clothing and water for Day 4.` }
       ],
-      optionB: {
-        title: `Hike, MERUS overlanding, and dinner back at Hackberry`,
-        legs: [`d3bl1`, `d3bl2`], depart: `12:15`, arrive: `18:00`,
-        note: `Leave the campers at Hackberry. After the Lighthouse hike and a quick lunch, allow about 75 minutes each way for the {{mi:d3bl1}}-mile drive to MERUS. Spend three hours there (1:30–4:30 PM including check-in and overlanding); exit by 4:45 PM, before the {{sunset:3}} sunset. Returning to camp after dark is planned. Confirm separate Dec 27 MERUS passes and park access; the reservation is for Dec 28.`,
-        rows: [
-          { t: `7:00–7:45 AM`, w: `Breakfast at Hackberry and prepare for the hike.`, n: `Pack hiking water and snacks, lunch, dog supplies, and overlanding gear.` },
-          { t: `7:45–8:15 AM`, w: `Drive to Lighthouse Trailhead.`, n: `Leave campers secured; confirm trail conditions and dog rules.` },
-          { t: `8:15–11:30 AM`, w: `Hike the Lighthouse Trail.`, n: `Turn around early if needed; protect the MERUS departure time.` },
-          { t: `11:30 AM–12:15 PM`, w: `Return to Hackberry, eat lunch, and prepare vehicles.`, n: `Allow 30 minutes for the park road and 15 for a packed lunch and dog care.` },
-          { t: `12:15–1:30 PM`, w: `Drive to MERUS Adventure Park without the campers.`, n: `About {{mi:d3bl1}} miles / 1 hour mapped; allow 75 minutes; check fuel before leaving.` },
-          { t: `1:30–4:30 PM`, w: `Three hours at MERUS: check-in, trail briefing, and overlanding.`, n: `Confirm Dec 27 vehicle/adult passes, 4WD access, dogs, and approved routes. Finish riding by 4:30 PM.` },
-          { t: `4:30–4:45 PM`, w: `Exit MERUS before sunset.`, n: `Allow 15 minutes to leave the park.` },
-          { t: `4:45–6:00 PM`, w: `Drive back to Hackberry Campground.`, n: `Allow 75 minutes; may be after dusk. Confirm canyon road and gate access.` },
-          { t: `6:00–7:00 PM`, w: `Dinner back at camp.`, n: `Keep it simple and prepare for the Day 4 move to MERUS.` }
+      facts: {
+        h: `Lighthouse Trail`,
+        source: `Texas Parks & Wildlife (TPWD), checked Dec 2, 2026.`,
+        items: [
+          `2.8 miles one way, 5.6 miles round trip, rated Moderate.`,
+          { t: `Time: TPWD's figure is about 2 hours. One secondary source reads that as 2 hours each way and says visitors report 3 to 4 hours round trip. The 8:15–11:30 AM slot (3 hr 15 min) fits a relaxed pace with dogs but may be tight at the long end of that range.`, c: true },
+          `Dogs allowed, on a 6-foot leash.`,
+          `Water: TPWD says bring at least 1 quart per person per mile, plus extra for dogs, so about 6 quarts per person for the round trip, plus dog water.`,
+          `December at Palo Duro (NOAA normals, Canyon, TX): average high about 52°F, low about 24°F. Cold at the 7 AM breakfast, warming by the hike, cold again at dinner, so a hot breakfast, hot lunch and hot dinner fit the day.`
         ]
       },
-      meals: { b: `At camp — TBD`, l: `At camp — TBD`, d: `At camp — TBD` },
+      meals: { b: `Aaron Breakfast Sandwiches, 7:00–7:45 AM`, l: `Hot chili in one pot plus grilled cheese, 12:00–1:00 PM`, d: `Skillet tacos, 4:30–6:00 PM` },
       mealNotes: [
-        `Breakfast at camp — TBD. Lunch at camp — TBD. Dinner at camp — TBD. All three meals are at the Hackberry campsite, Palo Duro; the specific meals have not been chosen yet.`
+        `All three meals are at the Hackberry campsite, Palo Duro, for 4 adults. There is no sink (the camper stays winterized), so water comes from jugs. Cook in one pot or one skillet for easy cleanup.`,
+        `Breakfast, 7:00–7:45 AM: Aaron Breakfast Sandwiches (English muffin version), 1 each at 450 calories each. Aaron's recipe: 1 Smithfield sausage patty, 1 egg, 1 Kraft Singles 2% Milk American cheese slice, 1 Thomas' Sourdough English Muffin, and butter. Coffee or hot cocoa. Filling before the 5.6-mile hike.`,
+        `Lunch, 12:00–1:00 PM: hot chili in one pot plus grilled cheese sandwiches. Simple, hot, no sink needed; jug water only for the pot.`,
+        `Dinner, 4:30–6:00 PM: skillet tacos. Seasoned ground beef (or turkey), tortillas, shredded cheese, salsa and canned beans, cooked in one skillet and eaten at the picnic table, with easy cleanup using jugs.`
       ],
-      confirm: [`d3meals`, `lighthouse`, `hackberryLate`]
+      groceries: {
+        h: `Day 3 grocery list`,
+        note: `Bought at {{place:unitedAmarillo}}, {{addr:unitedAmarillo}}, on {{day:2|Day 2}} (Sat Dec 26, 4:57–5:27 PM; same lot as the Phillips 66 top-off). Quantities are for 4 adults, 1 serving each of the meals above, plus drinks. No prices were verified.`,
+        place: `unitedAmarillo`,
+        groups: [
+          { h: `Breakfast: Aaron Breakfast Sandwiches`, items: [
+            `Thomas' Sourdough English Muffins: 4 (1 pack of 6 covers it)`,
+            `Smithfield sausage patties: 4`,
+            `Eggs: 4 (1 dozen covers it)`,
+            `Kraft Singles 2% Milk American cheese slices: 4`,
+            `Salted butter: a small amount (a single stick covers it)`,
+            `Coffee: enough for 4`,
+            `Hot cocoa: enough for 4`
+          ] },
+          { h: `Lunch: chili and grilled cheese`, items: [
+            `Canned chili, or chili ingredients (ground beef, beans, tomatoes, seasoning): enough for 4 bowls`,
+            `Bread for grilled cheese: 8 slices (2 sandwiches each)`,
+            `Cheese slices for grilled cheese: 8 (12 slices in total with the 4 for breakfast)`,
+            `Butter for grilling: included in the butter above`
+          ] },
+          { h: `Dinner: skillet tacos`, items: [
+            `Ground beef (or turkey): 1 lb`,
+            `Flour or corn tortillas: 8 (2 each)`,
+            `Shredded cheese: 1 bag`,
+            `Salsa: 1 jar`,
+            `Canned beans: 1 can (refried or black beans)`
+          ] },
+          { h: `Water and camp`, items: [`Jug water for the chili pot, cooking, and cleanup`] }
+        ]
+      },
+      confirm: [`lighthouse`, `hackberryLate`]
     },
     {
       n: 4, date: `2026-12-28`, dow: `Mon`, title: `Move camp from Palo Duro to MERUS Site 311`, short: `Move to MERUS`,
@@ -477,7 +502,6 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d3meals`, text: `Day 3 specific meals are TBD: breakfast, lunch and dinner at camp (Hackberry, Palo Duro) are decided in outline only; no dishes are chosen.` },
     { id: `d49meals`, text: `Meals for Days 4–9 are not planned yet (MERUS Days 4–5, Tyler / Big Pines Days 5–6, Dauphin Island Days 7–8, drive home Day 9). Restaurants and meal times are not chosen.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
     { id: `merusPass`, text: `Whether the MERUS vehicle pass for Area 300 access is covered, and whether the Dec 29 no-pass exception applies.` },
