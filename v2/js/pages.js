@@ -112,7 +112,7 @@
       const rows = T.campgrounds.map(cg => h('div', { class: 'card' }, h('h3', null, h('a', { href: 'campground.html?id=' + cg.id }, cg.name)), h('p', { class: 'small' }, cg.nights + ' · ' + cg.sites),
         h('p', null, cg.tel ? h('a', { class: 'btn primary', href: 'tel:' + cg.tel }, 'Call ' + cg.phone) : h('span', null, h('span', { class: 'tag confirm' }, 'to confirm'), ' phone not in our records')),
         h('p', { class: 'small' }, 'Confirmation: ', cg.reservations.filter(r => r.confirmation).map(r => `${r.site} ${r.confirmation}`).join(' · ') || 'to confirm'), h('p', { class: 'small' }, `Check-in ${cg.checkin} · Check-out ${cg.checkout} · Paid ${WL.money(V.cgTotal(cg))}`)));
-      const other = [[T.places.devilsrope.name, T.places.devilsrope.phone, T.places.devilsrope.tel], ...T.services.map(s => [s.name, s.phone, s.tel])];
+      const other = [...Object.values(T.places).filter(p => p.tel && !p.addrOnly).map(p => [p.name, p.phone, p.tel]), ...T.services.map(s => [s.name, s.phone, s.tel])];
       app.append(block('Reservations', h('div', { class: 'grid' }, rows)), block('Other numbers', h('ul', { class: 'check' }, other.map(o => h('li', null, o[0] + ': ', h('a', { href: 'tel:' + o[2] }, o[1]))))));
     },
     dogs() {
@@ -121,8 +121,12 @@
     },
     food() {
       WL.chrome({ title: 'Food & Groceries', eyebrow: 'Meals and stores' });
-      app.append(block('Meals by day', ...T.days.map(d => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n} · ${WL.dateLabel(d)}`)), h('p', { class: 'small' }, `Breakfast: ${d.meals.b}`), h('p', { class: 'small' }, `Lunch: ${d.meals.l}`), h('p', { class: 'small' }, `Dinner: ${d.meals.d}`)))),
-        block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'Day 2 groceries are at United Supermarkets in Amarillo (not Canyon); Day 4 groceries are at United in Canyon.'), V.confirmList(['unitedHours', 'firewood'])));
+      const decided = T.days.filter(d => d.mealNotes), toPlan = T.days.filter(d => !d.mealNotes);
+      const dayCard = (d, body) => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n} · ${WL.dateLabel(d)}`)), h('p', { class: 'small' }, d.title), body);
+      app.append(block('Meals, Days 1–3', ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) }))))), V.confirmList(['d1windmill', 'd3meals'])),
+        block('Meals, Days 4–9: to be planned', h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
+          ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `Original outline: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
+        block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; Day 4 groceries are at United in Canyon.'), V.confirmList(['unitedHours', 'firewood'])));
     },
     helpful() { WL.chrome({ title: 'Emergency / Helpful stops', eyebrow: 'Services, fuel, ice' }); app.append(block('', ...V.helpfulStops())); if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } },
     confirm() { WL.chrome({ title: 'Confirm before you go', eyebrow: 'Not yet verified' }); app.append(block('', V.confirmBlock())); },

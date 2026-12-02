@@ -41,7 +41,9 @@
   const fmtDur = min => { const hr = Math.floor(min / 60), m = min % 60; return hr ? hr + ' hr' + (m ? ' ' + String(m).padStart(2, '0') + ' min' : '') : m + ' min'; };
   const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const num = v => v.toLocaleString('en-US');
-  Object.assign(WL, { toMin, fmtClock, fmtDur, money, num, esc });
+  // Leg miles can carry one decimal; round sums so floating-point noise never shows.
+  const r1 = v => Math.round(v * 10) / 10;
+  Object.assign(WL, { toMin, fmtClock, fmtDur, money, num, esc, r1 });
 
   /* ---------- data lookups ---------- */
   function get(path) {
@@ -62,15 +64,15 @@
   function cum(id) {
     const d = legDay(id); let t = 0;
     for (const l of d.legs) { t += T.legs[l].mi; if (l === id) break; }
-    return t;
+    return r1(t);
   }
 
   function dayStats(day) {
     let mi = 0, drive = 0, stops = 0;
     if (day.mapped) { const m = T.mappedOnly[day.mapped]; mi = m.mi; drive = m.min; }
-    else (day.legs || []).forEach(id => { const l = T.legs[id]; mi += l.mi; drive += l.min; stops += (l.stop || 0) + (l.extraStop || 0); });
+    else (day.legs || []).forEach(id => { const l = T.legs[id]; mi += l.mi; drive += l.min + (l.wait || 0); stops += (l.stop || 0) + (l.extraStop || 0); });
     const elapsed = day.depart && day.arrive ? toMin(day.arrive) - toMin(day.depart) : null;
-    return { mi, drive, stops, elapsed };
+    return { mi: r1(mi), drive, stops, elapsed };
   }
 
   // Simulates depart + drive + stops (waiting for any opening time) to cross-check the authored arrival.
@@ -104,7 +106,7 @@
       const b = T.days[2].optionB; const bs = dayStats({ legs: b.legs, depart: b.depart, arrive: b.arrive });
       mi += bs.mi; drive += bs.drive; elapsed += bs.elapsed;
     }
-    return { mi, drive, elapsed, gallonsBase };
+    return { mi: r1(mi), drive, elapsed, gallonsBase };
   }
   WL.totals = totals;
 
@@ -144,7 +146,7 @@
   function dayMapLinks(day) {
     const pts = dayPoints(day);
     const finalId = pts.length ? pts[pts.length - 1] : (T.campgrounds.find(c => c.id === day.camp) || {}).place;
-    const stopIds = pts.slice(1, -1).concat(day.topoff ? [day.topoff] : [], day.stopPlaces || []);
+    const stopIds = pts.slice(1, -1).concat(day.stopPlaces || [], day.topoff ? [day.topoff] : []);
     const seen = new Set(); const stops = [];
     stopIds.forEach(id => { if (!seen.has(id) && id !== finalId) { seen.add(id); stops.push(id); } });
     return {
@@ -187,8 +189,11 @@
         case 'tankTacoma': return String(T.meta.tankTacoma);
         case 'tacRange': return String(Math.round(T.meta.tankTacoma * T.meta.mpg));
         case 'maxLeg': return String(Math.max.apply(null, dy().legs.map(id => T.legs[id].mi)));
-        case 'reserveMi': return String(Math.round(T.meta.tankTacoma * T.meta.mpg) - Math.max.apply(null, dy().legs.map(id => T.legs[id].mi)));
-        case 'sum': return String(a.split(',').reduce((s, id) => s + T.legs[id].mi, 0));
+        case 'reserveMi': return String(Math.round(T.meta.tankTacoma * T.meta.mpg - Math.max.apply(null, dy().legs.map(id => T.legs[id].mi))));
+        case 'sum': return String(r1(a.split(',').reduce((s, id) => s + T.legs[id].mi, 0)));
+        case 'dayStops': return fmtDur(dayStats(dy()).stops);
+        case 'gal': return (Number(get(a)) / T.meta.mpg).toFixed(1);
+        case 'galLeft': return (T.meta.tankTacoma - Number(get(a)) / T.meta.mpg).toFixed(0);
         case 'price': return money(T.meta.fuelPrice);
         default: return m;
       }
