@@ -137,7 +137,7 @@ window.TRIP = {
         `Lunch: picnic lunch, get the picnic stuff out at the Strafford stop, 12:07–12:47 PM (40 minutes total, fuel plus picnic, dogs out).`,
         `Dinner: Love's #169, Stroud, 4:52–5:37 PM, 45 minutes total (fuel plus dinner). Mile 178, Turner Turnpike, Stroud, OK 74079, (918) 968-2208. Food on site: McDonald's, Godfather's Pizza and Love's Fresh Kitchen. This is the Day 1 dinner, so there is no meal to make at camp on arrival.`
       ],
-      confirm: [`d1windmill`, `d1addr`, `d1xmas`, `d1stroud`, `territoryHours`]
+      confirm: [`d1xmas`]
     },
     {
       n: 2, date: `2026-12-26`, dow: `Sat`, title: `Hinton to Hackberry Campground, Palo Duro Canyon, via Route 66`, short: `Route 66 to Palo Duro`,
