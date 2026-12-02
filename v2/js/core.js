@@ -122,7 +122,7 @@
     return base + encodeURIComponent(p.dirLL ? p.ll : text(p));
   };
   // Directions use name + address text so every stop is kept as a named waypoint (MERUS keeps its entrance coordinates).
-  const dq = p => (p.ll && p.dirLL) ? p.ll : text(p);
+  const dq = p => p.dirq || ((p.ll && p.dirLL) ? p.ll : text(p));
   const q = p => p.ll || text(p);
   const mapsDir = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dq(T.places[a])) + '&destination=' + encodeURIComponent(dq(T.places[b])) + '&travelmode=driving';
   function dayPoints(day) {
