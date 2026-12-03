@@ -350,7 +350,11 @@
     const seen = new Set(), fuel = [];
     Object.keys(T.legs).forEach(id => { const l = T.legs[id], p = l.fuelPlace || l.to; if (l.fuel && !seen.has(p)) { seen.add(p); fuel.push({ p, id }); } });
     nodes.push(h('h3', null, 'Planned fuel stops'));
-    const dayFor = id => T.days.find(d => (d.legs || []).includes(id)).n;
+    const dayFor = id => T.days.find(d =>
+      (d.legs || []).includes(id) ||
+      Object.values(d.plans || {}).some(p => (p.legs || []).includes(id)) ||
+      Object.values(d.routePlans || {}).some(p => (p.legs || []).includes(id))
+    ).n;
     const list = fuel.map(f => ({ p: f.p, n: dayFor(f.id), note: T.legs[f.id].stopNote }));
     T.days.forEach(d => { if (d.topoff) list.push({ p: d.topoff, n: d.n, note: 'Top-off after arrival' }); });
     nodes.push(h('ul', { class: 'check' }, list.map(x => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(x.p) }, ext), T.places[x.p].name), ' — ' + T.places[x.p].addr + ' · ', h('a', { href: 'day.html?d=' + x.n }, 'Day ' + x.n), ' · ' + x.note))));
