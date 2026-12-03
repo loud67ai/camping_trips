@@ -19,7 +19,7 @@
   function nextUp(day) {
     const realToday = new Date(); const pad = n => String(n).padStart(2, '0');
     const real = realToday.getFullYear() + '-' + pad(realToday.getMonth() + 1) + '-' + pad(realToday.getDate());
-    const rows = day.rows;
+    const rows = WL.dayForDisplay(day).rows;
     if (!(day.date === real && !WL.params.get('today'))) return h('div', { class: 'next' }, 'First up: ', h('span', { html: tok(rows[0].t + ' — ' + rows[0].w) }));
     const now = realToday.getHours() * 60 + realToday.getMinutes();
     let idx = -1; rows.forEach((r, i) => { const s = startMin(r.t); if (s != null && s <= now) idx = i; });
@@ -28,14 +28,14 @@
   }
   function todayCard(state) {
     if (state.kind === 'after') return recap();
-    const d = state.day, s = WL.dayStats(d);
+    const d = WL.dayForDisplay(state.day), s = WL.dayStats(d);
     return h('div', { class: 'today-card' },
       state.kind === 'before' ? h('p', { class: 'note' }, `The trip starts ${WL.dateLabel(T.days[0])}. Showing Day 1 until then.`) : null,
       h('h2', null, `Today · Day ${d.n}`), h('p', { class: 'sub' }, h('strong', null, WL.dateLabel(d) + ' — ' + d.title)),
       h('div', { class: 'chips' },
         d.depart ? h('div', { class: 'chip' }, h('b', null, WL.fmtClock(WL.toMin(d.depart))), h('span', null, 'Depart')) : null,
         d.arrive ? h('div', { class: 'chip' }, h('b', null, WL.arriveText(d)), h('span', null, 'Arrive')) : null,
-        s.mi ? h('div', { class: 'chip' }, h('b', null, WL.num(s.mi) + ' mi'), h('span', null, 'Miles')) : null,
+        s.mi ? h('div', { class: 'chip' }, h('b', null, WL.mi1(s.mi) + ' mi'), h('span', null, 'Miles')) : null,
         h('div', { class: 'chip' }, h('b', null, d.sunset), h('span', null, 'Sunset'))),
       h('div', { class: 'btnrow' }, h('a', { class: 'btn primary', href: 'day.html?d=' + d.n }, 'Full day plan'), h('a', { class: 'btn', href: 'weather.html?d=' + d.n }, 'Weather'),
         WL.dayRoutes(d)[0] ? h('a', Object.assign({ class: 'btn', href: WL.dayRoutes(d)[0].url }, ext), WL.dayRoutes(d).length > 1 ? 'Route (part 1)' : 'Route') : null, h('a', { class: 'btn', href: 'campground.html?id=' + d.camp }, WL.campOf(d.camp).short)),
@@ -117,7 +117,7 @@
     },
     dogs() {
       WL.chrome({ title: 'Dogs', eyebrow: T.dogs.intro });
-      app.append(block('Dog notes', h('ul', { class: 'check' }, T.dogs.items.map(i => h('li', null, i)))), block('Related to confirm', V.confirmList(['lighthouse', 'hackberryLate', 'oilMuseum', 'dauphinHours'])));
+      app.append(block('Dog notes', h('ul', { class: 'check' }, T.dogs.items.map(i => h('li', null, i)))), block('Related to confirm', V.confirmList(['lighthouse', 'hackberryLate', 'd6lunch', 'dauphinHours'])));
     },
     food() {
       WL.chrome({ title: 'Food & Groceries', eyebrow: 'Meals and stores' });
@@ -155,7 +155,7 @@
     planning() {
       WL.chrome({ home: 'planning', title: 'The Winter Loop', eyebrow: '2026 Winter Texas Trip · Dec 25, 2026 – Jan 2, 2027',
         lede: 'A nine-day route from Evansville through Oklahoma, Palo Duro Canyon, MERUS Adventure Park, East Texas and Dauphin Island before returning home, with stops along Route 66, at the East Texas Oil Museum, and on the Gulf Coast.' });
-      const t = WL.totals(false), driveDays = T.days.filter(d => WL.dayStats(d).mi).length, campDays = T.days.length - driveDays;
+      const t = WL.totals(false), driveDays = T.days.filter(d => d.kind === 'drive').length, campDays = T.days.length - driveDays;
       app.append(block('Trip at a glance',
         h('p', null, 'This nine-day loop travels from Evansville through Oklahoma and the Texas Panhandle to MERUS, Tyler, and Dauphin Island before returning home. Long travel days alternate with basecamp days for hiking, overlanding, beach walks, and relaxed campsite meals. Two nights each at Palo Duro, Tyler, and Dauphin Island frame the one-night stays in Hinton and at MERUS.'),
         h('div', { class: 'stats' }, [[driveDays, 'Driving days'], [campDays, 'Basecamp days'], [T.days.length - 1, 'Campground nights'], [WL.num(t.mi) + ' mi', 'Mapped road miles']].map(s => h('div', { class: 'stat' }, h('strong', null, String(s[0])), h('span', null, s[1])))),

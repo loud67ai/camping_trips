@@ -18,7 +18,11 @@ V1 (the files outside `v2/`) is untouched and V2 does not link to it.
 
 ## Pages
 
-`index`, `trip`, `today`, `day?d=N`, `campgrounds`, `campground?id=…`, `routes`, `fuel`, `weather[?d=N]`, `checklists`, `contacts`, `dogs`, `food`, `helpful` (laundry, fuel, groceries), `confirm`, `trails`. Every page carries `noindex, nofollow`.
+`index`, `trip`, `today`, `day?d=N`, `campgrounds`, `campground?id=…`, `routes`, `fuel`, `weather[?d=N]`, `checklists`, `contacts`, `dogs`, `food`, `helpful` (laundry, fuel, groceries), `confirm`, `trails`. Every page carries `noindex, nofollow`. Every page header has an **All trips** link back to the trip menu at the site root.
+
+## Trip menu
+
+The site root (`../index.html`, with `../menu/trips-data.js` and `../menu/menu.js`) is a mode-neutral launch page listing Upcoming and Past trips. It reads one list, `window.TRIPS`, in `menu/trips-data.js`; add a future trip by adding one entry there. A trip moves from Upcoming to Past by date alone (`?today=YYYY-MM-DD` overrides the date for testing).
 
 ## Checklists
 

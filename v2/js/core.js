@@ -43,7 +43,9 @@
   const num = v => v.toLocaleString('en-US');
   // Leg miles can carry one decimal; round sums so floating-point noise never shows.
   const r1 = v => Math.round(v * 10) / 10;
-  Object.assign(WL, { toMin, fmtClock, fmtDur, money, num, esc, r1 });
+  // Always one decimal (718.0, not 718) so fuel-page miles match the day pages.
+  const mi1 = v => r1(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  Object.assign(WL, { toMin, fmtClock, fmtDur, money, num, esc, r1, mi1 });
 
   /* ---------- data lookups ---------- */
   function get(path) {
@@ -190,6 +192,14 @@
         case 'depart': return fmtClock(toMin(dy().depart));
         case 'arrive': return arriveText(dy());
         case 'sunset': return dy().sunset;
+        case 'sunsetGap': {
+          // Arrival vs. sunset, from the day's plan (b names the plan key for two-plan days).
+          const base = dayOf(a), shown = b && base.plans ? Object.assign({}, base, base.plans[b]) : dayForDisplay(base);
+          const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(base.sunset);
+          const sun = (Number(m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + Number(m[2]);
+          const gap = toMin(shown.arrive) - sun;
+          return fmtDur(Math.abs(gap)) + (gap >= 0 ? ' after' : ' before') + ' sunset at ' + base.sunset;
+        }
         case 'dark': return dy().dark;
         case 'place': return esc(T.places[a].name);
         case 'addr': return esc(T.places[a].addr);
@@ -271,7 +281,7 @@
     const tp = params.get('today') ? '?today=' + params.get('today') : '';
     const nav = h('nav', { class: 'sitenav', 'aria-label': 'Site' }, NAV.map(n => h('a', { href: n[1] + (n[1] === 'index.html' ? tp : ''), 'aria-current': n[1] === page ? 'page' : null }, n[0])));
     const header = h('header', { class: 'site-header' },
-      h('div', { class: 'topbar' }, h('a', { class: 'brand', href: WL.mode() === 'trip' && !isHome ? 'trip.html' : 'index.html' }, 'The Winter Loop'), h('div', { class: 'pills' }, themeBtn, modeBtn)),
+      h('div', { class: 'topbar' }, h('a', { class: 'brand', href: WL.mode() === 'trip' && !isHome ? 'trip.html' : 'index.html' }, 'The Winter Loop'), h('div', { class: 'pills' }, h('a', { class: 'pill', href: '../index.html', id: 'all-trips' }, 'All trips'), themeBtn, modeBtn)),
       nav,
       h('div', { class: 'hero' }, h('p', { class: 'eyebrow' }, opts.eyebrow || '2026 Winter Texas Trip'), h('h1', null, opts.title), opts.lede ? h('p', { class: 'lede' }, opts.lede) : null));
     document.body.prepend(header);

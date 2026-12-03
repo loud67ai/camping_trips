@@ -195,3 +195,21 @@ html[data-mode="trip"] .wx-big strong{font-size:1.9rem}
   details.day-detail>summary .lab{margin-left:0}
 }
 @media print{.topbar,.sitenav,.bottomnav,.btnrow{display:none!important}body{background:#fff}}
+
+/* header link back to the trip menu */
+a.pill{display:inline-flex;align-items:center;text-decoration:none}
+
+/* Day 6 lunch picker */
+.lunch-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;font:700 .85rem Arial,sans-serif}
+.lunch-label select{min-height:44px;min-width:min(100%,360px);max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:700 .9rem Arial,sans-serif}
+.lunch-card{margin:8px 0}
+
+/* trip menu (root index.html) */
+.trip-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.trip-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 16px;background:var(--card);border-left:5px solid var(--accent);border-radius:4px}
+.trip-item h3{margin:0 0 4px;font-size:1.02rem}
+.trip-item p{margin:2px 0}
+.trip-item .btn{min-width:130px}
+.badge{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#20262b;font:700 .68rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;vertical-align:1px}
+.badge.past{background:var(--line);color:var(--ink)}
+@media (max-width:680px){.trip-item .btn{width:100%}}

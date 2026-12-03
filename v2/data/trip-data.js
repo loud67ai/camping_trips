@@ -14,7 +14,7 @@ window.TRIP = {
     tankTacoma: 18.2,
     tankBronco: 20.8,
     d2fuel: { mi: 178.6 },
-    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 Option B plan, routed with Valhalla (OpenStreetMap-based): six legs adding to 718.0 miles, 11 hr 06 min driving, 2 hr 25 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Day 5 miles and times are the Dec 3, 2026 OSRM-routed Plan A and Plan B legs. Day 7 miles and times are the Dec 3, 2026 OSRM-routed Route A and Route B legs. Days 4 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel is priced at ${'$'}3.60/gal. The Tacoma uses 11 mpg through Day 4 and the selected 12 or 10 mpg from Day 5 forward except Day 7, where both supplied route estimates use 11 mpg per vehicle; the Bronco stays at 11 mpg. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
+    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 Option B plan, routed with Valhalla (OpenStreetMap-based): six legs adding to 718.0 miles, 11 hr 06 min driving, 2 hr 25 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Day 5 miles and times are the Dec 3, 2026 OSRM-routed Plan A and Plan B legs. Day 7 miles and times are the Dec 3, 2026 OSRM-routed Route A and Route B legs. Day 6 local legs (Big Pines–Kilgore 28.9 mi, Kilgore–Washateria 21.0 mi, Washateria–Pilot 7.9 mi, Pilot–Big Pines 2.5 mi) are the Dec 3, 2026 plan's figures. Days 4 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel is priced at ${'$'}3.60/gal. The Tacoma uses 11 mpg through Day 4 and the selected 12 or 10 mpg from Day 5 forward except Days 6 and 7, where the supplied plans use 11 mpg per vehicle; the Bronco stays at 11 mpg. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
     sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts), the Day 1 and Day 2 drive plans and meal planning of Dec 2, 2026, the Dec 3 Day 5 and Day 7 OSRM plans, Tyler State Park's Dec 3 late-arrival email, and Town of Dauphin Island pages verified Dec 3. Verification sources are cited beside each fact.`
   },
 
@@ -44,7 +44,7 @@ window.TRIP = {
     udrop: { name: `U-Drop Inn / Tower Station`, addr: `105 E 12th St, Shamrock, TX 79079` },
     cefco: { name: `CEFCO Travel Center`, addr: `1249 N Main St, Shamrock, TX 79079`, phone: `(806) 256-5021`, tel: `+18062565021`, hours: `Listed open 24 hours (directory listings)` },
     groom: { name: `Leaning Tower of Texas (Britten water tower)`, addr: `Groom, TX` },
-    cross: { name: `Cross of Our Lord Jesus Christ`, addr: `112 I-40, Groom, TX 79039 (I-40 Exit 112)` },
+    cross: { name: `Cross of Our Lord Jesus Christ`, addr: `County Road 2, I-40 Exit 112, Groom, TX 79039`, phone: `(806) 248-9006`, tel: `+18062489006` },
     cadillac: { name: `Cadillac Ranch`, addr: `13651 I-40 Frontage Rd, Amarillo, TX 79124` },
     bigtexan: { name: `The Big Texan Steak Ranch`, addr: `7701 I-40 Access Rd, Amarillo, TX 79118`, phone: `(806) 372-6000`, tel: `+18063726000` },
     unitedAmarillo: { name: `United Supermarkets (Amarillo)`, addr: `4701 S Washington St, Amarillo, TX 79110` },
@@ -64,8 +64,9 @@ window.TRIP = {
     quickAlsDecatur: { name: `Quick Al's Truck Stop (Exxon)`, addr: `1105 US-287, Decatur, TX`, phone: `(817) 954-8884`, tel: `+18179548884`, hours: `5:00 AM–10:00 PM` },
     taTerrell: { name: `TA Travel Center`, addr: `1700 Wilson Rd, Terrell, TX` },
     bigpines: { name: `Big Pines Campground, Tyler State Park`, addr: `789 Park Road 16, Tyler, TX 75706` },
-    pilotTyler: { name: `Pilot Travel Center`, addr: `FM 14, Tyler, TX` },
-    lovesMinden: { name: `Love's Travel Stop #289`, addr: `1703 Hwy 531, Minden, LA 71055` },
+    pilotTyler: { name: `Pilot Travel Center`, addr: `12881 FM 14, Tyler, TX`, phone: `(903) 593-5466`, tel: `+19035935466` },
+    exxonTyler: { name: `Exxon (FM 14)`, addr: `14910 FM 14, Tyler, TX`, phone: `(903) 593-2291`, tel: `+19035932291`, hours: `Wed 5 AM–9 PM`, parking: `Closer to the park; tighter lot` },
+    lovesMinden: { name: `Love's Travel Stop #289`, addr: `13510 Industrial Dr, Minden, LA 71055 (I-20 Exit 49)`, phone: `(318) 371-3790`, tel: `+13183713790` },
     lovesVicksburg: { name: `Love's Travel Stop #776`, addr: `700 Ceres Blvd, Vicksburg, MS 39183 (I-20 Exit 15)`, phone: `(601) 636-6088`, tel: `+16016366088`, hours: `Open 24/7`, parking: `94 truck spaces; Arby's` },
     lovesHattiesburg565: { name: `Love's Travel Stop #565`, addr: `283 Ira Hudson Rd, Hattiesburg, MS (I-59 Exit 59)`, phone: `(601) 255-6466`, tel: `+16012556466` },
     taTallulah: { name: `TA Tallulah`, addr: `224 US-65, Tallulah, LA (I-20 Exit 171)`, phone: `(318) 574-5900`, tel: `+13185745900`, hours: `Open 24/7`, parking: `Dog park` },
@@ -76,7 +77,7 @@ window.TRIP = {
     pilotWestMonroe: { name: `Pilot Travel Center #428`, addr: `300 Well Rd, West Monroe, LA (I-20 Exit 112)`, phone: `(318) 329-3590`, tel: `+13183293590` },
     natchitochesPlaza: { name: `Natchitoches Travel Plaza (Shop-A-Lott)`, addr: `5422 University Pkwy, Natchitoches, LA (I-49 Exit 138)`, phone: `(318) 357-0365`, tel: `+13183570365`, gas: `Chevron`, parking: `Truck parking` },
     lovesPortAllen: { name: `Love's Travel Stop #240`, addr: `751 Lobdell Hwy S, Port Allen, LA (I-10 Exit 151)`, phone: `(225) 389-9111`, tel: `+12253899111` },
-    taSlidell: { name: `TA Slidell`, addr: `1682 Gause Blvd, Slidell, LA (I-10 Exit 266)`, phone: `(985) 674-5424`, tel: `+19856745424`, hours: `Open 24/7`, parking: `Country Pride; 139 truck spaces` },
+    taSlidell: { name: `TA Slidell`, addr: `1682 Gause Blvd, Slidell, LA 70458 (I-10 Exit 266)`, phone: `(985) 643-9974`, tel: `+19856439974`, hours: `Open 24/7`, parking: `Country Pride; 139 truck spaces; truck service line (985) 674-5424` },
     lovesGrosseTete: { name: `Love's Travel Stop #503`, addr: `27155 Eddie Robinson Sr Dr, Grosse Tete, LA (I-10 Exit 139)` },
     taPortAllen: { name: `TA Port Allen`, addr: `10515 N River Rd, Port Allen, LA (I-10 Exit 151)` },
     pilotPortAllen: { name: `Pilot Travel Center #275`, addr: `5320 N Lobdell Hwy, Port Allen, LA (I-10 Exit 151)` },
@@ -88,7 +89,11 @@ window.TRIP = {
     washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708` },
     planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542` },
     southfork: { name: `Southfork Ranch`, addr: `3700 Hogge Dr, Parker, TX 75002` },
-    oilmuseum: { name: `East Texas Oil Museum`, addr: `Kilgore, TX` },
+    oilmuseum: { name: `East Texas Oil Museum`, addr: `1301 S Henderson Blvd, Kilgore, TX 75662`, phone: `(903) 983-8295`, tel: `+19039838295` },
+    circleCafe: { name: `Circle Cafe`, addr: `100 Houston St, Kilgore, TX`, phone: `(903) 984-3928`, tel: `+19039843928` },
+    mckays: { name: `McKay's Ranch House`, addr: `1609 US Highway 259 N, Kilgore, TX`, phone: `(903) 983-3020`, tel: `+19039833020` },
+    edgars: { name: `Edgar's Big Taco #2`, addr: `216 E Main St, Kilgore, TX`, phone: `(903) 984-3800`, tel: `+19039843800` },
+    countryTavern: { name: `Country Tavern`, addr: `1526 FM 2767, Kilgore, TX 75662` },
     evansville: { name: `Home (Evansville)`, addr: `8650 Manchester Ct, Evansville, IN 47725`, addrOnly: true }
   },
 
@@ -129,12 +134,17 @@ window.TRIP = {
     d5b6: { fuel: true, from: `southfork`, to: `taTerrell`, mi: 43.6, min: 62, stop: 20, stopNote: `Fuel + restroom + dog break` },
     d5b7: { from: `taTerrell`, to: `bigpines`, mi: 61.5, min: 64, stop: 0 },
 
-    d7a1: { fuel: true, from: `bigpines`, to: `lovesMinden`, mi: 126.2, min: 139, stop: 15, stopNote: `Fuel + dog break; phone not verified`, fuelUsed: 11.5 },
-    d7a2: { fuel: true, from: `lovesMinden`, to: `lovesVicksburg`, mi: 155.6, min: 172, stop: 30, stopNote: `Fuel + Arby's takeout lunch; eat on the road`, fuelUsed: 14.1 },
+    d6l1: { from: `bigpines`, to: `oilmuseum`, mi: 28.9, min: 35, stop: 190, stopNote: `East Texas Oil Museum 10:00 AM–12:00 PM, then lunch out in Kilgore (see the lunch options)` },
+    d6l2: { from: `oilmuseum`, to: `washateria`, mi: 21.0, min: 24, stop: 141, stopNote: `Laundry 1:25–3:45 PM` },
+    d6l3: { fuel: true, from: `washateria`, to: `pilotTyler`, mi: 7.9, min: 11, stop: 24, stopNote: `Fuel top-off, both vehicles; restroom and dog break` },
+    d6l4: { from: `pilotTyler`, to: `bigpines`, mi: 2.5, min: 4, stop: 0 },
+
+    d7a1: { fuel: true, from: `bigpines`, to: `lovesMinden`, mi: 126.2, min: 139, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.5 },
+    d7a2: { fuel: true, from: `lovesMinden`, to: `lovesVicksburg`, mi: 155.6, min: 172, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 14.1 },
     d7a3: { fuel: true, from: `lovesVicksburg`, to: `lovesHattiesburg565`, mi: 125.0, min: 152, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.4 },
     d7a4: { from: `lovesHattiesburg565`, to: `dauphin`, mi: 124.4, min: 158, stop: 0, fuelUsed: 11.3 },
     d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break; hours to confirm`, fuelUsed: 14.4 },
-    d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 30, stopNote: `Fuel + takeout lunch; eat on the road`, fuelUsed: 15.5 },
+    d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 15.5 },
     d7b3: { fuel: true, from: `lovesPortAllen`, to: `taSlidell`, mi: 95.3, min: 107, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 8.7 },
     d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 }
   },
@@ -353,7 +363,7 @@ window.TRIP = {
             { t: `3:37–4:39 PM`, w: `Southfork Ranch → TA Travel Center, Terrell.`, n: `{{mi:d5a4}} miles / {{dur:d5a4}} (OSRM). Wichita Falls → Terrell via Southfork is 186.2 miles and uses 15.5 gal, leaving 2.7 gal.` },
             { t: `4:39–4:59 PM`, w: `Top off at {{place:taTerrell}}, {{addr:taTerrell}}.`, n: `Restroom and dog break.` },
             { t: `4:59–6:03 PM`, w: `Terrell → Big Pines Campground, Tyler State Park.`, n: `{{mi:d5a5}} miles / {{dur:d5a5}} (OSRM).` },
-            { t: `~6:03 PM`, w: `Arrive Big Pines, Sites BP-306 and BP-308.`, n: `Dark setup. Dinner at camp; prepare for Day 6.` }
+            { t: `~6:03 PM`, w: `Arrive Big Pines, Sites BP-306 (50 ft) and BP-308 (70 ft); both have 30/50 amp electrical hookups.`, n: `Parked by 6:03 PM ({{sunsetGap:5|mpg12}}). Dark setup. Dinner at camp; prepare for Day 6.` }
           ]
         },
         mpg10: {
@@ -376,7 +386,7 @@ window.TRIP = {
             { t: `4:18–5:20 PM`, w: `Southfork Ranch → TA Travel Center, Terrell.`, n: `{{mi:d5b6}} miles / {{dur:d5b6}} (OSRM).` },
             { t: `5:20–5:40 PM`, w: `Top off at {{place:taTerrell}}, {{addr:taTerrell}}.`, n: `Restroom and dog break.` },
             { t: `5:40–6:44 PM`, w: `Terrell → Big Pines Campground, Tyler State Park.`, n: `{{mi:d5b7}} miles / {{dur:d5b7}} (OSRM).` },
-            { t: `~6:44 PM`, w: `Arrive Big Pines, Sites BP-306 and BP-308.`, n: `Dark setup. Dinner at camp; prepare for Day 6.` }
+            { t: `~6:44 PM`, w: `Arrive Big Pines, Sites BP-306 (50 ft) and BP-308 (70 ft); both have 30/50 amp electrical hookups.`, n: `Parked by 6:44 PM ({{sunsetGap:5|mpg10}}). Dark setup. Dinner at camp; prepare for Day 6.` }
           ]
         }
       },
@@ -399,37 +409,69 @@ window.TRIP = {
       confirm: [`d5southfork`, `d5raceway`, `d5taExpress`]
     },
     {
-      n: 6, date: `2026-12-30`, dow: `Wed`, title: `Big Pines basecamp and East Texas Oil Museum`, short: `Oil Museum + laundry`,
-      depart: ``, arrive: ``, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [], weather: `tyler`, kind: `camp`, services: [`washateria`], stopPlaces: [`oilmuseum`, `washateria`],
-      note: `No camper relocation is planned. Visit the East Texas Oil Museum in Kilgore, return to Big Pines for lunch and a relaxed afternoon, then prepare for the long New Year's Eve drive. This is the day to do laundry at the {{svc:washateria|Washateria}} (about {{dist:washateria}} miles from Big Pines).`,
+      n: 6, date: `2026-12-30`, dow: `Wed`, title: `Big Pines basecamp: East Texas Oil Museum, lunch out, laundry, and fuel top-off`, short: `Museum, laundry, fuel`,
+      depart: `09:15`, arrive: `16:30`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [`d6l1`, `d6l2`, `d6l3`, `d6l4`], fixedMpg: 11, weather: `tyler`, kind: `camp`, services: [`washateria`],
+      note: `No camper relocation. The campers stay at Big Pines while both tow vehicles make a local loop: Kilgore (museum and lunch out), the Washateria for laundry, and a fuel top-off at the Pilot on FM 14. I-20 is the only route to Kilgore; no alternate is planned. Local-loop total: {{dayMi:6}} miles / {{dayDrive:6}} of driving. At 11 mpg and $3.60/gal that is about 5.5 gal and $19.73 per vehicle, $39.47 combined. Reference KML: day6-big-pines-basecamp.kml (5 stops, no lunch stop).`,
       rows: [
-        { t: `7:30–8:30 AM`, w: `Breakfast at Big Pines Campground.`, n: `Use camp supplies; keep the morning easy after Day 5.` },
-        { t: `8:30–9:15 AM`, w: `Dog care and prepare for the museum outing.`, n: `Walk and water the dogs, secure food, confirm museum hours, admission, parking.` },
-        { t: `9:15–10:00 AM`, w: `Drive to the East Texas Oil Museum, Kilgore.`, n: `Travel without campers; confirm a dog-safe temperature plan before leaving vehicles.` },
-        { t: `10:00 AM–12:00 PM`, w: `Visit the East Texas Oil Museum.`, n: `Allow about two hours; verify Wednesday holiday hours.` },
-        { t: `12:00–12:45 PM`, w: `Return to Big Pines.`, n: `Pick up fuel or ice only if it does not add a delay.` },
-        { t: `12:45–1:45 PM`, w: `Lunch at camp.`, n: `Hot campsite lunch; refresh water for people and dogs.` },
-        { t: `1:45–4:00 PM`, w: `Relax at camp — or run laundry at the Washateria (open {{path:services.washateria.hours}}).`, n: `Reading, cards, naps, a short campground walk, camper maintenance.` },
-        { t: `4:00–5:00 PM`, w: `Prepare for the next travel day.`, n: `Check fuel, tire pressure, hitch, lights, batteries, water, food, and weather.` },
-        { t: `5:00–6:30 PM`, w: `Dinner at camp.`, n: `Simple meal; organize a packed lunch for Day 7.` },
-        { t: `6:30–8:30 PM`, w: `Quiet evening at Big Pines.`, n: `Secure gear, charge devices, confirm checkout (12:00 PM), set the New Year's Eve departure target.` }
+        { t: `7:30–8:30 AM`, w: `Breakfast at camp.`, n: `Proposed, not locked: eggs, bacon, toast, and coffee — or repeat the Aaron breakfast sandwich. Pack laundry bags and Day 7 lunch supplies.` },
+        { t: `8:30–9:15 AM`, w: `Dog care.`, n: `Walks and playtime, then load the dogs into the tow vehicles with water.` },
+        { t: `9:15–9:50 AM`, w: `Drive Big Pines → Kilgore.`, n: `{{mi:d6l1}} miles / {{dur:d6l1}} via I-20, the only route.` },
+        { t: `10:00 AM–12:00 PM`, w: `East Texas Oil Museum, {{addr:oilmuseum}}, {{path:places.oilmuseum.phone}}.`, n: `Open Wed Dec 30. Dogs wait in the tow vehicles; do a mid-visit dog check at about 11:00 AM using same-day re-entry. See the verified museum facts below.` },
+        { t: `12:00–1:00 PM`, w: `Lunch out in Kilgore — choose on the day.`, n: `Pick from the lunch dropdown below; nothing is selected by default. At lunch spots other than Edgar's, dogs wait in the vehicles about 45 min in cool weather.` },
+        { t: `1:00–1:25 PM`, w: `Drive Kilgore → Washateria.`, n: `About {{mi:d6l2}} miles / {{dur:d6l2}}.` },
+        { t: `1:25–3:45 PM`, w: `Laundry at the Washateria, {{addr:washateria}}, {{path:services.washateria.phone}} (open {{path:services.washateria.hours}}).`, n: `Wash about 40 min + dry about 45 min; plan 2+ hours for four adults' camp laundry. Bring quarters and a card (payment method not verified). Call ahead for holiday hours, prices, and machine counts.` },
+        { t: `3:45–4:00 PM`, w: `Drive Washateria → Pilot Travel Center, FM 14.`, n: `{{mi:d6l3}} miles / {{dur:d6l3}}.` },
+        { t: `4:00–4:20 PM`, w: `Fuel top-off, both vehicles, at {{place:pilotTyler}}, {{addr:pilotTyler}}, {{path:places.pilotTyler.phone}}.`, n: `Restroom and dog break. Backup: Exxon, {{addr:exxonTyler}}, {{path:places.exxonTyler.phone}}, Wed 5 AM–9 PM (closer to the park, tighter lot).` },
+        { t: `4:20–4:30 PM`, w: `Drive Pilot → Big Pines.`, n: `{{mi:d6l4}} miles / {{dur:d6l4}}.` },
+        { t: `4:30–5:00 PM`, w: `Day 7 prep.`, n: `Tire pressure, hitch, lights, batteries, water, food, and the weather forecast.` },
+        { t: `5:00–6:30 PM`, w: `Dinner at camp.`, n: `Proposed, not locked: camp burgers and chips. Organize the Day 7 packed lunch during dinner prep.` },
+        { t: `6:30–8:30 PM`, w: `Quiet evening at Big Pines.`, n: `Secure gear, charge devices, confirm the 12:00 PM checkout, and set the Day 7 departure for 6:00 AM.` }
       ],
+      facts: [{
+        h: `East Texas Oil Museum — verified facts`,
+        source: `Museum's own visit page (easttexasoilmuseum.kilgore.edu/visit, read Dec 3, 2026) and the Dec 3 plan.`,
+        items: [
+          `Address and contact: 1301 S Henderson Blvd, Kilgore, TX 75662 · (903) 983-8295 · ETOM@kilgore.edu.`,
+          `Hours: open Mon–Sat 9 AM–5 PM, last admission 4 PM; closed Sundays. Closed Dec 23–25, 2026 and Dec 31, 2026–Jan 1, 2027, so Wed Dec 30 is open.`,
+          `Admission: adults $10; children 3–11 $7; under 2 free; seniors and military 10% off. Tickets are sold at the museum only; no booking needed. Allow at least 1.5 hours.`,
+          `Your ticket allows same-day re-entry. Parking is free.`,
+          `Dogs: they wait in the tow vehicles during the visit. Use the same-day re-entry for a dog check at about 11:00 AM. Late-December Kilgore daytime highs are normally in the 50s; check the Dec 30 forecast closer to the date.`,
+          `Call to confirm: some older listings say Wed–Sat 10 AM–5 PM, so call (903) 983-8295 before the trip.`
+        ]
+      }],
+      lunch: {
+        h: `Lunch out in Kilgore — choose on the day`,
+        note: `Lunch is not part of the route or the KML. At lunch spots other than Edgar's, the dogs wait in the vehicles about 45 min in cool weather.`,
+        options: [
+          { place: `circleCafe`, kind: `Diner`, rating: `4.6 stars (103 reviews)`, hours: `Wed 5:30 AM–2:00 PM`, food: `Chicken fried steak, plate lunch specials, grits`, dist: `0.9 mi from the museum`, note: `Closes 2 PM.` },
+          { place: `mckays`, kind: `Southern buffet`, rating: `4.0 stars (71 reviews)`, hours: `Wed 10:45 AM–2:00 PM`, food: `Home cooking, salad bar, bread pudding`, dist: `2.0 mi from the museum`, note: `Closes 2 PM.` },
+          { place: `edgars`, kind: `Tacos`, rating: `4.8 stars (55 reviews)`, hours: `Wed 10 AM–8 PM`, food: `Street tacos, quesabirria, outdoor seating`, dist: `0.8 mi from the museum`, note: `The only option open past 2 PM; outdoor seating, so the dogs-wait-in-the-vehicles rule does not apply here.` },
+          { place: `countryTavern`, kind: `BBQ`, rating: ``, hours: `Hours not verified`, food: `BBQ ribs, since 1939`, dist: `6.8 mi / 10 min from the museum`, note: `Cell service drops out on FM 2767; download directions ahead.` }
+        ]
+      },
+      backups: [`exxonTyler`],
+      backupNote: `Backup for the Pilot top-off only; not part of the primary schedule.`,
       links: [{ label: `East Texas Oil Museum — visit info`, url: `https://easttexasoilmuseum.kilgore.edu/visit/` }],
-      meals: { b: `Camp`, l: `Camp`, d: `Camp` },
-      confirm: [`oilMuseum`, `laundryHours`]
+      meals: { b: `Camp`, l: `Out in Kilgore (choose on the day)`, d: `Camp` },
+      mealNotes: [
+        `PROPOSED — Breakfast, 7:30–8:30 AM at camp: eggs, bacon, toast, and coffee; or repeat the Aaron breakfast sandwich. Pack laundry bags and Day 7 lunch supplies afterward.`,
+        `Lunch, 12:00–1:00 PM: out in Kilgore. The party chooses on the day from Circle Cafe, McKay's Ranch House, Edgar's Big Taco #2, or Country Tavern (see the lunch dropdown).`,
+        `PROPOSED — Dinner, 5:00–6:30 PM at camp: camp burgers and chips. Organize the Day 7 packed lunch during dinner prep.`
+      ],
+      confirm: [`d6lunch`, `laundryHours`]
     },
     {
       n: 7, date: `2026-12-31`, dow: `Thu`, title: `Move from Big Pines to Dauphin Island`, short: `Tyler to Dauphin Island`,
-      depart: `06:00`, arrive: `17:21`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`], includeOrigin: true,
-      alert: `ARRIVAL DEADLINE: Thursday gatehouse closing is 6:30 PM, and guests are advised to arrive at least 45 minutes early. Register by about 5:45 PM. Route A arrives about 5:21 PM, only 24 minutes before that deadline; Route B arrives about 5:14 PM, only 31 minutes before it. The margin is thin. If anything runs long, use the campground's after-hours instructions once confirmed.`,
-      note: `Route A via I-20/I-59 is primary: {{dayMi:7}} miles / {{dayDrive:7}} driving, avoiding Baton Rouge and New Orleans. Route B via I-49/I-10 is the alternate and passes Baton Rouge before I-12 bypasses New Orleans. Both leave at 6:00 AM, include three fuel/dog stops and takeout lunch at the midday fuel stop, and arrive after the 5:04 PM sunset. Reference KML: day7-both-routes.kml (Route A red, Route B green, all 8 stops).`,
+      depart: `06:00`, arrive: `17:06`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`], includeOrigin: true,
+      alert: `ARRIVAL DEADLINE: Thursday gatehouse closing is 6:30 PM, and guests are advised to arrive at least 45 minutes early. Register by about 5:45 PM. Route A arrives about 5:06 PM, 39 minutes before that deadline; Route B arrives about 4:59 PM, 46 minutes before it. The margin is still modest. If anything runs long, use the campground's after-hours instructions once confirmed.`,
+      note: `Route A via I-20/I-59 is primary: {{dayMi:7}} miles / {{dayDrive:7}} driving, avoiding Baton Rouge and New Orleans. Route B via I-49/I-10 is the alternate and passes Baton Rouge before I-12 bypasses New Orleans. Both leave at 6:00 AM and include three 15-minute fuel/dog stops. Lunch is a packed lunch, organized during Day 6 dinner prep: get it out of the cooler at the midday fuel stop and eat on the road, with no takeout and no separate lunch stop. Route A arrives about 5:06 PM, just after the 5:04 PM sunset; Route B arrives about 4:59 PM, just before it; setup finishes in the dark either way. Reference KML: day7-both-routes.kml (Route A red, Route B green, all 8 stops).`,
       rows: [
         { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
         { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route A primary: I-20 / I-59 via Jackson and Hattiesburg.` },
-        { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used. Phone not verified, so none is shown.` },
-        { t: `11:26–11:56 AM`, w: `Fuel and Arby's takeout lunch at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. Eat on the road; no separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
-        { t: `2:28–2:43 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
-        { t: `~5:21 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 24 minutes. Setup finishes in the dark.` },
+        { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}, {{path:places.lovesMinden.phone}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used.` },
+        { t: `11:26–11:41 AM`, w: `Fuel at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. No separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
+        { t: `2:13–2:28 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
+        { t: `~5:06 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 39 minutes. Setup finishes in the dark.` },
         { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
         { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
       ],
@@ -437,23 +479,23 @@ window.TRIP = {
       backupNote: `Backup only; not part of the primary schedule.`,
       routePlans: {
         A: {
-          planLabel: `Route A · PRIMARY · I-20 / I-59`, arrive: `17:21`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, includeOrigin: true,
+          planLabel: `Route A · PRIMARY · I-20 / I-59`, arrive: `17:06`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, includeOrigin: true,
           after: `Route A total: 531.3 miles, 10 hr 23 min driving. At 11 mpg and $3.60/gal: 48.3 gal and $173.87 per vehicle, $347.74 combined. Longest fuel leg is 155.6 miles, using 14.1 gal and leaving about 4.1 gal in the Tacoma's 18.2-gal tank.`,
           backups: [`taTallulah`, `lovesTallulah`, `lovesFlowood`, `lovesHattiesburg294`, `pilotHattiesburg`, `pilotWestMonroe`],
           backupNote: `Backup only; not part of the primary schedule.`,
           rows: [
             { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
             { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route A primary: I-20 / I-59 via Jackson and Hattiesburg.` },
-            { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used. Phone not verified, so none is shown.` },
-            { t: `11:26–11:56 AM`, w: `Fuel and Arby's takeout lunch at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. Eat on the road; no separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
-            { t: `2:28–2:43 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
-            { t: `~5:21 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 24 minutes. Setup finishes in the dark.` },
+            { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}, {{path:places.lovesMinden.phone}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used.` },
+            { t: `11:26–11:41 AM`, w: `Fuel at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. No separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
+            { t: `2:13–2:28 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
+            { t: `~5:06 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 39 minutes. Setup finishes in the dark.` },
             { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
             { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
           ]
         },
         B: {
-          planLabel: `Route B · ALTERNATE · I-49 / I-10`, arrive: `17:14`, legs: [`d7b1`, `d7b2`, `d7b3`, `d7b4`], totalMi: 541.8, totalMin: 614, includeOrigin: true,
+          planLabel: `Route B · ALTERNATE · I-49 / I-10`, arrive: `16:59`, legs: [`d7b1`, `d7b2`, `d7b3`, `d7b4`], totalMi: 541.8, totalMin: 614, includeOrigin: true,
           after: `Route B total: 541.8 miles, 10 hr 14 min driving. At 11 mpg and $3.60/gal: 49.3 gal and $177.31 per vehicle, $354.62 combined. Longest fuel leg is 170.2 miles, using 15.5 gal and leaving about 2.7 gal in the Tacoma's 18.2-gal tank. This route is longer and adds Baton Rouge and New Year's Eve metro traffic.`,
           backups: [`lovesGrosseTete`, `taPortAllen`, `pilotPortAllen`, `petroHammond`, `pilotHammond`, `quartersOpelousas`, `truckstop167`],
           backupNote: `Backup only. Quarters Casino & Travel Plaza or Truckstop 167 are mid-leg top-off options if the gauge drops between Natchitoches and Port Allen.`,
@@ -461,9 +503,9 @@ window.TRIP = {
             { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
             { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route B alternate: I-49 / I-10 through Alexandria, Baton Rouge, and Slidell; I-12 bypasses New Orleans.` },
             { t: `8:50–9:05 AM`, w: `Fuel and dog break at {{place:natchitochesPlaza}}, {{addr:natchitochesPlaza}}, {{path:places.natchitochesPlaza.phone}}.`, n: `{{mi:d7b1}} miles / {{dur:d7b1}}; 14.4 gal used. Chevron with truck parking. Hours are TO CONFIRM.` },
-            { t: `12:16–12:46 PM`, w: `Fuel and takeout lunch at {{place:lovesPortAllen}}, {{addr:lovesPortAllen}}, {{path:places.lovesPortAllen.phone}}.`, n: `{{mi:d7b2}} miles / {{dur:d7b2}}; 15.5 gal used. Eat on the road; no separate lunch stop.` },
-            { t: `2:33–2:48 PM`, w: `Fuel and dog break at {{place:taSlidell}}, {{addr:taSlidell}}, {{path:places.taSlidell.phone}}.`, n: `{{mi:d7b3}} miles / {{dur:d7b3}}; 8.7 gal used. Open 24/7; Country Pride; 139 truck spaces.` },
-            { t: `~5:14 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.7 gal used. Register-by margin: 31 minutes. Setup finishes in the dark.` },
+            { t: `12:16–12:31 PM`, w: `Fuel at {{place:lovesPortAllen}}, {{addr:lovesPortAllen}}, {{path:places.lovesPortAllen.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7b2}} miles / {{dur:d7b2}}; 15.5 gal used. No separate lunch stop.` },
+            { t: `2:18–2:33 PM`, w: `Fuel and dog break at {{place:taSlidell}}, {{addr:taSlidell}}, {{path:places.taSlidell.phone}}.`, n: `{{mi:d7b3}} miles / {{dur:d7b3}}; 8.7 gal used. Open 24/7; Country Pride; 139 truck spaces.` },
+            { t: `~4:59 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.7 gal used. Register-by margin: 46 minutes. Setup finishes in the dark.` },
             { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
             { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
           ]
@@ -473,7 +515,7 @@ window.TRIP = {
         A: { gallonsEach: 48.3, costEach: 173.87, combined: 347.74 },
         B: { gallonsEach: 49.3, costEach: 177.31, combined: 354.62 }
       },
-      meals: { b: `Quick camp breakfast`, l: `Packed picnic lunch`, d: `Camp` },
+      meals: { b: `Quick camp breakfast`, l: `Packed lunch, eaten on the road`, d: `Camp` },
       confirm: [`dauphinArrival`, `dauphinSites`, `natchitochesHours`]
     },
     {
@@ -616,7 +658,7 @@ window.TRIP = {
       extraLinks: [{ label: `Campground guidelines`, url: `https://www.townofdauphinisland.org/campground-guidelines` }],
       sections: [
         { h: `What we have`, ul: [`A card-charge record of $162.24 for Dec 31–Jan 2 (2 nights). It lists no site numbers and no itemized hookup specification, and the Town's page says reservations are by phone only (no online or email booking).`, `Site numbers and hookups were NOT found in any source I could check; they are left to-confirm and not invented.`, `The Town's page says a two-night minimum payment is non-refundable and the balance is due on arrival; whether $162.24 is the full amount is to-confirm.`] },
-        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours verified Dec 3, 2026 from the Town pages: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Guests are advised to arrive at least 45 minutes before closing, so register by about 5:45 PM on Thu Dec 31. Route A arrives about 5:21 PM (24-minute margin); Route B about 5:14 PM (31-minute margin).`, `New Year's Eve hours, check-in time, and after-hours instructions if delayed remain TO CONFIRM. An email asking all three was sent Dec 3, 2026; no reply yet.`] },
+        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours verified Dec 3, 2026 from the Town pages: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Guests are advised to arrive at least 45 minutes before closing, so register by about 5:45 PM on Thu Dec 31. Route A arrives about 5:06 PM (39-minute margin); Route B about 4:59 PM (46-minute margin).`, `New Year's Eve hours, check-in time, and after-hours instructions if delayed remain TO CONFIRM. An email asking all three was sent Dec 3, 2026; no reply yet.`] },
         { h: `Verified campground rules`, ul: [`Pets are allowed, must be leashed, and owners must clean up after them.`, `Balance is due on arrival. Quiet time is 10:00 PM–7:00 AM.`, `Maximum 6 persons and 2 cars per site. Source: Town of Dauphin Island campground and guidelines pages, verified Dec 3, 2026.`] },
         { h: `Basecamp`, ul: [`The Town lists access to a secluded beach, the Audubon Bird Sanctuary, and public boat launches; verify current access and pet restrictions.`, `Day 8 keeps the campers here. Check fort and ferry holiday operations before choosing Fort Gaines or Fort Morgan. Refuel before the early Day 9 return.`] }
       ],
@@ -662,7 +704,7 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d49meals`, text: `Meals for Days 6–9 are not planned yet (Tyler / Big Pines Day 6, Dauphin Island Days 7–8, drive home Day 9). Day 5 meals are proposed, not locked.` },
+    { id: `d49meals`, text: `Meals for Days 7–9 are not planned yet (Dauphin Island Days 7–8, drive home Day 9). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
     { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
     { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },
@@ -670,9 +712,9 @@ window.TRIP = {
     { id: `unitedCanyonHours`, text: `United Supermarkets / United Express Canyon hours on Mon Dec 28 are not verified, and neither is trailer access to the lot.` },
     { id: `d4meals`, text: `Day 4 breakfast (simple camp breakfast) and dinner (one-pot sausage pasta) are proposed, not locked. Dogs on the MERUS trails are not verified.` },
     { id: `d5southfork`, text: `Southfork Ranch access and holiday conditions on Dec 29.` },
-    { id: `d5raceway`, text: `Raceway Decatur hours are not in the listing. The geocoder matched 1306 E Business 380 to 1306 N Business 287; the listing address and coordinates (33.240512, -97.572208) are the authority. Confirm the pin on the map.` },
+    { id: `d5raceway`, text: `Raceway Decatur hours are not in the listing, and the operator listing now shows the store as RaceTrac #7022 (1306 Woodruff Way, same parcel as 1306 E Business 380). The geocoder matched 1306 E Business 380 to 1306 N Business 287; the owner-supplied coordinates (33.240512, -97.572208) are the pin. Confirm the pin on the map.` },
     { id: `d5taExpress`, text: `TA Express Decatur is a backup only. Its listing says 3400 S US Highway 287, but the geocoder matched 3400 N Highway 287; confirm the pin on the map.` },
-    { id: `oilMuseum`, text: `East Texas Oil Museum Wed Dec 30 hours, admission, and parking.` },
+    { id: `d6lunch`, text: `Kilgore lunch options on Wed Dec 30: Circle Cafe and McKay's Ranch House close at 2:00 PM, and Country Tavern's hours are not verified (cell service drops out on FM 2767). Check hours on the day.` },
     { id: `laundryHours`, text: `Laundromat holiday hours; prices, machine counts, and payment methods were not verified.` },
     { id: `dauphinHours`, text: `Dauphin Island Campground New Year's Day hours.` },
     { id: `dauphinArrival`, text: `Dauphin Island Campground New Year's Eve hours, check-in time, and after-hours instructions if delayed. Email sent Dec 3, 2026; no reply yet.` },
@@ -687,7 +729,7 @@ window.TRIP = {
       `Day 2: Lucille's has no dog stop. Clinton and Elk City museums: dogs stay in the cars. Hutch's fuel stop and the Cross of Our Lord: dogs out. Cadillac Ranch: dogs in the cars (leashed dogs are welcome there). Keep a temperature check on every car stop.`,
       `Palo Duro (Days 2–4): 6-foot leash; never left alone in a vehicle or tied up; not allowed in buildings (secondary source citing TPWD). Confirm Lighthouse Trail dog rules.`,
       `Territory RV Park: keep dogs leashed outside the campers and pick up after them.`,
-      `Day 6: confirm a dog-safe temperature plan before leaving vehicles at the Oil Museum.`,
+      `Day 6: dogs wait in the tow vehicles at the Oil Museum (do a dog check at about 11:00 AM with same-day re-entry) and at Kilgore lunch spots other than Edgar's, about 45 min in cool weather. Late-December Kilgore highs are normally in the 50s; check the Dec 30 forecast.`,
       `Dauphin Island: pet rules and beach restrictions to confirm.`,
       `Carry water for every dog on every drive day; walk dogs at each fuel stop.`
     ]

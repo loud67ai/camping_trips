@@ -29,7 +29,7 @@
     const s = WL.dayStats(day), out = [];
     if (day.depart) out.push(chip(WL.fmtClock(WL.toMin(day.depart)), 'Depart'));
     if (day.arrive) out.push(chip(WL.arriveText(day), 'Arrive' + (day.arriveLocked ? ' (locked)' : '')));
-    if (s.mi) { out.push(chip(WL.num(s.mi) + ' mi', 'Mapped miles')); out.push(chip(WL.fmtDur(s.drive), 'Mapped drive')); }
+    if (s.mi) { out.push(chip(WL.mi1(s.mi) + ' mi', 'Mapped miles')); out.push(chip(WL.fmtDur(s.drive), 'Mapped drive')); }
     if (s.elapsed) out.push(chip(WL.fmtDur(s.elapsed), 'With stops'));
     out.push(chip(day.sunset, 'Sunset'));
     return h('div', { class: 'chips' }, out);
@@ -54,6 +54,10 @@
     const nodes = [h('h3', null, 'Google Maps links')];
     if (day.routeNote) nodes.push(h('p', { class: 'small' }, day.routeNote));
     nodes.push(h('ul', { class: 'maplinks' }, items));
+    if (day.lunch) {
+      nodes.push(h('h3', null, 'Lunch options (individual links; not part of the route)'));
+      nodes.push(h('ul', { class: 'maplinks' }, day.lunch.options.map(o => h('li', null, h('a', Object.assign({ class: 'btn', href: WL.mapsPlace(o.place) }, ext), 'Lunch option: ' + T.places[o.place].name), stopDetails(o.place)))));
+    }
     if (m.backups.length) {
       nodes.push(h('h3', null, 'Emergency backup stops'));
       if (day.backupNote) nodes.push(h('p', { class: 'small', html: tok(day.backupNote) }));
@@ -140,11 +144,34 @@
     return { wrap, sync };
   }
 
+  // Day-of lunch picker: no default selection; picking an option shows its details and a Maps link. Not part of the route.
+  function lunchBlock(l) {
+    const detail = h('div', { 'aria-live': 'polite' });
+    const select = h('select', { id: 'lunch-pick', 'aria-label': l.h, onchange: () => {
+      const o = l.options[Number(select.value)];
+      if (select.value === '' || !o) { detail.replaceChildren(); return; }
+      const p = T.places[o.place], rows = [
+        ['Type', o.kind + (o.rating ? ' · ' + o.rating : '')],
+        ['Hours', o.hours],
+        ['Known for', o.food],
+        ['Distance', o.dist],
+        ['Address', p.addr]
+      ];
+      if (p.phone) rows.push(['Phone', h('a', { href: 'tel:' + p.tel }, p.phone)]);
+      detail.replaceChildren(h('div', { class: 'card lunch-card' }, h('h4', null, p.name),
+        h('dl', { class: 'facts' }, rows.map(r => [h('dt', null, r[0]), h('dd', null, r[1])])),
+        h('p', { class: 'small' }, o.note),
+        h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.mapsPlace(o.place) }, ext), 'Open ' + p.name + ' in Google Maps'))));
+    } }, h('option', { value: '' }, 'Choose lunch on the day…'), l.options.map((o, i) => h('option', { value: String(i) }, T.places[o.place].name + ' — ' + o.kind)));
+    return h('div', { id: 'lunch' }, h('h3', null, l.h), h('p', { class: 'small' }, l.note), h('label', { class: 'lunch-label' }, h('span', null, 'Lunch option'), select), detail);
+  }
+
   function dayBodyContent(day) {
     const n = [chips(day)];
     if (day.alert) n.push(h('div', { class: 'note alert', html: tok(day.alert) }));
     n.push(h('div', { class: 'note', html: tok(day.note) }));
     n.push(schedule(day.rows));
+    if (day.lunch) n.push(lunchBlock(day.lunch));
     if (day.trailPick) n.push(trailPickBlock());
     if (day.facts) [].concat(day.facts).forEach(f => n.push(factsBlock(f)));
     if (day.legs && day.legs.length) { n.push(h('h3', null, 'Leg by leg')); n.push(legsList(day.legs)); }
@@ -184,7 +211,7 @@
   V.dayHeading = day => h('div', { class: 'day-head' }, h('h2', null, `Day ${day.n} · ${WL.dateLabel(day)}`), h('p', { class: 'sub' }, day.title));
 
   /* ---------- fuel + costs ---------- */
-  const LOCAL = { 3: 'Camp day', 6: 'Kilgore outing', 8: 'Island outings' };
+  const LOCAL = { 3: 'Camp day', 8: 'Island outings' };
   function cgReservationTotal(cg) { return cg.reservations.reduce((a, r) => a + (r.total != null ? r.total : (r.camping || 0) + (r.fee || 0) + (r.entry || 0)), 0); }
   V.cgTotal = cgReservationTotal;
 
@@ -203,7 +230,7 @@
       const rows = T.days.map(d => {
         const shown = d.n === 7 ? Object.assign({}, d, { routePlans: null }, d.routePlans.A) : d;
         const st = WL.dayStats(shown);
-        const dayMpg = d.n >= 5 ? mT : T.meta.mpg;
+        const dayMpg = d.fixedMpg || (d.n >= 5 ? mT : T.meta.mpg);
         const fixed = d.n === 5 ? d.fuelPlans['mpg' + mT] : (d.n === 7 ? {
           tacomaGallons: d.fuelRoutes.A.gallonsEach, tacomaCost: d.fuelRoutes.A.costEach,
           broncoGallons: d.fuelRoutes.A.gallonsEach, broncoCost: d.fuelRoutes.A.costEach,
@@ -228,23 +255,22 @@
         h('thead', null, h('tr', null, ['Day', 'Mapped miles', 'Mapped drive', 'Travel with stops', 'Tacoma gal', 'Tacoma cost', 'Bronco gal', 'Bronco cost', 'Combined'].map(x => h('th', null, x)))),
         h('tbody', null, rows.map(r => r.local
           ? h('tr', null, h('td', null, 'Day ' + r.d.n), h('td', { colspan: 2 }, 'Local / TBD'), h('td', null, LOCAL[r.d.n] || 'Camp day'), h('td', { colspan: 5 }, 'TBD'))
-          : h('tr', null, h('td', null, 'Day ' + r.d.n), h('td', { class: 'n' }, WL.num(r.st.mi)), h('td', { class: 'n' }, WL.fmtDur(r.st.drive)), h('td', { class: 'n' }, WL.fmtDur(r.st.elapsed)),
+          : h('tr', null, h('td', null, 'Day ' + r.d.n), h('td', { class: 'n' }, WL.mi1(r.st.mi)), h('td', { class: 'n' }, WL.fmtDur(r.st.drive)), h('td', { class: 'n' }, WL.fmtDur(r.st.elapsed)),
             h('td', { class: 'n' }, r.tGal.toFixed(2)), h('td', { class: 'n' }, WL.money(r.tCost)), h('td', { class: 'n' }, r.bGal.toFixed(2)), h('td', { class: 'n' }, WL.money(r.bCost)), h('td', { class: 'n' }, WL.money(r.combined))))),
-        h('tfoot', null, h('tr', null, h('th', null, 'Mapped subtotal'), h('th', { class: 'n' }, WL.num(tot.mi)), h('th', { class: 'n' }, WL.fmtDur(tot.drive)), h('th', { class: 'n' }, WL.fmtDur(tot.el)), h('th', { class: 'n' }, tot.tGal.toFixed(2)), h('th', { class: 'n' }, WL.money(tot.tCost)), h('th', { class: 'n' }, tot.bGal.toFixed(2)), h('th', { class: 'n' }, WL.money(tot.bCost)), h('th', { class: 'n' }, WL.money(tot.combined))))));
-      const cards = h('div', { class: 'only-trip' }, rows.filter(r => !r.local).map(r => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, `Day ${r.d.n} · ${WL.num(r.st.mi)} mi · ${WL.fmtDur(r.st.drive)}`),
+        h('tfoot', null, h('tr', null, h('th', null, 'Trip total (mapped)'), h('th', { class: 'n' }, WL.mi1(tot.mi)), h('th', { class: 'n' }, WL.fmtDur(tot.drive)), h('th', { class: 'n' }, WL.fmtDur(tot.el)), h('th', { class: 'n' }, tot.tGal.toFixed(2)), h('th', { class: 'n' }, WL.money(tot.tCost)), h('th', { class: 'n' }, tot.bGal.toFixed(2)), h('th', { class: 'n' }, WL.money(tot.bCost)), h('th', { class: 'n' }, WL.money(tot.combined))))));
+      const cards = h('div', { class: 'only-trip' }, rows.filter(r => !r.local).map(r => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, `Day ${r.d.n} · ${WL.mi1(r.st.mi)} mi · ${WL.fmtDur(r.st.drive)}`),
         h('p', { class: 'small' }, `Tacoma ${r.tGal.toFixed(1)} gal · ${WL.money(r.tCost)} — Bronco ${r.bGal.toFixed(1)} gal · ${WL.money(r.bCost)}`))),
-        h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, `Total · ${WL.num(tot.mi)} mi`), h('p', null, `Tacoma ${tot.tGal.toFixed(1)} gal · ${WL.money(tot.tCost)}`), h('p', null, `Bronco ${tot.bGal.toFixed(1)} gal · ${WL.money(tot.bCost)}`), h('p', null, h('strong', null, 'Combined ' + WL.money(tot.combined)))));
+        h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, `Total · ${WL.mi1(tot.mi)} mi`), h('p', null, `Tacoma ${tot.tGal.toFixed(1)} gal · ${WL.money(tot.tCost)}`), h('p', null, `Bronco ${tot.bGal.toFixed(1)} gal · ${WL.money(tot.bCost)}`), h('p', null, h('strong', null, 'Combined ' + WL.money(tot.combined)))));
       const d5 = T.days.find(d => d.n === 5);
       const d7 = T.days.find(d => d.n === 7);
       const day7Compare = h('div', null, h('h3', null, 'Day 7 route comparison'),
         h('div', { class: 'grid' }, ['A', 'B'].map(id => {
           const route = d7.routePlans[id], st = WL.dayStats(Object.assign({}, d7, { routePlans: null }, route)), fuel = d7.fuelRoutes[id];
           return h('div', { class: 'card' }, h('h4', null, id === 'A' ? 'Route A · Primary' : 'Route B · Alternate'),
-            h('p', null, `${WL.num(st.mi)} mi · ${WL.fmtDur(st.drive)} driving`),
+            h('p', null, `${WL.mi1(st.mi)} mi · ${WL.fmtDur(st.drive)} driving`),
             h('p', null, `${fuel.gallonsEach.toFixed(1)} gal / ${WL.money(fuel.costEach)} per vehicle`),
             h('p', null, h('strong', null, 'Combined ' + WL.money(fuel.combined))));
-        })),
-        h('p', { class: 'small' }, 'Corrected full-trip total using primary Route A: 2,673.5 − 409 + 531.3 = 2,795.8 mi. Source: prior itinerary total and Dec 3, 2026 OSRM Route A. The mapped table subtotal excludes local and other unmeasured itinerary driving.'));
+        })));
       const compare = h('div', null, h('h3', null, 'Day 5 plan comparison'),
         h('div', { class: 'grid' }, T.meta.tacomaMpgChoices.map(mpg => {
           const p = d5.fuelPlans['mpg' + mpg], s = WL.dayStats(WL.dayForDisplay(d5, mpg));
@@ -256,7 +282,7 @@
               broncoGallons: d.fuelRoutes.A.gallonsEach, broncoCost: d.fuelRoutes.A.costEach,
               combined: d.fuelRoutes.A.combined
             } : null);
-            const dayMpg = d.n >= 5 ? mpg : T.meta.mpg;
+            const dayMpg = d.fixedMpg || (d.n >= 5 ? mpg : T.meta.mpg);
             a.mi += ds.mi;
             a.tGal += fixed ? fixed.tacomaGallons : ds.mi / dayMpg;
             a.tCost += fixed ? fixed.tacomaCost : ds.mi / dayMpg * price;
@@ -266,13 +292,15 @@
             return a;
           }, { mi: 0, tGal: 0, tCost: 0, bGal: 0, bCost: 0, combined: 0 });
           return h('div', { class: 'card' }, h('h4', null, mpg === 12 ? 'Plan A · 12 mpg' : 'Plan B · 10 mpg'),
-            h('p', null, `${WL.num(s.mi)} mi · ${WL.fmtDur(s.drive)} driving`),
+            h('p', null, `${WL.mi1(s.mi)} mi · ${WL.fmtDur(s.drive)} driving`),
             h('p', null, `Tacoma ${p.tacomaGallons.toFixed(1)} gal / ${WL.money(p.tacomaCost)}`),
             h('p', null, `Bronco ${p.broncoGallons.toFixed(1)} gal / ${WL.money(p.broncoCost)}`),
             h('p', null, h('strong', null, 'Day 5 combined ' + WL.money(p.combined))),
-            h('p', { class: 'small' }, `Mapped trip total: ${WL.num(WL.r1(trip.mi))} mi · Tacoma ${trip.tGal.toFixed(1)} gal / ${WL.money(trip.tCost)} · Bronco ${trip.bGal.toFixed(1)} gal / ${WL.money(trip.bCost)} · combined ${WL.money(trip.combined)}`));
+            h('p', { class: 'small' }, `Mapped trip total: ${WL.mi1(trip.mi)} mi · Tacoma ${trip.tGal.toFixed(1)} gal / ${WL.money(trip.tCost)} · Bronco ${trip.bGal.toFixed(1)} gal / ${WL.money(trip.bCost)} · combined ${WL.money(trip.combined)}`));
         })));
-      body.replaceChildren(compare, day7Compare, tbl, cards, h('p', { class: 'source', html: 'Mapped road legs only; local drives to trailheads, Kilgore and island outings, and off-road miles are not measured. Day 5 includes the scheduled Southfork stop. Day 7 uses primary Route A; Day 9 uses the itinerary\'s road estimate. Not live holiday traffic. ' + tok(T.meta.method) }));
+      const totalNote = h('div', { class: 'note' }, h('strong', null, `Trip total: ${WL.mi1(tot.mi)} mi`),
+        ` = ${rows.filter(r => !r.local).map(r => `Day ${r.d.n} ${WL.mi1(r.st.mi)}`).join(' + ')}. Method: each day's mapped legs added together (Day 5 follows the selected Tacoma plan, Day 7 uses primary Route A, Day 9 uses the itinerary's road estimate); drive time totals ${WL.fmtDur(tot.drive)} and travel with stops ${WL.fmtDur(tot.el)}. Day 6's local Kilgore loop is included. Day 3 and Day 8 outings, trailhead and island drives, and off-road miles are not measured.`);
+      body.replaceChildren(compare, day7Compare, tbl, totalNote, cards, h('p', { class: 'source', html: 'Mapped road legs only; local drives to trailheads and island outings, and off-road miles are not measured. Day 5 includes the scheduled Southfork stop. Day 6 and Day 7 are fixed at 11 mpg per vehicle. Day 7 uses primary Route A; Day 9 uses the itinerary\'s road estimate. Not live holiday traffic. ' + tok(T.meta.method) }));
     }
     document.addEventListener('wl-mpg', draw); draw();
     return wrap;
