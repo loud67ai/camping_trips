@@ -9,13 +9,13 @@ window.TRIP = {
     start: `2026-12-25`,
     end: `2027-01-02`,
     mpg: 11,
+    tacomaMpgChoices: [12, 10],
     fuelPrice: 3.60,
     tankTacoma: 18.2,
     tankBronco: 20.8,
-    southfork: { mi: 17, min: 34 },
     d2fuel: { mi: 178.6 },
-    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 Option B plan, routed with Valhalla (OpenStreetMap-based): six legs adding to 718.0 miles, 11 hr 06 min driving, 2 hr 25 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Days 4, 5, 7 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel = miles ÷ mpg × price per gallon at ${'$'}3.60/gal and 11 mpg per vehicle. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
-    sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts) and the Day 1 and Day 2 drive plans and meal planning of Dec 2, 2026. Verification sources are cited beside each fact.`
+    method: `Method: Day 1 miles and times are Aaron's Dec 2, 2026 Option B plan, routed with Valhalla (OpenStreetMap-based): six legs adding to 718.0 miles, 11 hr 06 min driving, 2 hr 25 min of stops. Day 2 miles and times are Aaron's Dec 2, 2026 plan, routed with OSRM: 273.6 miles, 5 hr 37 min (335 minutes of driving plus a 2-minute wait for the Clinton museum to open at 9:00). Day 5 miles and times are the Dec 3, 2026 OSRM-routed Plan A and Plan B legs. Day 7 miles and times are the Dec 3, 2026 OSRM-routed Route A and Route B legs. Days 4 and 9 use the Google Maps estimates recorded in V1 (checked Sep 29, 2026). Miles are shown to one decimal where the plan gives them, with no towing allowance. Fuel is priced at ${'$'}3.60/gal. The Tacoma uses 11 mpg through Day 4 and the selected 12 or 10 mpg from Day 5 forward except Day 7, where both supplied route estimates use 11 mpg per vehicle; the Bronco stays at 11 mpg. Tacoma tank 18.2 gal (2025 TRD Off-Road spec), Bronco 20.8 gal. Every time is Central Standard Time; all stops on the loop, including Evansville, are in the Central zone. "Travel with stops" is departure-to-arrival on the schedule. Re-check any leg with its Google Maps link.`,
+    sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts), the Day 1 and Day 2 drive plans and meal planning of Dec 2, 2026, the Dec 3 Day 5 and Day 7 OSRM plans, Tyler State Park's Dec 3 late-arrival email, and Town of Dauphin Island pages verified Dec 3. Verification sources are cited beside each fact.`
   },
 
   travelers: [
@@ -56,13 +56,38 @@ window.TRIP = {
     merus: { name: `MERUS Adventure Park`, addr: `4510 County Road 9, Claude, TX 79019`, phone: `(806) 944-5393`, tel: `+18069445393`, parking: `Free truck-and-trailer parking at the main gates`, ll: `34.95439,-101.46856` },
     merus311: { name: `MERUS Site 311`, addr: `East Rise Camp`, ll: `34.930048974379446,-101.45786800902884`, dirLL: true },
     allsups: { name: `Allsup's #2399`, addr: `225 W 1st St, Claude, TX` },
+    taVernon: { name: `TA Vernon`, addr: `2817 US Hwy 287 W, Vernon, TX 76384`, phone: `(940) 553-7121`, tel: `+19405537121`, hours: `Open 24 hours` },
+    cefcoVernon: { name: `CEFCO Travel Center`, addr: `2822 US-287, Vernon, TX`, phone: `(940) 552-7700`, tel: `+19405527700`, hours: `Open 24/7`, parking: `Dog park` },
     loves269: { name: `Love's Travel Stop #269`, addr: `1124 Central Fwy E, Wichita Falls, TX` },
+    racewayDecatur: { name: `Raceway`, addr: `1306 E Business 380, Decatur, TX 76234`, phone: `(940) 980-1440`, tel: `+19409801440`, ll: `33.240512,-97.572208`, dirLL: true },
+    taExpressDecatur: { name: `TA Express Decatur`, addr: `3400 S US Highway 287, Decatur, TX`, phone: `(940) 245-8146`, tel: `+19402458146`, hours: `Store 10:30 AM–10:00 PM; fuel listed 24 hours` },
+    quickAlsDecatur: { name: `Quick Al's Truck Stop (Exxon)`, addr: `1105 US-287, Decatur, TX`, phone: `(817) 954-8884`, tel: `+18179548884`, hours: `5:00 AM–10:00 PM` },
     taTerrell: { name: `TA Travel Center`, addr: `1700 Wilson Rd, Terrell, TX` },
     bigpines: { name: `Big Pines Campground, Tyler State Park`, addr: `789 Park Road 16, Tyler, TX 75706` },
+    pilotTyler: { name: `Pilot Travel Center`, addr: `FM 14, Tyler, TX` },
+    lovesMinden: { name: `Love's Travel Stop #289`, addr: `1703 Hwy 531, Minden, LA 71055` },
+    lovesVicksburg: { name: `Love's Travel Stop #776`, addr: `700 Ceres Blvd, Vicksburg, MS 39183 (I-20 Exit 15)`, phone: `(601) 636-6088`, tel: `+16016366088`, hours: `Open 24/7`, parking: `94 truck spaces; Arby's` },
+    lovesHattiesburg565: { name: `Love's Travel Stop #565`, addr: `283 Ira Hudson Rd, Hattiesburg, MS (I-59 Exit 59)`, phone: `(601) 255-6466`, tel: `+16012556466` },
+    taTallulah: { name: `TA Tallulah`, addr: `224 US-65, Tallulah, LA (I-20 Exit 171)`, phone: `(318) 574-5900`, tel: `+13185745900`, hours: `Open 24/7`, parking: `Dog park` },
+    lovesTallulah: { name: `Love's Travel Stop #237`, addr: `227 Hwy 65 S, Tallulah, LA`, phone: `(318) 574-6413`, tel: `+13185746413`, hours: `Open 24/7`, parking: `Arby's` },
+    lovesFlowood: { name: `Love's Travel Stop #420`, addr: `730 Hwy 80 E, Flowood, MS (I-20 Exit 47)`, phone: `(601) 420-8324`, tel: `+16014208324` },
+    lovesHattiesburg294: { name: `Love's Travel Stop #294`, addr: `6068 US-49, Hattiesburg, MS (I-59 Exit 67B)`, hours: `Open 24/7`, parking: `Hardee's` },
+    pilotHattiesburg: { name: `Pilot Travel Center #303`, addr: `6135 US-49, Hattiesburg, MS (I-59 Exit 67B)`, hours: `Open 24/7`, parking: `Subway` },
+    pilotWestMonroe: { name: `Pilot Travel Center #428`, addr: `300 Well Rd, West Monroe, LA (I-20 Exit 112)`, phone: `(318) 329-3590`, tel: `+13183293590` },
+    natchitochesPlaza: { name: `Natchitoches Travel Plaza (Shop-A-Lott)`, addr: `5422 University Pkwy, Natchitoches, LA (I-49 Exit 138)`, phone: `(318) 357-0365`, tel: `+13183570365`, gas: `Chevron`, parking: `Truck parking` },
+    lovesPortAllen: { name: `Love's Travel Stop #240`, addr: `751 Lobdell Hwy S, Port Allen, LA (I-10 Exit 151)`, phone: `(225) 389-9111`, tel: `+12253899111` },
+    taSlidell: { name: `TA Slidell`, addr: `1682 Gause Blvd, Slidell, LA (I-10 Exit 266)`, phone: `(985) 674-5424`, tel: `+19856745424`, hours: `Open 24/7`, parking: `Country Pride; 139 truck spaces` },
+    lovesGrosseTete: { name: `Love's Travel Stop #503`, addr: `27155 Eddie Robinson Sr Dr, Grosse Tete, LA (I-10 Exit 139)` },
+    taPortAllen: { name: `TA Port Allen`, addr: `10515 N River Rd, Port Allen, LA (I-10 Exit 151)` },
+    pilotPortAllen: { name: `Pilot Travel Center #275`, addr: `5320 N Lobdell Hwy, Port Allen, LA (I-10 Exit 151)` },
+    petroHammond: { name: `Petro Hammond`, addr: `I-12/I-55 Exit 40, Hammond, LA` },
+    pilotHammond: { name: `Pilot Travel Center #300`, addr: `I-12 Exit 40, Hammond, LA` },
+    quartersOpelousas: { name: `Quarters Casino & Travel Plaza`, addr: `165 Hwy 744, Opelousas, LA (I-49 Exit 23)`, phone: `(337) 948-1946`, tel: `+13379481946` },
+    truckstop167: { name: `Truckstop 167`, addr: `227 Hwy 167, Opelousas, LA`, phone: `(337) 594-8782`, tel: `+13375948782` },
     dauphin: { name: `Dauphin Island Campground`, addr: `109 Bienville Blvd, Dauphin Island, AL 36528` },
     washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708` },
     planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542` },
-    southfork: { name: `Southfork Ranch`, addr: `Parker, TX` },
+    southfork: { name: `Southfork Ranch`, addr: `3700 Hogge Dr, Parker, TX 75002` },
     oilmuseum: { name: `East Texas Oil Museum`, addr: `Kilgore, TX` },
     evansville: { name: `Home (Evansville)`, addr: `8650 Manchester Ct, Evansville, IN 47725`, addrOnly: true }
   },
@@ -91,15 +116,31 @@ window.TRIP = {
     d4l1: { fuel: true, from: `hackberry`, to: `unitedCanyon`, mi: 17.0, min: 27, stop: 65, stopNote: `Fuel both vehicles + groceries; propane at Ace Hardware nearby (allow 35 min towing)` },
     d4l2: { from: `unitedCanyon`, to: `merus`, mi: 42.9, min: 75, stop: 0, stopNote: `Drop both campers at the main-gate parking` },
 
-    d5l1: { fuel: true, from: `merus`, to: `allsups`, mi: 17, min: 25, stop: 25, stopNote: `Fuel + dog break` },
-    d5l2: { fuel: true, from: `allsups`, to: `loves269`, mi: 198, min: 179, stop: 45, stopNote: `Fuel + packed lunch` },
-    d5l3: { fuel: true, from: `loves269`, to: `taTerrell`, mi: 172, min: 189, stop: 20, stopNote: `Fuel + dog break` },
-    d5l4: { from: `taTerrell`, to: `bigpines`, mi: 63, min: 61, stop: 0 }
+    d5a1: { fuel: true, from: `merus`, to: `allsups`, mi: 16.8, min: 32, stop: 20, stopNote: `Fuel both vehicles` },
+    d5a2: { fuel: true, from: `allsups`, to: `loves269`, mi: 197.6, min: 212, stop: 45, stopNote: `Fuel + packed lunch + restroom + dog break` },
+    d5a3: { from: `loves269`, to: `southfork`, mi: 142.6, min: 163, stop: 30, stopNote: `Photo stop` },
+    d5a4: { fuel: true, from: `southfork`, to: `taTerrell`, mi: 43.6, min: 62, stop: 20, stopNote: `Fuel + restroom + dog break` },
+    d5a5: { from: `taTerrell`, to: `bigpines`, mi: 61.5, min: 64, stop: 0 },
+    d5b1: { fuel: true, from: `merus`, to: `allsups`, mi: 16.8, min: 32, stop: 20, stopNote: `Fuel both vehicles` },
+    d5b2: { fuel: true, from: `allsups`, to: `taVernon`, mi: 143.7, min: 154, stop: 20, stopNote: `Tacoma top-off` },
+    d5b3: { fuel: true, from: `taVernon`, to: `loves269`, mi: 53.9, min: 58, stop: 45, stopNote: `Fuel + packed lunch + restroom + dog break` },
+    d5b4: { fuel: true, from: `loves269`, to: `racewayDecatur`, mi: 72.9, min: 79, stop: 20, stopNote: `Tacoma top-off` },
+    d5b5: { from: `racewayDecatur`, to: `southfork`, mi: 69.8, min: 85, stop: 30, stopNote: `Photo stop` },
+    d5b6: { fuel: true, from: `southfork`, to: `taTerrell`, mi: 43.6, min: 62, stop: 20, stopNote: `Fuel + restroom + dog break` },
+    d5b7: { from: `taTerrell`, to: `bigpines`, mi: 61.5, min: 64, stop: 0 },
+
+    d7a1: { fuel: true, from: `bigpines`, to: `lovesMinden`, mi: 126.2, min: 139, stop: 15, stopNote: `Fuel + dog break; phone not verified`, fuelUsed: 11.5 },
+    d7a2: { fuel: true, from: `lovesMinden`, to: `lovesVicksburg`, mi: 155.6, min: 172, stop: 30, stopNote: `Fuel + Arby's takeout lunch; eat on the road`, fuelUsed: 14.1 },
+    d7a3: { fuel: true, from: `lovesVicksburg`, to: `lovesHattiesburg565`, mi: 125.0, min: 152, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.4 },
+    d7a4: { from: `lovesHattiesburg565`, to: `dauphin`, mi: 124.4, min: 158, stop: 0, fuelUsed: 11.3 },
+    d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break; hours to confirm`, fuelUsed: 14.4 },
+    d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 30, stopNote: `Fuel + takeout lunch; eat on the road`, fuelUsed: 15.5 },
+    d7b3: { fuel: true, from: `lovesPortAllen`, to: `taSlidell`, mi: 95.3, min: 107, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 8.7 },
+    d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 }
   },
 
   // mapped totals for days where the leg-by-leg stops are not yet chosen
   mappedOnly: {
-    d7: { from: `bigpines`, to: `dauphin`, mi: 533, min: 505, note: `Fuel-stop locations still to be chosen against the actual route and 11 mpg range.` },
     d9: { from: `dauphin`, to: `evansville`, mi: 639, min: 578, note: `Fuel-stop locations still to be chosen along the confirmed northbound route.` }
   },
 
@@ -293,24 +334,69 @@ window.TRIP = {
     },
     {
       n: 5, date: `2026-12-29`, dow: `Tue`, title: `Move from MERUS to Big Pines Campground, Tyler`, short: `MERUS to Tyler`,
-      depart: `07:15`, arrive: `17:30`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, legs: [`d5l1`, `d5l2`, `d5l3`, `d5l4`], weather: `tyler`, kind: `drive`, services: [`washateria`], stopPlaces: [`southfork`],
-      alert: `Arrival may be around or after the {{sunset:5}} sunset, and after the park office closes. Arrange after-hours entry with Tyler State Park before leaving MERUS.`,
-      note: `Tow both campers from MERUS to Big Pines, {{dayMi:5}} miles via Claude, Wichita Falls, and Terrell ({{dayDrive:5}} of mapped driving; about {{dayElapsed:5}} on the schedule). Fuel at the first opportunity in Claude, combine the next fuel stop with lunch in Wichita Falls, and top off at TA Terrell. Southfork Ranch is optional only if well ahead (it adds about {{path:meta.southfork.mi}} miles / {{path:meta.southfork.min}} minutes plus the photo stop and is not in the totals). Laundry is nearby at the Washateria — see Day 6.`,
-      rows: [
-        { t: `5:30–6:15 AM`, w: `Breakfast at MERUS Site 311.`, n: `Pack lunch and dog water; prepare for a long towing day.` },
-        { t: `6:15–7:15 AM`, w: `Break down the boondock site and hitch both campers.`, n: `Check tires, hitch, lights, battery, water, and recovery gear.` },
-        { t: `7:15–7:50 AM`, w: `Leave MERUS and drive to Claude.`, n: `Follow park exit instructions; about {{mi:d5l1}} miles to the first fuel stop.` },
-        { t: `7:50–8:15 AM`, w: `Fuel both vehicles at {{place:allsups}}, {{addr:allsups}}.`, n: `Top off after Day 4 overlanding; confirm trailer clearance.` },
-        { t: `8:15–11:35 AM`, w: `Drive toward Wichita Falls.`, n: `About {{mi:d5l2}} miles; monitor the smaller Bronco tank and stop earlier if range is tight.` },
-        { t: `11:35 AM–12:20 PM`, w: `Fuel, packed lunch, restroom, and dog break at {{place:loves269}}, {{addr:loves269}}.`, n: `Allow about {{stop:d5l2}} minutes; inspect both rigs.` },
-        { t: `12:20–3:55 PM`, w: `Drive toward TA Terrell; optional Southfork Ranch photo stop around 3:15 PM if well ahead.`, n: `About {{mi:d5l3}} miles. Bypass Southfork to protect camp arrival.` },
-        { t: `3:55–4:15 PM`, w: `Top off at {{place:taTerrell}}, {{addr:taTerrell}}.`, n: `Restroom and dog break before the final Tyler approach.` },
-        { t: `4:15–5:30 PM`, w: `Drive to Big Pines Campground, Tyler State Park.`, n: `About {{mi:d5l4}} miles; arrival may be after sunset.` },
-        { t: `Evening`, w: `Set up Sites BP-306 and BP-308, eat dinner, prepare for Day 6.`, n: `Use Day 4 groceries; confirm after-hours entry in advance.` }
+      depart: `07:15`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, weather: `tyler`, kind: `drive`, services: [`washateria`],
+      alert: `Dark setup: arrival is about {{arrive:5}}, after the {{sunset:5}} sunset. Tyler State Park's gates stay open until 10:00 PM, so either plan enters normally. Gate code 7358 is needed only after 10:00 PM.`,
+      note: `Southfork Ranch is a scheduled 30-minute photo stop in both plans. The 12 mpg Tacoma plan needs no extra fuel stops and arrives about 6:03 PM; the 10 mpg plan adds Tacoma top-offs in Vernon and Decatur and arrives about 6:44 PM. The Bronco stays at 11 mpg. Laundry is nearby at the Washateria — see Day 6.`,
+      plans: {
+        mpg12: {
+          planLabel: `Plan A · Tacoma 12 mpg`, arrive: `18:03`, legs: [`d5a1`, `d5a2`, `d5a3`, `d5a4`, `d5a5`],
+          includeOrigin: true,
+          rows: [
+            { t: `5:30–6:15 AM`, w: `Breakfast at MERUS Site 311; pack lunch and dog water.`, n: `Proposed: oatmeal or cereal with coffee.` },
+            { t: `6:15–7:15 AM`, w: `Break down the boondock site and hitch both campers.`, n: `Check tires, hitch, lights, battery, water, and recovery gear.` },
+            { t: `7:15–7:47 AM`, w: `MERUS → Claude.`, n: `{{mi:d5a1}} miles / {{dur:d5a1}} (OSRM).` },
+            { t: `7:47–8:07 AM`, w: `Fuel both vehicles at {{place:allsups}}, {{addr:allsups}}.`, n: `Top off after Day 4 overlanding; confirm trailer clearance.` },
+            { t: `8:07–11:39 AM`, w: `Claude → Wichita Falls.`, n: `{{mi:d5a2}} miles / {{dur:d5a2}} (OSRM). Tacoma uses 16.5 gal, leaving 1.7 gal.` },
+            { t: `11:39 AM–12:24 PM`, w: `Fuel, packed lunch, restroom, and dog break at {{place:loves269}}, {{addr:loves269}}.`, n: `Inspect both rigs.` },
+            { t: `12:24–3:07 PM`, w: `Wichita Falls → Southfork Ranch.`, n: `{{mi:d5a3}} miles / {{dur:d5a3}} (OSRM).` },
+            { t: `3:07–3:37 PM`, w: `Southfork Ranch, {{addr:southfork}} — photo stop.`, n: `Scheduled 30-minute stop.` },
+            { t: `3:37–4:39 PM`, w: `Southfork Ranch → TA Travel Center, Terrell.`, n: `{{mi:d5a4}} miles / {{dur:d5a4}} (OSRM). Wichita Falls → Terrell via Southfork is 186.2 miles and uses 15.5 gal, leaving 2.7 gal.` },
+            { t: `4:39–4:59 PM`, w: `Top off at {{place:taTerrell}}, {{addr:taTerrell}}.`, n: `Restroom and dog break.` },
+            { t: `4:59–6:03 PM`, w: `Terrell → Big Pines Campground, Tyler State Park.`, n: `{{mi:d5a5}} miles / {{dur:d5a5}} (OSRM).` },
+            { t: `~6:03 PM`, w: `Arrive Big Pines, Sites BP-306 and BP-308.`, n: `Dark setup. Dinner at camp; prepare for Day 6.` }
+          ]
+        },
+        mpg10: {
+          planLabel: `Plan B · Tacoma 10 mpg`, arrive: `18:44`, legs: [`d5b1`, `d5b2`, `d5b3`, `d5b4`, `d5b5`, `d5b6`, `d5b7`],
+          includeOrigin: true, backups: [`cefcoVernon`, `taExpressDecatur`, `quickAlsDecatur`],
+          backupNote: `Vernon backup: CEFCO across US-287. Decatur backups: TA Express and Quick Al's; verify the TA Express pin before relying on it.`,
+          rows: [
+            { t: `5:30–6:15 AM`, w: `Breakfast at MERUS Site 311; pack lunch and dog water.`, n: `Proposed: oatmeal or cereal with coffee.` },
+            { t: `6:15–7:15 AM`, w: `Break down the boondock site and hitch both campers.`, n: `Check tires, hitch, lights, battery, water, and recovery gear.` },
+            { t: `7:15–7:47 AM`, w: `MERUS → Claude.`, n: `{{mi:d5b1}} miles / {{dur:d5b1}} (OSRM).` },
+            { t: `7:47–8:07 AM`, w: `Fuel both vehicles at {{place:allsups}}, {{addr:allsups}}.`, n: `Top off after Day 4 overlanding; confirm trailer clearance.` },
+            { t: `8:07–10:41 AM`, w: `Claude → TA Vernon.`, n: `{{mi:d5b2}} miles / {{dur:d5b2}} (OSRM).` },
+            { t: `10:41–11:01 AM`, w: `Top off the Tacoma at {{place:taVernon}}, {{addr:taVernon}}, {{path:places.taVernon.phone}}.`, n: `TravelCenters of America truck stop, open 24 hours. CEFCO is the backup across the road.` },
+            { t: `11:01–11:59 AM`, w: `TA Vernon → Love's #269, Wichita Falls.`, n: `{{mi:d5b3}} miles / {{dur:d5b3}} (OSRM).` },
+            { t: `11:59 AM–12:44 PM`, w: `Fuel, packed lunch, restroom, and dog break at {{place:loves269}}, {{addr:loves269}}.`, n: `Inspect both rigs.` },
+            { t: `12:44–2:03 PM`, w: `Wichita Falls → Raceway, Decatur.`, n: `{{mi:d5b4}} miles / {{dur:d5b4}} (OSRM).` },
+            { t: `2:03–2:23 PM`, w: `Top off the Tacoma at {{place:racewayDecatur}}, {{addr:racewayDecatur}}, {{path:places.racewayDecatur.phone}}.`, n: `Listing address and coordinates 33.240512, -97.572208 are authoritative; confirm the pin and hours.` },
+            { t: `2:23–3:48 PM`, w: `Raceway → Southfork Ranch.`, n: `{{mi:d5b5}} miles / {{dur:d5b5}} (OSRM).` },
+            { t: `3:48–4:18 PM`, w: `Southfork Ranch, {{addr:southfork}} — photo stop.`, n: `Scheduled 30-minute stop.` },
+            { t: `4:18–5:20 PM`, w: `Southfork Ranch → TA Travel Center, Terrell.`, n: `{{mi:d5b6}} miles / {{dur:d5b6}} (OSRM).` },
+            { t: `5:20–5:40 PM`, w: `Top off at {{place:taTerrell}}, {{addr:taTerrell}}.`, n: `Restroom and dog break.` },
+            { t: `5:40–6:44 PM`, w: `Terrell → Big Pines Campground, Tyler State Park.`, n: `{{mi:d5b7}} miles / {{dur:d5b7}} (OSRM).` },
+            { t: `~6:44 PM`, w: `Arrive Big Pines, Sites BP-306 and BP-308.`, n: `Dark setup. Dinner at camp; prepare for Day 6.` }
+          ]
+        }
+      },
+      fuelPlans: {
+        mpg12: { tacomaGallons: 38.5, tacomaCost: 138.63, broncoGallons: 42.0, broncoCost: 151.24, combined: 289.87 },
+        mpg10: { tacomaGallons: 46.2, tacomaCost: 166.39, broncoGallons: 42.0, broncoCost: 151.24, combined: 317.63 }
+      },
+      lateArrival: [
+        `Gates do not close until 10:00 PM, so either planned arrival enters with no problem. Gate code 7358 is needed only after 10:00 PM; both Oct 2 ReserveAmerica confirmation emails list the same code.`,
+        `The late-arrivals list is at the brown bulletin board in front of the office, also the self-pay station. Fill out an envelope with the reservation information for a temporary vehicle permit, then register at Headquarters the next morning.`,
+        `Tyler State Park: 789 Park Road 16, Tyler, TX 75706 · (903) 597-5338 · TylerSP@tpwd.texas.gov. Office hours Mon–Fri 8:00 AM–5:00 PM.`,
+        `Source: Brianna Lebaron, Tyler State Park, email reply "Late arrival instructions," Dec 3, 2026 at 12:00 PM CST.`
       ],
-      links: [{ label: `Southfork Ranch (optional)`, url: `https://southforkranch.com/tours/` }],
       meals: { b: `MERUS camp`, l: `Packed lunch`, d: `Camp` },
-      confirm: [`bigPinesLate`, `d5southfork`]
+      mealNotes: [
+        `PROPOSED — Breakfast, 5:30–6:15 AM at MERUS: oatmeal or cereal with coffee. Ingredients are on the Day 4 Canyon grocery list.`,
+        `PROPOSED — Lunch at Love's Wichita Falls: packed turkey sandwiches, fruit, chips, and water. The Day 4 Canyon shop needs double the deli turkey and bread for the Day 4 trail lunch plus this lunch; do not move that grocery list here.`,
+        `PROPOSED — Dinner at Big Pines: one-pot beef stew (beef, potatoes, carrots, canned tomatoes) on the propane stove, with bread. Buy the ingredients during the Day 4 Canyon shop so no Tyler grocery run is needed after dark. Alternative not chosen: grilled chicken with foil-packet potatoes and vegetables.`
+      ],
+      confirm: [`d5southfork`, `d5raceway`, `d5taExpress`]
     },
     {
       n: 6, date: `2026-12-30`, dow: `Wed`, title: `Big Pines basecamp and East Texas Oil Museum`, short: `Oil Museum + laundry`,
@@ -334,24 +420,61 @@ window.TRIP = {
     },
     {
       n: 7, date: `2026-12-31`, dow: `Thu`, title: `Move from Big Pines to Dauphin Island`, short: `Tyler to Dauphin Island`,
-      depart: `06:00`, arrive: `16:35`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [], mapped: `d7`, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`],
-      alert: `Setup may continue after the {{sunset:7}} sunset. Confirm gatehouse access and bring safe lighting. Fuel-stop locations are provisional.`,
-      note: `Plan about {{dayMi:7}} miles / {{dayDrive:7}} moving, plus the listed fuel, dog and lunch stops: {{dayElapsed:7}} from departure to arrival. A {{depart:7}} departure puts arrival around {{arrive:7}} before additional towing or traffic delays. Keep New Year's Eve simple after the long tow. Checkout at Big Pines is 12:00 PM.`,
+      depart: `06:00`, arrive: `17:21`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`], includeOrigin: true,
+      alert: `ARRIVAL DEADLINE: Thursday gatehouse closing is 6:30 PM, and guests are advised to arrive at least 45 minutes early. Register by about 5:45 PM. Route A arrives about 5:21 PM, only 24 minutes before that deadline; Route B arrives about 5:14 PM, only 31 minutes before it. The margin is thin. If anything runs long, use the campground's after-hours instructions once confirmed.`,
+      note: `Route A via I-20/I-59 is primary: {{dayMi:7}} miles / {{dayDrive:7}} driving, avoiding Baton Rouge and New Orleans. Route B via I-49/I-10 is the alternate and passes Baton Rouge before I-12 bypasses New Orleans. Both leave at 6:00 AM, include three fuel/dog stops and takeout lunch at the midday fuel stop, and arrive after the 5:04 PM sunset. Reference KML: day7-both-routes.kml (Route A red, Route B green, all 8 stops).`,
       rows: [
-        { t: `4:45–5:15 AM`, w: `Breakfast at Big Pines.`, n: `Quick camp breakfast; fill dog-water containers and pack the lunch cooler.` },
-        { t: `5:15–6:00 AM`, w: `Break camp and hitch both campers.`, n: `Leveling, water, power, lights, tires, hitch, and brake checks.` },
-        { t: `6:00 AM`, w: `Depart Big Pines for Dauphin Island.`, n: `Start with both tow vehicles fueled; keep the convoy together.` },
-        { t: `8:15–8:40 AM`, w: `Fuel, restroom, and dog break near the Tyler-to-Shreveport corridor.`, n: `Fuel-stop location to be confirmed along the route.` },
-        { t: `10:45–11:15 AM`, w: `Fuel, restroom, and dog break near Shreveport or western Louisiana.`, n: `Top off before continuing south; refill dog water.` },
-        { t: `11:15 AM–12:00 PM`, w: `Picnic lunch in the vehicles or at a safe roadside stop.`, n: `Keep lunch packed and efficient.` },
-        { t: `1:45–2:15 PM`, w: `Fuel, restroom, and dog break along the confirmed route.`, n: `Confirm enough fuel for the island arrival.` },
-        { t: `4:35–5:35 PM`, w: `Arrive at Dauphin Island Campground and set up.`, n: `Estimated arrival before extra delays; finish hookups with lights if setup runs past sunset.` },
-        { t: `5:35–6:30 PM`, w: `Dinner preparation and dinner at camp.`, n: `Simple meal.` },
-        { t: `6:30–8:30 PM`, w: `Quiet New Year's Eve at camp.`, n: `Conversation, cards, a short dog walk; follow quiet hours.` },
-        { t: `8:30–9:00 PM`, w: `Secure camp and prepare for New Year's Day.`, n: `Protect food, charge devices, confirm the next day's plan.` }
+        { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
+        { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route A primary: I-20 / I-59 via Jackson and Hattiesburg.` },
+        { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used. Phone not verified, so none is shown.` },
+        { t: `11:26–11:56 AM`, w: `Fuel and Arby's takeout lunch at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. Eat on the road; no separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
+        { t: `2:28–2:43 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
+        { t: `~5:21 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 24 minutes. Setup finishes in the dark.` },
+        { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
+        { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
       ],
+      backups: [`taTallulah`, `lovesTallulah`, `lovesFlowood`, `lovesHattiesburg294`, `pilotHattiesburg`, `pilotWestMonroe`],
+      backupNote: `Backup only; not part of the primary schedule.`,
+      routePlans: {
+        A: {
+          planLabel: `Route A · PRIMARY · I-20 / I-59`, arrive: `17:21`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, includeOrigin: true,
+          after: `Route A total: 531.3 miles, 10 hr 23 min driving. At 11 mpg and $3.60/gal: 48.3 gal and $173.87 per vehicle, $347.74 combined. Longest fuel leg is 155.6 miles, using 14.1 gal and leaving about 4.1 gal in the Tacoma's 18.2-gal tank.`,
+          backups: [`taTallulah`, `lovesTallulah`, `lovesFlowood`, `lovesHattiesburg294`, `pilotHattiesburg`, `pilotWestMonroe`],
+          backupNote: `Backup only; not part of the primary schedule.`,
+          rows: [
+            { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
+            { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route A primary: I-20 / I-59 via Jackson and Hattiesburg.` },
+            { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used. Phone not verified, so none is shown.` },
+            { t: `11:26–11:56 AM`, w: `Fuel and Arby's takeout lunch at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. Eat on the road; no separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
+            { t: `2:28–2:43 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
+            { t: `~5:21 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 24 minutes. Setup finishes in the dark.` },
+            { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
+            { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
+          ]
+        },
+        B: {
+          planLabel: `Route B · ALTERNATE · I-49 / I-10`, arrive: `17:14`, legs: [`d7b1`, `d7b2`, `d7b3`, `d7b4`], totalMi: 541.8, totalMin: 614, includeOrigin: true,
+          after: `Route B total: 541.8 miles, 10 hr 14 min driving. At 11 mpg and $3.60/gal: 49.3 gal and $177.31 per vehicle, $354.62 combined. Longest fuel leg is 170.2 miles, using 15.5 gal and leaving about 2.7 gal in the Tacoma's 18.2-gal tank. This route is longer and adds Baton Rouge and New Year's Eve metro traffic.`,
+          backups: [`lovesGrosseTete`, `taPortAllen`, `pilotPortAllen`, `petroHammond`, `pilotHammond`, `quartersOpelousas`, `truckstop167`],
+          backupNote: `Backup only. Quarters Casino & Travel Plaza or Truckstop 167 are mid-leg top-off options if the gauge drops between Natchitoches and Port Allen.`,
+          rows: [
+            { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
+            { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route B alternate: I-49 / I-10 through Alexandria, Baton Rouge, and Slidell; I-12 bypasses New Orleans.` },
+            { t: `8:50–9:05 AM`, w: `Fuel and dog break at {{place:natchitochesPlaza}}, {{addr:natchitochesPlaza}}, {{path:places.natchitochesPlaza.phone}}.`, n: `{{mi:d7b1}} miles / {{dur:d7b1}}; 14.4 gal used. Chevron with truck parking. Hours are TO CONFIRM.` },
+            { t: `12:16–12:46 PM`, w: `Fuel and takeout lunch at {{place:lovesPortAllen}}, {{addr:lovesPortAllen}}, {{path:places.lovesPortAllen.phone}}.`, n: `{{mi:d7b2}} miles / {{dur:d7b2}}; 15.5 gal used. Eat on the road; no separate lunch stop.` },
+            { t: `2:33–2:48 PM`, w: `Fuel and dog break at {{place:taSlidell}}, {{addr:taSlidell}}, {{path:places.taSlidell.phone}}.`, n: `{{mi:d7b3}} miles / {{dur:d7b3}}; 8.7 gal used. Open 24/7; Country Pride; 139 truck spaces.` },
+            { t: `~5:14 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.7 gal used. Register-by margin: 31 minutes. Setup finishes in the dark.` },
+            { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
+            { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
+          ]
+        }
+      },
+      fuelRoutes: {
+        A: { gallonsEach: 48.3, costEach: 173.87, combined: 347.74 },
+        B: { gallonsEach: 49.3, costEach: 177.31, combined: 354.62 }
+      },
       meals: { b: `Quick camp breakfast`, l: `Packed picnic lunch`, d: `Camp` },
-      confirm: [`dauphinHours`, `dauphinSites`]
+      confirm: [`dauphinArrival`, `dauphinSites`, `natchitochesHours`]
     },
     {
       n: 8, date: `2027-01-01`, dow: `Fri`, title: `Dauphin Island basecamp, fort, beach walks, and Airbnb scouting`, short: `Island day`,
@@ -460,7 +583,7 @@ window.TRIP = {
     },
     {
       id: `bigpines`, name: `Big Pines Campground, Tyler State Park`, nights: `Dec 29–31 (2 nights)`, dayRef: 5, short: `Tyler, TX`,
-      status: `Confirmed`, sites: `Sites BP-306 and BP-308 (Campsite Full Hookup)`, hookups: `Full hookup (per the receipts)`,
+      status: `Confirmed`, sites: `BP-306 (50 ft) and BP-308 (70 ft)`, hookups: `Both full hookup with 30/50 amp electrical`,
       checkin: `2:00 PM`, checkout: `12:00 PM`, address: `Tyler State Park, 789 Park Road 16, Tyler, TX 75706`, phone: `(903) 597-5338`, tel: `+19035975338`,
       web: `https://tpwd.texas.gov/state-parks/tyler`, place: `bigpines`, email: `TylerSP@tpwd.texas.gov`,
       reservations: [
@@ -477,11 +600,12 @@ window.TRIP = {
       extraLinks: [{ label: `Tyler State Park map (PDF)`, url: `img/maps/tyler-state-park-map.pdf` }, { label: `Tyler State Park on TPWD`, url: `https://tpwd.texas.gov/state-parks/tyler` }],
       sections: [
         { h: `Booking status`, p: [`Sites BP-306 and BP-308 are confirmed and paid in full ($160 combined, $0 balance) per the two reservation receipts, the master plan, and docs/trip-inputs.md. The retired V1 "Choose Tyler Campsites" page said availability and fit "must be confirmed"; that was leftover wording from before booking and is superseded by the receipts. Nothing was rebooked or changed.`] },
-        { h: `Late arrival (Day 5)`, ul: [`Day 5 arrival is planned around {{arrive:5}}, after the park office closes (office hours listed 8:30 AM–4:30 PM daily).`, `The park's reservation page says campers arriving after hours receive a 4-digit gate code, are listed on the Headquarters Late Arrival Board, and must register at Headquarters the next morning (8:40–10:00 AM). It also asks campers to call the park first. Details for our reservations are not confirmed — call (903) 597-5338.`] },
-        { h: `Hookups and site fit`, ul: [`Receipts list both as "Campsite Full Hookup" with check-in 2:00 PM and checkout 12:00 PM.`, `Pad length, amperage, and pull-through/back-in details for BP-306 and BP-308 are not in our records — confirm with the park.`] },
+        { h: `Late arrival (confirmed Dec 3, 2026)`, ul: [`Gates do not close until 10:00 PM, so the ~6:03 PM Plan A or ~6:44 PM Plan B arrival enters with no problem. Gate code 7358 is needed only after 10:00 PM; both Oct 2 ReserveAmerica confirmation emails list the same code.`, `The late-arrivals list is at the brown bulletin board in front of the office, also the self-pay station. Fill out an envelope with the reservation information for a temporary vehicle permit, then register at Headquarters the next morning.`, `Source: Brianna Lebaron, Tyler State Park, email reply "Late arrival instructions," Dec 3, 2026 at 12:00 PM CST.`] },
+        { h: `Hookups and site fit (confirmed Dec 3, 2026)`, ul: [`BP-306 is 50 ft long; BP-308 is 70 ft long. Both have 30/50 amp electrical and full hookups.`, `Both reservations are paid in full: $80 each, $160 total, $0 balance. Check-in is 2:00 PM and checkout is 12:00 PM.`] },
+        { h: `Contact and office`, ul: [`Tyler State Park, 789 Park Road 16, Tyler, TX 75706 · (903) 597-5338 · TylerSP@tpwd.texas.gov.`, `Office hours Mon–Fri 8:00 AM–5:00 PM.`] },
         { h: `Nearby`, ul: [`Laundry: {{svc:washateria|Washateria}}, about {{dist:washateria}} miles away.`, `Tyler State Park said overnight campers with reservations do not need separate day passes (per route notes).`] }
       ],
-      confirm: [`bigPinesLate`]
+      confirm: []
     },
     {
       id: `dauphin`, name: `Dauphin Island Campground`, nights: `Dec 31–Jan 2 (2 nights)`, dayRef: 7, short: `Dauphin Island, AL`,
@@ -492,10 +616,11 @@ window.TRIP = {
       extraLinks: [{ label: `Campground guidelines`, url: `https://www.townofdauphinisland.org/campground-guidelines` }],
       sections: [
         { h: `What we have`, ul: [`A card-charge record of $162.24 for Dec 31–Jan 2 (2 nights). It lists no site numbers and no itemized hookup specification, and the Town's page says reservations are by phone only (no online or email booking).`, `Site numbers and hookups were NOT found in any source I could check; they are left to-confirm and not invented.`, `The Town's page says a two-night minimum payment is non-refundable and the balance is due on arrival; whether $162.24 is the full amount is to-confirm.`] },
-        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Day 7 (Thu) is planned to arrive about {{arrive:7}}; confirm New Year's Eve and New Year's Day hours and obtain after-hours instructions if delayed.`, `Confirm check-in/out times, pet rules for the dogs, and the access route for both under-14-ft campers, and whether the two sites are together.`] },
+        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours verified Dec 3, 2026 from the Town pages: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Guests are advised to arrive at least 45 minutes before closing, so register by about 5:45 PM on Thu Dec 31. Route A arrives about 5:21 PM (24-minute margin); Route B about 5:14 PM (31-minute margin).`, `New Year's Eve hours, check-in time, and after-hours instructions if delayed remain TO CONFIRM. An email asking all three was sent Dec 3, 2026; no reply yet.`] },
+        { h: `Verified campground rules`, ul: [`Pets are allowed, must be leashed, and owners must clean up after them.`, `Balance is due on arrival. Quiet time is 10:00 PM–7:00 AM.`, `Maximum 6 persons and 2 cars per site. Source: Town of Dauphin Island campground and guidelines pages, verified Dec 3, 2026.`] },
         { h: `Basecamp`, ul: [`The Town lists access to a secluded beach, the Audubon Bird Sanctuary, and public boat launches; verify current access and pet restrictions.`, `Day 8 keeps the campers here. Check fort and ferry holiday operations before choosing Fort Gaines or Fort Morgan. Refuel before the early Day 9 return.`] }
       ],
-      confirm: [`dauphinSites`, `dauphinHours`, `fortFerry`]
+      confirm: [`dauphinSites`, `dauphinArrival`, `fortFerry`]
     }
   ],
 
@@ -537,19 +662,22 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d49meals`, text: `Meals for Days 5–9 are not planned yet (Tyler / Big Pines Days 5–6, Dauphin Island Days 7–8, drive home Day 9). Day 4 meals are planned (see Day 4). Restaurants and meal times for Days 5–9 are not chosen.` },
+    { id: `d49meals`, text: `Meals for Days 6–9 are not planned yet (Tyler / Big Pines Day 6, Dauphin Island Days 7–8, drive home Day 9). Day 5 meals are proposed, not locked.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
     { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
     { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },
     { id: `aceHours`, text: `Ace Hardware Canyon holiday hours around Dec 28 are not verified (regular hours researched Nov 22, 2026: Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM). Call ahead that week to confirm propane refill or exchange.` },
     { id: `unitedCanyonHours`, text: `United Supermarkets / United Express Canyon hours on Mon Dec 28 are not verified, and neither is trailer access to the lot.` },
     { id: `d4meals`, text: `Day 4 breakfast (simple camp breakfast) and dinner (one-pot sausage pasta) are proposed, not locked. Dogs on the MERUS trails are not verified.` },
-    { id: `bigPinesLate`, text: `Tyler State Park after-hours entry (gate code) for a ~5:30 PM arrival, and BP-306/BP-308 pad length and amperage.` },
-    { id: `d5southfork`, text: `Southfork Ranch access and holiday conditions (optional stop).` },
+    { id: `d5southfork`, text: `Southfork Ranch access and holiday conditions on Dec 29.` },
+    { id: `d5raceway`, text: `Raceway Decatur hours are not in the listing. The geocoder matched 1306 E Business 380 to 1306 N Business 287; the listing address and coordinates (33.240512, -97.572208) are the authority. Confirm the pin on the map.` },
+    { id: `d5taExpress`, text: `TA Express Decatur is a backup only. Its listing says 3400 S US Highway 287, but the geocoder matched 3400 N Highway 287; confirm the pin on the map.` },
     { id: `oilMuseum`, text: `East Texas Oil Museum Wed Dec 30 hours, admission, and parking.` },
     { id: `laundryHours`, text: `Laundromat holiday hours; prices, machine counts, and payment methods were not verified.` },
-    { id: `dauphinHours`, text: `Dauphin Island Campground New Year's Eve / New Year's Day hours, check-in/out times, and pet rules.` },
-    { id: `dauphinSites`, text: `Dauphin Island site numbers and hookups; whether $162.24 is the full balance.` },
+    { id: `dauphinHours`, text: `Dauphin Island Campground New Year's Day hours.` },
+    { id: `dauphinArrival`, text: `Dauphin Island Campground New Year's Eve hours, check-in time, and after-hours instructions if delayed. Email sent Dec 3, 2026; no reply yet.` },
+    { id: `dauphinSites`, text: `Dauphin Island site numbers, hookups, check-out time, whether the two sites are together, access route for both under-14-ft campers, and whether $162.24 is the full balance.` },
+    { id: `natchitochesHours`, text: `Natchitoches Travel Plaza hours are not verified.` },
     { id: `fortFerry`, text: `Fort Gaines / Fort Morgan and Mobile Bay Ferry holiday operations (ferry may not run Jan 1; fares conflict).` }
   ],
 

@@ -55,11 +55,22 @@
     return o;
   }
   const dayOf = n => T.days.find(d => d.n === Number(n));
+  const tacomaMpg = () => Number(LS.get('wl2-tacoma-mpg', String(T.meta.tacomaMpgChoices[0])));
+  const setTacomaMpg = mpg => {
+    if (!T.meta.tacomaMpgChoices.includes(Number(mpg))) return;
+    LS.set('wl2-tacoma-mpg', String(mpg));
+    document.dispatchEvent(new CustomEvent('wl-mpg', { detail: { mpg: Number(mpg) } }));
+  };
+  const dayForDisplay = (day, mpg) => {
+    if (!day || !day.plans) return day;
+    const selected = Number(mpg || tacomaMpg());
+    return Object.assign({}, day, { plans: null }, day.plans['mpg' + selected]);
+  };
   const legDay = id => T.days.find(d => (d.legs || []).includes(id));
   const placeOf = id => T.places[id];
   const campOf = id => T.campgrounds.find(c => c.id === id);
   const serviceOf = id => T.services.find(s => s.id === id);
-  Object.assign(WL, { get, dayOf, placeOf, campOf, serviceOf });
+  Object.assign(WL, { get, dayOf, placeOf, campOf, serviceOf, tacomaMpg, setTacomaMpg, dayForDisplay });
 
   function cum(id) {
     const d = legDay(id); let t = 0;
@@ -68,15 +79,19 @@
   }
 
   function dayStats(day) {
+    day = dayForDisplay(day);
     let mi = 0, drive = 0, stops = 0;
     if (day.mapped) { const m = T.mappedOnly[day.mapped]; mi = m.mi; drive = m.min; }
     else (day.legs || []).forEach(id => { const l = T.legs[id]; mi += l.mi; drive += l.min + (l.wait || 0); stops += (l.stop || 0) + (l.extraStop || 0); });
+    if (day.totalMi != null) mi = day.totalMi;
+    if (day.totalMin != null) drive = day.totalMin;
     const elapsed = day.depart && day.arrive ? toMin(day.arrive) - toMin(day.depart) : null;
     return { mi: r1(mi), drive, stops, elapsed };
   }
 
   // Simulates depart + drive + stops (waiting for any opening time) to cross-check the authored arrival.
   function simulate(day) {
+    day = dayForDisplay(day);
     let t = toMin(day.depart);
     (day.legs || []).forEach(id => {
       const l = T.legs[id];
@@ -89,6 +104,7 @@
   Object.assign(WL, { dayStats, simulate });
 
   function arriveText(day) {
+    day = dayForDisplay(day);
     if (!day.arrive) return '';
     const end = fmtClock(toMin(day.arrive));
     if (!day.arriveFrom) return end;
@@ -122,6 +138,7 @@
   const q = p => p.ll || text(p);
   const mapsDir = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dq(T.places[a])) + '&destination=' + encodeURIComponent(dq(T.places[b])) + '&travelmode=driving';
   function dayPoints(day) {
+    day = dayForDisplay(day);
     if (day.routePoints) return day.routePoints.slice();
     const pts = []; (day.legs || []).forEach((id, i) => { const l = T.legs[id]; if (!i) pts.push(l.from); pts.push(l.to); });
     if (!pts.length && day.mapped) { const m = T.mappedOnly[day.mapped]; pts.push(m.from, m.to); }
@@ -142,9 +159,10 @@
   }
   // Every day: (a) final destination, (b) complete route with all stops, (c) one link per stop.
   function dayMapLinks(day) {
+    day = dayForDisplay(day);
     const pts = dayPoints(day);
     const finalId = pts.length ? pts[pts.length - 1] : (T.campgrounds.find(c => c.id === day.camp) || {}).place;
-    const stopIds = pts.slice(1, -1).concat(day.stopPlaces || [], day.topoff ? [day.topoff] : []);
+    const stopIds = (day.includeOrigin ? [pts[0]] : []).concat(pts.slice(1, -1), day.stopPlaces || [], day.topoff ? [day.topoff] : []);
     const seen = new Set(); const stops = [];
     stopIds.forEach(id => { if (!seen.has(id) && id !== finalId) { seen.add(id); stops.push(id); } });
     return {
@@ -159,7 +177,7 @@
   /* ---------- {{token}} resolution ---------- */
   function tok(str) {
     return String(str).replace(/\{\{(\w+)(?::([^}|]*))?(?:\|([^}]*))?\}\}/g, (m, k, a, b) => {
-      const dy = () => dayOf(a);
+      const dy = () => dayForDisplay(dayOf(a));
       switch (k) {
         case 'mi': return String(T.legs[a].mi);
         case 'dur': return fmtDur(T.legs[a].min);

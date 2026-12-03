@@ -94,7 +94,7 @@
         return h('section', { class: 'block' }, h('h2', null, `Day ${d.n} · ${d.short}`),
           s.mi ? h('p', null, `${WL.num(s.mi)} mi · ${WL.fmtDur(s.drive)} mapped · depart ${WL.fmtClock(WL.toMin(d.depart))}, arrive ${WL.arriveText(d)}`) : h('p', { class: 'small' }, 'No towing day; local drives only.'),
           ...V.mapsBlock(d), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'day.html?d=' + d.n }, 'Day plan')),
-          d.legs && d.legs.length ? V.legsList(d.legs) : null);
+          (() => { const shown = WL.dayForDisplay(d); return shown.legs && shown.legs.length ? V.legsList(shown.legs) : null; })());
       }));
     },
     fuel() {
@@ -166,7 +166,7 @@
         h('div', { class: 'card' }, h('h3', null, 'Travelers and dogs'), T.travelers.map(f => h('p', null, `${f.family}: ${f.people} with ${f.dogs}.`))),
         h('div', { class: 'card' }, h('h3', null, 'Shared start'), h('p', null, 'Home: ' + T.start.home + '.'), h('p', null, T.start.text)),
         h('div', { class: 'card' }, h('h3', null, 'Vehicles'), T.travelers.map(f => h('p', null, `${f.family}: ${f.vehicle}.`))),
-        h('div', { class: 'card' }, h('h3', null, 'Campers and fuel'), T.travelers.map(f => h('p', null, `${f.family}: ${f.camper}; ${f.heat}.`)), h('p', null, `Planning fuel economy: ${T.meta.mpg} mpg per vehicle at ${WL.money(T.meta.fuelPrice)}/gal. Tacoma tank ${T.meta.tankTacoma} gal; Bronco ${T.meta.tankBronco} gal assumed for the 4-door.`))),
+        h('div', { class: 'card' }, h('h3', null, 'Campers and fuel'), T.travelers.map(f => h('p', null, `${f.family}: ${f.camper}; ${f.heat}.`)), h('p', null, `Planning fuel economy: 11 mpg through Day 4, then Tacoma 12 or 10 mpg and Bronco 11 mpg from Day 5 forward, at ${WL.money(T.meta.fuelPrice)}/gal. Tacoma tank ${T.meta.tankTacoma} gal; Bronco ${T.meta.tankBronco} gal assumed for the 4-door.`))),
         h('div', { class: 'note' }, 'Both campers use the same campground at each overnight stop. No dump station is needed.')),
       block('Reservations', h('div', { class: 'grid' }, T.campgrounds.map(V.cgCard)), h('p', { class: 'small' }, 'Reservations are confirmed; separately verify site fit, hookup access, late-arrival instructions, and park-road conditions before travel.')),
       h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', onclick: () => document.querySelectorAll('details.day-detail').forEach(x => (x.open = true)) }, 'Expand all days'), h('button', { class: 'btn', type: 'button', onclick: () => document.querySelectorAll('details.day-detail').forEach(x => (x.open = false)) }, 'Collapse all days')),
