@@ -55,14 +55,14 @@ window.TRIP = {
     lighthouse: { name: `Lighthouse Trailhead, Palo Duro Canyon State Park`, addr: `11450 Park Road 5, Canyon, TX 79015` },
     merus: { name: `MERUS Adventure Park`, addr: `4510 County Road 9, Claude, TX 79019`, phone: `(806) 944-5393`, tel: `+18069445393`, parking: `Free truck-and-trailer parking at the main gates`, ll: `34.95439,-101.46856` },
     merus311: { name: `MERUS Site 311`, addr: `East Rise Camp`, ll: `34.930048974379446,-101.45786800902884`, dirLL: true },
-    allsups: { name: `Allsup's #2399`, addr: `225 W 1st St, Claude, TX` },
+    allsups: { name: `Allsup's #2399`, addr: `225 W 1st St, Claude, TX 79019`, phone: `(806) 226-5038`, tel: `+18062265038` },
     taVernon: { name: `TA Vernon`, addr: `2817 US Hwy 287 W, Vernon, TX 76384`, phone: `(940) 553-7121`, tel: `+19405537121`, hours: `Open 24 hours` },
     cefcoVernon: { name: `CEFCO Travel Center`, addr: `2822 US-287, Vernon, TX`, phone: `(940) 552-7700`, tel: `+19405527700`, hours: `Open 24/7`, parking: `Dog park` },
-    loves269: { name: `Love's Travel Stop #269`, addr: `1124 Central Fwy E, Wichita Falls, TX` },
+    loves269: { name: `Love's Travel Stop #269`, addr: `1124 Central Fwy E, Wichita Falls, TX 76301`, phone: `(940) 766-6098`, tel: `+19407666098` },
     racewayDecatur: { name: `Raceway`, addr: `1306 E Business 380, Decatur, TX 76234`, phone: `(940) 980-1440`, tel: `+19409801440`, ll: `33.240512,-97.572208`, dirLL: true },
     taExpressDecatur: { name: `TA Express Decatur`, addr: `3400 S US Highway 287, Decatur, TX`, phone: `(940) 245-8146`, tel: `+19402458146`, hours: `Store 10:30 AM–10:00 PM; fuel listed 24 hours` },
     quickAlsDecatur: { name: `Quick Al's Truck Stop (Exxon)`, addr: `1105 US-287, Decatur, TX`, phone: `(817) 954-8884`, tel: `+18179548884`, hours: `5:00 AM–10:00 PM` },
-    taTerrell: { name: `TA Travel Center`, addr: `1700 Wilson Rd, Terrell, TX` },
+    taTerrell: { name: `TA Travel Center`, addr: `1700 Wilson Rd, Terrell, TX 75161`, phone: `(972) 563-6939`, tel: `+19725636939` },
     bigpines: { name: `Big Pines Campground, Tyler State Park`, addr: `789 Park Road 16, Tyler, TX 75706` },
     pilotTyler: { name: `Pilot Travel Center`, addr: `12881 FM 14, Tyler, TX`, phone: `(903) 593-5466`, tel: `+19035935466` },
     exxonTyler: { name: `Exxon (FM 14)`, addr: `14910 FM 14, Tyler, TX`, phone: `(903) 593-2291`, tel: `+19035932291`, hours: `Wed 5 AM–9 PM`, parking: `Closer to the park; tighter lot` },
@@ -75,7 +75,7 @@ window.TRIP = {
     lovesHattiesburg294: { name: `Love's Travel Stop #294`, addr: `6068 US-49, Hattiesburg, MS (I-59 Exit 67B)`, hours: `Open 24/7`, parking: `Hardee's` },
     pilotHattiesburg: { name: `Pilot Travel Center #303`, addr: `6135 US-49, Hattiesburg, MS (I-59 Exit 67B)`, hours: `Open 24/7`, parking: `Subway` },
     pilotWestMonroe: { name: `Pilot Travel Center #428`, addr: `300 Well Rd, West Monroe, LA (I-20 Exit 112)`, phone: `(318) 329-3590`, tel: `+13183293590` },
-    natchitochesPlaza: { name: `Natchitoches Travel Plaza (Shop-A-Lott)`, addr: `5422 University Pkwy, Natchitoches, LA (I-49 Exit 138)`, phone: `(318) 357-0365`, tel: `+13183570365`, gas: `Chevron`, parking: `Truck parking` },
+    natchitochesPlaza: { name: `Natchitoches Travel Plaza (Shop-A-Lott)`, addr: `5422 University Pkwy, Natchitoches, LA (I-49 Exit 138)`, phone: `(318) 357-0365`, tel: `+13183570365`, gas: `Chevron`, hours: `Open 24 hours`, parking: `Truck parking` },
     lovesPortAllen: { name: `Love's Travel Stop #240`, addr: `751 Lobdell Hwy S, Port Allen, LA (I-10 Exit 151)`, phone: `(225) 389-9111`, tel: `+12253899111` },
     taSlidell: { name: `TA Slidell`, addr: `1682 Gause Blvd, Slidell, LA 70458 (I-10 Exit 266)`, phone: `(985) 643-9974`, tel: `+19856439974`, hours: `Open 24/7`, parking: `Country Pride; 139 truck spaces; truck service line (985) 674-5424` },
     lovesGrosseTete: { name: `Love's Travel Stop #503`, addr: `27155 Eddie Robinson Sr Dr, Grosse Tete, LA (I-10 Exit 139)` },
@@ -143,7 +143,7 @@ window.TRIP = {
     d7a2: { fuel: true, from: `lovesMinden`, to: `lovesVicksburg`, mi: 155.6, min: 172, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 14.1 },
     d7a3: { fuel: true, from: `lovesVicksburg`, to: `lovesHattiesburg565`, mi: 125.0, min: 152, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.4 },
     d7a4: { from: `lovesHattiesburg565`, to: `dauphin`, mi: 124.4, min: 158, stop: 0, fuelUsed: 11.3 },
-    d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break; hours to confirm`, fuelUsed: 14.4 },
+    d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 14.4 },
     d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 15.5 },
     d7b3: { fuel: true, from: `lovesPortAllen`, to: `taSlidell`, mi: 95.3, min: 107, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 8.7 },
     d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 }
@@ -502,7 +502,7 @@ window.TRIP = {
           rows: [
             { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
             { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route B alternate: I-49 / I-10 through Alexandria, Baton Rouge, and Slidell; I-12 bypasses New Orleans.` },
-            { t: `8:50–9:05 AM`, w: `Fuel and dog break at {{place:natchitochesPlaza}}, {{addr:natchitochesPlaza}}, {{path:places.natchitochesPlaza.phone}}.`, n: `{{mi:d7b1}} miles / {{dur:d7b1}}; 14.4 gal used. Chevron with truck parking. Hours are TO CONFIRM.` },
+            { t: `8:50–9:05 AM`, w: `Fuel and dog break at {{place:natchitochesPlaza}}, {{addr:natchitochesPlaza}}, {{path:places.natchitochesPlaza.phone}}.`, n: `{{mi:d7b1}} miles / {{dur:d7b1}}; 14.4 gal used. Chevron with truck parking; open 24 hours.` },
             { t: `12:16–12:31 PM`, w: `Fuel at {{place:lovesPortAllen}}, {{addr:lovesPortAllen}}, {{path:places.lovesPortAllen.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7b2}} miles / {{dur:d7b2}}; 15.5 gal used. No separate lunch stop.` },
             { t: `2:18–2:33 PM`, w: `Fuel and dog break at {{place:taSlidell}}, {{addr:taSlidell}}, {{path:places.taSlidell.phone}}.`, n: `{{mi:d7b3}} miles / {{dur:d7b3}}; 8.7 gal used. Open 24/7; Country Pride; 139 truck spaces.` },
             { t: `~4:59 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.7 gal used. Register-by margin: 46 minutes. Setup finishes in the dark.` },
@@ -516,7 +516,7 @@ window.TRIP = {
         B: { gallonsEach: 49.3, costEach: 177.31, combined: 354.62 }
       },
       meals: { b: `Quick camp breakfast`, l: `Packed lunch, eaten on the road`, d: `Camp` },
-      confirm: [`dauphinArrival`, `dauphinSites`, `natchitochesHours`]
+      confirm: [`dauphinArrival`, `dauphinSites`]
     },
     {
       n: 8, date: `2027-01-01`, dow: `Fri`, title: `Dauphin Island basecamp, fort, beach walks, and Airbnb scouting`, short: `Island day`,
@@ -704,7 +704,7 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d49meals`, text: `Meals for Days 7–9 are not planned yet (Dauphin Island Days 7–8, drive home Day 9). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day.` },
+    { id: `d49meals`, text: `Meals for Days 8–9 are not planned yet (Dauphin Island Day 8, drive home Day 9). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day; Day 7 is a packed lunch eaten on the road.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
     { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
     { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },
@@ -719,7 +719,6 @@ window.TRIP = {
     { id: `dauphinHours`, text: `Dauphin Island Campground New Year's Day hours.` },
     { id: `dauphinArrival`, text: `Dauphin Island Campground New Year's Eve hours, check-in time, and after-hours instructions if delayed. Email sent Dec 3, 2026; no reply yet.` },
     { id: `dauphinSites`, text: `Dauphin Island site numbers, hookups, check-out time, whether the two sites are together, access route for both under-14-ft campers, and whether $162.24 is the full balance.` },
-    { id: `natchitochesHours`, text: `Natchitoches Travel Plaza hours are not verified.` },
     { id: `fortFerry`, text: `Fort Gaines / Fort Morgan and Mobile Bay Ferry holiday operations (ferry may not run Jan 1; fares conflict).` }
   ],
 
