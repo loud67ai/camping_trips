@@ -71,10 +71,31 @@
     return h('div', { class: 'btnrow' }, out);
   }
 
-  // Facts block (e.g. Lighthouse Trail) and grocery list; both render the same data in either mode.
+  // Facts block (e.g. Lighthouse Trail, trail gear), verbatim MERUS text, and grocery list; all render the same data in either mode.
+  function quoteBlock(q) {
+    const s = q.source;
+    return h('div', null, h('h3', null, 'MERUS directions and arrival (quoted word for word)'),
+      h('p', { class: 'small' }, 'Source: ', h('a', Object.assign({ href: s.url }, ext), s.label), ' (' + s.note + ').'),
+      h('blockquote', { class: 'quote' }, q.warning.map((l, i) => h('p', null, i === 0 ? h('strong', null, l) : l))),
+      h('blockquote', { class: 'quote' }, q.arrival.map(l => h('p', null, l))),
+      h('p', { class: 'small' }, q.note));
+  }
+  V.quoteBlock = quoteBlock;
   function factsBlock(f) {
+    if (f.ref) return quoteBlock(T.merusInfo);
     return h('div', null, h('h3', null, f.h), f.source ? h('p', { class: 'small' }, 'Source: ' + f.source) : null,
       h('ul', { class: 'check' }, f.items.map(i => typeof i === 'string' ? h('li', { html: tok(i) }) : h('li', null, h('span', { class: 'tag confirm' }, 'to confirm'), ' ', i.t))));
+  }
+  // Day 4: pick-from trail list, nothing locked. Reads the same trail data as the trails page.
+  function trailPickBlock() {
+    const li = x => h('li', null, h('a', { href: 'trails.html#' + x.id }, x.name), ' — ' + x.why + (x.onx ? ' ' + x.onx : ''));
+    const others = T.trails.filter(x => !x.pick).map(x => x.name).join(', ');
+    return h('div', { id: 'trail-pick' }, h('h3', null, 'Trails: pick from the list (0 selected, no route locked)'),
+      h('p', { class: 'small' }, T.trailsSource),
+      h('h4', null, 'Suggested'), h('ul', { class: 'check' }, T.trails.filter(x => x.pick === 'suggested').map(li)),
+      h('h4', null, 'Also on the trails page'), h('p', { class: 'small' }, others + '. Keep the Blue routes as options, not the plan for this afternoon.'),
+      h('h4', null, 'Avoid'), h('ul', { class: 'check' }, T.trails.filter(x => x.pick === 'avoid').map(li)),
+      h('div', { class: 'btnrow' }, h('a', { class: 'btn primary', href: 'trails.html' }, 'Open the trails page and pick routes')));
   }
   function groceriesBlock(g) {
     return h('div', { id: 'groceries' }, h('h3', null, g.h), h('p', { class: 'small', html: tok(g.note) }),
@@ -95,7 +116,8 @@
     if (day.alert) n.push(h('div', { class: 'note alert', html: tok(day.alert) }));
     n.push(h('div', { class: 'note', html: tok(day.note) }));
     n.push(schedule(day.rows));
-    if (day.facts) n.push(factsBlock(day.facts));
+    if (day.trailPick) n.push(trailPickBlock());
+    if (day.facts) [].concat(day.facts).forEach(f => n.push(factsBlock(f)));
     if (day.legs && day.legs.length) { n.push(h('h3', null, 'Leg by leg')); n.push(legsList(day.legs)); }
     else if (day.mapped) n.push(h('p', { class: 'small', html: tok(T.mappedOnly[day.mapped].note) }));
     if (day.after) n.push(h('div', { class: 'note', html: tok(day.after) }));
@@ -183,6 +205,7 @@
     out.push(h('p', { class: 'small' }, 'Local summary, not an official receipt. Card details and private booking links are intentionally omitted.'));
     if (cg.images) out.push(h('div', { class: 'gallery' }, cg.images.map(i => h('figure', null, h('a', { href: i.src }, h('img', { src: i.src, alt: i.alt, loading: 'lazy' })), h('figcaption', null, i.cap)))));
     cg.sections.forEach(s => {
+      if (s.ref) { out.push(quoteBlock(T.merusInfo)); return; }
       out.push(h('h3', null, s.h));
       (s.p || []).forEach(p => out.push(h('p', { html: tok(p) })));
       if (s.ol) out.push(h('ol', null, s.ol.map(x => h('li', { html: tok(x) }))));

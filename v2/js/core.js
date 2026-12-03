@@ -122,6 +122,7 @@
   const q = p => p.ll || text(p);
   const mapsDir = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dq(T.places[a])) + '&destination=' + encodeURIComponent(dq(T.places[b])) + '&travelmode=driving';
   function dayPoints(day) {
+    if (day.routePoints) return day.routePoints.slice();
     const pts = []; (day.legs || []).forEach((id, i) => { const l = T.legs[id]; if (!i) pts.push(l.from); pts.push(l.to); });
     if (!pts.length && day.mapped) { const m = T.mappedOnly[day.mapped]; pts.push(m.from, m.to); }
     return pts;

@@ -123,23 +123,32 @@
       WL.chrome({ title: 'Food & Groceries', eyebrow: 'Meals and stores' });
       const decided = T.days.filter(d => d.mealNotes), toPlan = T.days.filter(d => !d.mealNotes);
       const dayCard = (d, body) => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n} · ${WL.dateLabel(d)}`)), h('p', { class: 'small' }, d.title), body);
-      app.append(block('Meals, Days 1–3', ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) })))))),
-        block('Meals, Days 4–9: to be planned', h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
+      app.append(block(`Meals, Days 1–${decided[decided.length - 1].n}`, ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) })))))),
+        block(`Meals, Days ${toPlan[0].n}–9: to be planned`, h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
           ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `Original outline: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
-                  block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; the Day 3 camp meals shopping list is on ', h('a', { href: 'day.html?d=3#groceries' }, 'the Day 3 page'), '. Day 4 groceries are at United in Canyon.'), V.confirmList(['unitedHours', 'firewood'])));
+        block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'A grocery list lives on the day you buy, not the day you eat. Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; the shopping list for the Day 3 camp meals is on ', h('a', { href: 'day.html?d=2#groceries' }, 'the Day 2 page'), '. The Day 4 list (United in Canyon) is on ', h('a', { href: 'day.html?d=4#groceries' }, 'the Day 4 page'), '.'), V.confirmList(['unitedHours', 'unitedCanyonHours', 'firewood'])));
     },
     helpful() { WL.chrome({ title: 'Emergency / Helpful stops', eyebrow: 'Services, fuel, ice' }); app.append(block('', ...V.helpfulStops())); if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } },
     confirm() { WL.chrome({ title: 'Confirm before you go', eyebrow: 'Not yet verified' }); app.append(block('', V.confirmBlock())); },
     trails() {
-      WL.chrome({ title: 'MERUS Trails', eyebrow: 'Dec 28 overlanding' });
+      WL.chrome({ title: 'MERUS Trails', eyebrow: 'Dec 28, 12:00–4:00 PM' });
       const sel = new Set(); const sum = h('p', { class: 'cl-count' });
-      const upd = () => { const t = T.trails.filter(x => sel.has(x.id)); sum.textContent = `${t.length} selected · ${t.reduce((a, x) => a + x.mi, 0).toFixed(2)} mi · ${t.reduce((a, x) => a + x.min, 0)} min`; }; upd();
-      app.append(block('Compare planned routes', h('p', { class: 'small', html: tok(T.trailsIntro) }), sum,
-        h('div', { class: 'grid' }, T.trails.map(x => h('article', { class: 'card', id: x.id },
-          h('label', { style: 'display:flex;gap:10px;align-items:center;font:700 1rem Arial,sans-serif' }, h('input', { type: 'checkbox', style: 'width:22px;height:22px', onchange: e => { if (e.target.checked) sel.add(x.id); else sel.delete(x.id); upd(); } }), `${x.name} — ${x.color} (${x.level}), rating ${x.rating}`),
-          h('p', { class: 'small' }, `${x.mi} mi · about ${x.min} min`), h('p', null, x.desc), h('p', null, h('strong', null, 'Consider: '), x.consider), h('p', null, h('strong', null, 'Access: '), x.access),
-          h('div', { class: 'gallery' }, x.imgs.map((im, i) => h('figure', null, h('a', { href: `img/merus/trails/merus-trail-${im}.jpg` }, h('img', { src: `img/merus/trails/merus-trail-${im}.jpg`, alt: `${x.name} photo ${i + 1}`, loading: 'lazy' }))))))))),
+      const upd = () => {
+        const t = T.trails.filter(x => sel.has(x.id)), m = t.filter(x => x.mi != null), nt = t.filter(x => x.min != null);
+        sum.textContent = `${t.length} selected · ${m.reduce((a, x) => a + x.mi, 0).toFixed(2)} mi` + (t.length > m.length ? ` (${t.length - m.length} with no distance given)` : '') + ` · ${nt.reduce((a, x) => a + x.min, 0)} min` + (t.length > nt.length ? ` (${t.length - nt.length} with no time given)` : '');
+      }; upd();
+      const tag = x => x.pick === 'suggested' ? h('span', { class: 'tag' }, 'SUGGESTED') : x.pick === 'avoid' ? h('span', { class: 'tag confirm' }, 'AVOID') : null;
+      const head = x => `${x.name} — ${x.color && x.level ? `${x.color} (${x.level})` : (x.color || x.level)}` + (x.rating ? `, rating ${x.rating}` : '');
+      const order = x => x.pick === 'suggested' ? 0 : x.pick === 'avoid' ? 2 : 1;
+      const list = T.trails.map((x, i) => [x, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map(p => p[0]);
+      app.append(block('Pick from the list (nothing is locked)', h('p', { class: 'small', html: tok(T.trailsIntro) }), h('p', { class: 'small' }, T.trailsSource), sum,
+        h('div', { class: 'grid' }, list.map(x => h('article', { class: 'card', id: x.id },
+          h('label', { style: 'display:flex;gap:10px;align-items:center;font:700 1rem Arial,sans-serif' }, h('input', { type: 'checkbox', style: 'width:22px;height:22px', onchange: e => { if (e.target.checked) sel.add(x.id); else sel.delete(x.id); upd(); } }), head(x)),
+          h('p', null, tag(x)),
+          h('p', { class: 'small' }, (x.mi != null ? `${x.mi} mi` : 'distance not given') + ' · ' + (x.min != null ? `about ${x.min} min` : 'time not given') + (x.onx ? ' · ' + x.onx : '')), h('p', null, x.desc), h('p', null, h('strong', null, 'Consider: '), x.consider), h('p', null, h('strong', null, 'Access: '), x.access),
+          h('div', { class: 'gallery' }, (x.imgs || []).map((im, i) => h('figure', null, h('a', { href: `img/merus/trails/merus-trail-${im}.jpg` }, h('img', { src: `img/merus/trails/merus-trail-${im}.jpg`, alt: `${x.name} photo ${i + 1}`, loading: 'lazy' }))))))))),
         block('', h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'img/merus/merus-park-map.png' }, 'Park map image (14 MB)'), h('a', { class: 'btn', href: 'campground.html?id=merus' }, 'MERUS campsite info'), h('a', { class: 'btn', href: 'day.html?d=4' }, 'Day 4 plan'))));
+      if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
     },
 
     /* ---------- Planning: one long overview ---------- */

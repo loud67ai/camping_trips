@@ -63,6 +63,8 @@ details.day-detail[open]>summary h2::before{content:"-"}
 details.day-detail>summary .sub{margin:0;color:var(--muted);font:14px Arial,sans-serif}
 details.day-detail>summary .lab{margin-left:auto;color:var(--accent);font:700 .72rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .sched{list-style:none;margin:12px 0;padding:0;display:grid;gap:0;border:1px solid var(--line);background:var(--card)}
+.quote{margin:10px 0;padding:6px 14px;border-left:4px solid var(--accent);background:var(--card)}
+.quote p{margin:6px 0}
 .sched li{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .sched li:last-child{border-bottom:0}
 .sched .t{font:700 .85rem Arial,sans-serif;color:var(--accent)}

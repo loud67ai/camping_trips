@@ -49,10 +49,11 @@ window.TRIP = {
     bigtexan: { name: `The Big Texan Steak Ranch`, addr: `7701 I-40 Access Rd, Amarillo, TX 79118`, phone: `(806) 372-6000`, tel: `+18063726000` },
     unitedAmarillo: { name: `United Supermarkets (Amarillo)`, addr: `4701 S Washington St, Amarillo, TX 79110` },
     unitedExpress: { name: `Phillips 66 (United Express)`, addr: `4701-4799 S Washington St, Amarillo, TX 79110 (same lot as United Supermarkets)`, phone: `(806) 371-7267`, tel: `+18063717267`, hours: `Hours to confirm: United's page lists 7 AM–11 PM; the Dec 2 plan says open 24 hr` },
-    unitedCanyon: { name: `United Express + United Supermarkets (Canyon)`, addr: `201 N 23rd St, Canyon, TX` },
+    unitedCanyon: { name: `United Express + United Supermarkets (Canyon)`, addr: `201 N 23rd St, Canyon, TX 79015`, hours: `Store hours for Dec 28 not verified`, gas: `Fuel for both vehicles, plus groceries`, mapq: `United Supermarkets, 201 N 23rd St, Canyon, TX 79015`, dirq: `United Supermarkets, 201 N 23rd St, Canyon, TX 79015` },
+    aceCanyon: { name: `Ace Hardware Canyon`, addr: `900 23rd St, Canyon, TX 79015`, phone: `(806) 655-7191`, tel: `+18066557191`, hours: `Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM (researched Nov 22, 2026); holiday hours around Dec 28 not verified, call ahead that week`, gas: `Propane refill or exchange (researched Nov 22, 2026)` },
     hackberry: { name: `Hackberry Campground, Palo Duro Canyon State Park`, addr: `11450 Park Road 5, Canyon, TX 79015` },
     lighthouse: { name: `Lighthouse Trailhead, Palo Duro Canyon State Park`, addr: `11450 Park Road 5, Canyon, TX 79015` },
-    merus: { name: `MERUS Adventure Park entrance`, addr: `4510 CR 9, Claude, TX 79019`, ll: `34.953799947592124,-101.46784182591728`, dirLL: true },
+    merus: { name: `MERUS Adventure Park`, addr: `4510 County Road 9, Claude, TX 79019`, phone: `(806) 944-5393`, tel: `+18069445393`, parking: `Free truck-and-trailer parking at the main gates`, ll: `34.95439,-101.46856` },
     merus311: { name: `MERUS Site 311`, addr: `East Rise Camp`, ll: `34.930048974379446,-101.45786800902884`, dirLL: true },
     allsups: { name: `Allsup's #2399`, addr: `225 W 1st St, Claude, TX` },
     loves269: { name: `Love's Travel Stop #269`, addr: `1124 Central Fwy E, Wichita Falls, TX` },
@@ -87,8 +88,8 @@ window.TRIP = {
     d2l11: { fuel: true, from: `unitedAmarillo`, to: `unitedExpress`, mi: 0, min: 0, stop: 10, stopNote: `Fuel top-off, same lot as United` },
     d2l12: { from: `unitedExpress`, to: `hackberry`, mi: 24.9, min: 40, stop: 0 },
 
-    d4l1: { fuel: true, from: `hackberry`, to: `unitedCanyon`, mi: 17, min: 28, stop: 55, stopNote: `Fuel at United Express + groceries` },
-    d4l2: { from: `unitedCanyon`, to: `merus`, mi: 43, min: 47, stop: 45, stopNote: `Check-in + site setup` },
+    d4l1: { fuel: true, from: `hackberry`, to: `unitedCanyon`, mi: 17.0, min: 27, stop: 65, stopNote: `Fuel both vehicles + groceries; propane at Ace Hardware nearby (allow 35 min towing)` },
+    d4l2: { from: `unitedCanyon`, to: `merus`, mi: 42.9, min: 75, stop: 0, stopNote: `Drop both campers at the main-gate parking` },
 
     d5l1: { fuel: true, from: `merus`, to: `allsups`, mi: 17, min: 25, stop: 25, stopNote: `Fuel + dog break` },
     d5l2: { fuel: true, from: `allsups`, to: `loves269`, mi: 198, min: 179, stop: 45, stopNote: `Fuel + packed lunch` },
@@ -168,6 +169,36 @@ window.TRIP = {
         `Snacks at camp: after the Hackberry arrival (about 6:17 PM), from the groceries bought at United Supermarkets, Amarillo, 4:57–5:27 PM.`,
         `No packed lunch at Shamrock / U-Drop Inn; that stop is pictures only.`
       ],
+      groceries: {
+        h: `Grocery list for the Day 3 camp meals`,
+        note: `Buy at {{place:unitedAmarillo}}, {{addr:unitedAmarillo}}, on this day (Sat Dec 26, 4:57–5:27 PM; same lot as the Phillips 66 top-off). The meals are on {{day:3|Day 3}}. Quantities are for 4 adults, 1 serving each of the Day 3 meals, plus drinks. No prices were verified.`,
+        place: `unitedAmarillo`,
+        groups: [
+          { h: `Breakfast: Aaron Breakfast Sandwiches`, items: [
+            `Thomas' Sourdough English Muffins: 4 (1 pack of 6 covers it)`,
+            `Smithfield sausage patties: 4`,
+            `Eggs: 4 (1 dozen covers it)`,
+            `Kraft Singles 2% Milk American cheese slices: 4`,
+            `Salted butter: a small amount (a single stick covers it)`,
+            `Coffee: enough for 4`,
+            `Hot cocoa: enough for 4`
+          ] },
+          { h: `Lunch: chili and grilled cheese`, items: [
+            `Canned chili, or chili ingredients (ground beef, beans, tomatoes, seasoning): enough for 4 bowls`,
+            `Bread for grilled cheese: 8 slices (2 sandwiches each)`,
+            `Cheese slices for grilled cheese: 8 (12 slices in total with the 4 for breakfast)`,
+            `Butter for grilling: included in the butter above`
+          ] },
+          { h: `Dinner: skillet tacos`, items: [
+            `Ground beef (or turkey): 1 lb`,
+            `Flour or corn tortillas: 8 (2 each)`,
+            `Shredded cheese: 1 bag`,
+            `Salsa: 1 jar`,
+            `Canned beans: 1 can (refried or black beans)`
+          ] },
+          { h: `Water and camp`, items: [`Jug water for the chili pot, cooking, and cleanup`] }
+        ]
+      },
       backupNote: `Backup only, not a planned stop: {{place:cefco}}, {{addr:cefco}}, {{path:places.cefco.phone}}.`,
       confirm: [`clintonFee`, `elkCityDec26`, `d2hours`, `unitedHours`, `unitedExpress`, `lucillesAddr`, `hackberryLate`, `firewood`]
     },
@@ -206,57 +237,59 @@ window.TRIP = {
         `Lunch, 12:00–1:00 PM: hot chili in one pot plus grilled cheese sandwiches. Simple, hot, no sink needed; jug water only for the pot.`,
         `Dinner, 4:30–6:00 PM: skillet tacos. Seasoned ground beef (or turkey), tortillas, shredded cheese, salsa and canned beans, cooked in one skillet and eaten at the picnic table, with easy cleanup using jugs.`
       ],
-      groceries: {
-        h: `Day 3 grocery list`,
-        note: `Bought at {{place:unitedAmarillo}}, {{addr:unitedAmarillo}}, on {{day:2|Day 2}} (Sat Dec 26, 4:57–5:27 PM; same lot as the Phillips 66 top-off). Quantities are for 4 adults, 1 serving each of the meals above, plus drinks. No prices were verified.`,
-        place: `unitedAmarillo`,
-        groups: [
-          { h: `Breakfast: Aaron Breakfast Sandwiches`, items: [
-            `Thomas' Sourdough English Muffins: 4 (1 pack of 6 covers it)`,
-            `Smithfield sausage patties: 4`,
-            `Eggs: 4 (1 dozen covers it)`,
-            `Kraft Singles 2% Milk American cheese slices: 4`,
-            `Salted butter: a small amount (a single stick covers it)`,
-            `Coffee: enough for 4`,
-            `Hot cocoa: enough for 4`
-          ] },
-          { h: `Lunch: chili and grilled cheese`, items: [
-            `Canned chili, or chili ingredients (ground beef, beans, tomatoes, seasoning): enough for 4 bowls`,
-            `Bread for grilled cheese: 8 slices (2 sandwiches each)`,
-            `Cheese slices for grilled cheese: 8 (12 slices in total with the 4 for breakfast)`,
-            `Butter for grilling: included in the butter above`
-          ] },
-          { h: `Dinner: skillet tacos`, items: [
-            `Ground beef (or turkey): 1 lb`,
-            `Flour or corn tortillas: 8 (2 each)`,
-            `Shredded cheese: 1 bag`,
-            `Salsa: 1 jar`,
-            `Canned beans: 1 can (refried or black beans)`
-          ] },
-          { h: `Water and camp`, items: [`Jug water for the chili pot, cooking, and cleanup`] }
-        ]
-      },
+      after: `Groceries for these meals are bought on {{day:2|Day 2}} at United Supermarkets in Amarillo: see the {{link:day.html?d=2#groceries|grocery list on the Day 2 page}}.`,
       confirm: [`lighthouse`, `hackberryLate`]
     },
     {
       n: 4, date: `2026-12-28`, dow: `Mon`, title: `Move camp from Palo Duro to MERUS Site 311`, short: `Move to MERUS`,
-      depart: `09:30`, arrive: `12:00`, sunset: `5:40 PM`, dark: `6:10 PM`, camp: `merus`, legs: [`d4l1`, `d4l2`], weather: `merus`, kind: `drive`, trails: true,
-      note: `Tow both campers from Hackberry to MERUS Site 311. Fuel both vehicles and buy groceries at United Express / United Supermarkets in Canyon, then continue to MERUS for setup, picnic lunch, daylight overlanding, and dinner at camp. The two mapped road legs total {{dayMi:4}} miles / {{dayDrive:4}} before stops; allow extra time for towing, shopping, and park access. Hackberry checkout is 12:00 PM.`,
+      depart: `09:00`, arrive: `11:50`, sunset: `5:39 PM`, dark: `6:09 PM`, camp: `merus`, legs: [`d4l1`, `d4l2`], weather: `merus`, kind: `drive`, trails: true,
+      routePoints: [`hackberry`, `unitedCanyon`, `aceCanyon`, `merus`],
+      note: `Tow both campers from Hackberry to Canyon, then to MERUS, and drop them in the free truck-and-trailer parking at the main gates. Spend 12:00–4:00 PM on the trails with lunch on the trails (probable lunch spot: Mission Mars, about 1:30 PM), then come back to the lot at 4:00 PM, take the campers to Site 311 and set up. Dinner is at camp. The two mapped road legs total {{dayMi:4}} miles / {{dayDrive:4}} driving; allow 35 minutes for the first leg with campers.`,
       rows: [
-        { t: `7:00–8:00 AM`, w: `Breakfast and a final morning at Hackberry.`, n: `Pack the picnic, secure dogs, check the boondocking water and power plan, inspect recovery gear.` },
-        { t: `8:00–9:30 AM`, w: `Break camp and hitch both trailers.`, n: `Water, power, leveling, tire, light, and hitch checks.` },
-        { t: `9:30–10:05 AM`, w: `Drive from Hackberry to Canyon.`, n: `About {{mi:d4l1}} miles / {{dur:d4l1}} mapped; allow 35 minutes with campers.` },
-        { t: `10:05–11:00 AM`, w: `Fuel at United Express and shop at United Supermarkets, {{addr:unitedCanyon}}.`, n: `Confirm trailer access and hours; buy dinner, breakfast, drinks, dog supplies, water, ice.` },
-        { t: `11:00 AM–12:00 PM`, w: `Drive the campers from Canyon to MERUS.`, n: `About {{mi:d4l2}} miles / {{dur:d4l2}} mapped; allow an hour and follow MERUS entrance instructions, not GPS shortcuts.` },
-        { t: `12:00–12:45 PM`, w: `Check in and position both campers at Site 311.`, n: `Confirm the 4WD approach, trailer fit, purchased passes, and site access.` },
-        { t: `12:45–1:30 PM`, w: `Picnic lunch at the MERUS campsite.`, n: `Manage food and dogs around the vehicles.` },
-        { t: `1:30–4:00 PM`, w: `Overlanding at MERUS.`, n: `Approved routes and daylight only — see {{link:trails.html|MERUS trail options}}.` },
-        { t: `4:00–4:45 PM`, w: `Return to the MERUS campsite and finish setup.`, n: `Finish the off-road outing before dark; check water, heat, battery, food storage.` },
-        { t: `4:45–6:30 PM`, w: `Finish camp setup and prepare dinner.`, n: `Check battery, solar, water, heat, and leveling before dark.` },
-        { t: `6:30–8:30 PM`, w: `Dinner and evening at MERUS Site 311.`, n: `Prepare for the Day 5 drive; generator quiet hours begin at 10:00 PM.` }
+        { t: `7:00–8:00 AM`, w: `Breakfast at Hackberry Campground, Sites 015 and 017.`, n: `Simple camp breakfast (see Meals).` },
+        { t: `8:00–9:00 AM`, w: `Break camp and hitch both trailers.`, n: `Water, power, leveling, tire, light, and hitch checks. Hackberry checkout is 12:00 PM.` },
+        { t: `9:00–9:28 AM`, w: `Drive Hackberry to Canyon.`, n: `{{mi:d4l1}} miles / {{dur:d4l1}} mapped; allow 35 minutes towing.` },
+        { t: `9:28–10:35 AM`, w: `Canyon stop (about {{stop:d4l1}} minutes): fuel both vehicles and shop at {{place:unitedCanyon}}, {{addr:unitedCanyon}}. Propane at {{place:aceCanyon}}, {{addr:aceCanyon}}, {{path:places.aceCanyon.phone}}.`, n: `Groceries: trail lunch and dinner, Day 5 breakfast, drinks, dog supplies, water, ice (see the grocery list below). Ace Hardware is on the same street, about a mile from United: propane refill or exchange. Hours researched Nov 22, 2026 are Mon–Sat 7:30 AM–8 PM and Sun 9 AM–5 PM; holiday hours around Dec 28 are not verified, so call ahead that week.` },
+        { t: `10:35–11:50 AM`, w: `Drive Canyon to MERUS ({{mi:d4l2}} miles).`, n: `{{dur:d4l2}} mapped; allow about 75 minutes. Do not follow GPS onto nearby county roads: see the MERUS directions below.` },
+        { t: `About 11:50 AM`, w: `Arrive at {{place:merus}}, {{addr:merus}}. Drop both campers in the free truck-and-trailer parking at the main gates.`, n: `Park use begins 8:30 AM. Check in at the office, pick up the park passes, and confirm the GMRS channel.` },
+        { t: `12:00–4:00 PM`, w: `Trails, with lunch on the trails.`, n: `Pick from the trail list below (nothing is locked). Probable lunch spot: Mission Mars, about 1:30 PM. Daylight only.` },
+        { t: `4:00–4:45 PM`, w: `Back to the main-gate parking lot, get the campers, take them to Site 311, and set up.`, n: `Lodging check-in is 3:00–5:30 PM (MERUS's published rule). Site 311 early drop-off and setup has not been confirmed by MERUS (see Confirm below).` },
+        { t: `4:45–6:30 PM`, w: `Finish setup and dinner prep.`, n: `Check battery, solar, water, heat, and leveling. Sunset is {{sunset:4}} and darkness {{dark:4}}.` },
+        { t: `6:30–8:30 PM`, w: `Dinner at camp, Site 311 (boondock).`, n: `Generator quiet hours start at 10:00 PM. Prepare for the Day 5 drive.` }
       ],
-      meals: { b: `Hackberry`, l: `Picnic at MERUS`, d: `MERUS camp` },
-      confirm: [`merusPass`, `unitedHours`]
+      trailPick: true,
+      facts: [
+        {
+          h: `Gear for the trails`,
+          source: `MERUS FAQ.`,
+          items: [
+            `Every 4x4 trail vehicle must carry a working GMRS radio, a working fire extinguisher, and a current paper or offline digital MERUS trail map.`,
+            `Aaron has GMRS radios (confirmed Dec 2, 2026) and will use the fire extinguisher from the camper. Confirm the current GMRS channel at check-in.`,
+            `Get the current trail map and confirm route access, vehicle limits, and conditions with the park before heading out.`,
+            { t: `Dogs on the trails are not verified: confirm whether dogs ride on the trails or stay at camp.`, c: true }
+          ]
+        },
+        { ref: `merusDirections` }
+      ],
+      meals: { b: `Simple camp breakfast at Hackberry (proposed)`, l: `Packed turkey sandwiches, fruit, chips and water, eaten on the trails (probable spot Mission Mars, about 1:30 PM)`, d: `One-pot sausage pasta at Site 311, 6:30–8:30 PM (proposed, not locked)` },
+      mealNotes: [
+        `All Day 4 meals use jug or external water only: the camper stays winterized, with no onboard sink.`,
+        `Breakfast, 7:00–8:00 AM at Hackberry: simple camp breakfast (proposed, not locked): coffee, oatmeal or cereal, and fruit. No new cooking.`,
+        `Lunch, on the trails, about 1:30 PM (probable spot Mission Mars): packed turkey sandwiches, fruit, chips and water, bought at United in Canyon that morning. This is lunch on the trails, not a picnic at the campsite.`,
+        `Dinner, 6:30–8:30 PM at camp, Site 311: one-pot sausage pasta on the propane stove (proposed, not locked): Italian sausage, penne, canned tomatoes or pasta sauce, and Parmesan.`
+      ],
+      groceries: {
+        h: `Day 4 grocery list`,
+        note: `Buy at {{place:unitedCanyon}}, {{addr:unitedCanyon}}, on this day (about 9:28–10:35 AM). Quantities are for 4 adults. No prices were verified.`,
+        place: `unitedCanyon`,
+        groups: [
+          { h: `Trail lunch`, items: [`Deli turkey: 1 lb`, `Bread: 1 loaf`, `Cheese slices: 8`, `Fruit: 4`, `Chips: 1 bag`, `Drinking water`] },
+          { h: `Dinner (proposed one-pot sausage pasta)`, items: [`Italian sausage: 1 lb`, `Penne: 1 box`, `Canned tomatoes or pasta sauce: 1 jar`, `Parmesan: small tub`, `Onion: 1 and garlic: 1, if not already on hand`] },
+          { h: `Day 5 breakfast`, items: [`Oatmeal or cereal`, `Coffee for 4`] },
+          { h: `Plus`, items: [`Drinking water`, `Ice`, `Dog food and supplies as needed`] }
+        ]
+      },
+      confirm: [`merusDropoff`, `merusTrailers`, `aceHours`, `unitedCanyonHours`, `d4meals`]
     },
     {
       n: 5, date: `2026-12-29`, dow: `Tue`, title: `Move from MERUS to Big Pines Campground, Tyler`, short: `MERUS to Tyler`,
@@ -400,9 +433,9 @@ window.TRIP = {
       confirm: [`hackberryLate`, `firewood`, `lighthouse`]
     },
     {
-      id: `merus`, name: `MERUS Adventure Park`, nights: `Dec 28–29 (1 night)`, dayRef: 4, short: `Claude, TX`,
-      status: `Confirmed`, sites: `Site 311, East Rise Camp (Area 300)`, hookups: `None — boondocking; no electricity at 311`,
-      checkin: `Site time on invoice: 3:00 PM`, checkout: `Leave first thing Dec 29 (plan 7:15 AM)`, address: `4510 CR 9, Claude, TX 79019`, phone: ``, web: `https://merusadventure.com/`, place: `merus311`,
+      id: `merus`, name: `MERUS Adventure Park`, nights: `Dec 28 (1 night)`, dayRef: 4, short: `Claude, TX`,
+      status: `Confirmed`, sites: `Site 311, East Rise Camp (Area 300)`, hookups: `None — boondocking at Site 311: no water, no electric, and no dump`,
+      checkin: `Lodging check-in 3:00–5:30 PM (MERUS's published rule); reserved lodging guests may check in for park use from 8:30 AM`, checkout: `Leave first thing Dec 29 (plan 7:15 AM)`, address: `4510 County Road 9, Claude, TX 79019`, phone: `(806) 944-5393`, tel: `+18069445393`, email: `info@merusadventure.com`, web: `https://merusadventure.com/`, place: `merus311`,
       reservations: [
         { site: `Site 311, 1 night, 4 guests`, confirmation: `W2OVGA`, camping: 40.00, fee: 5.06, lookup: true },
         { site: `Daily 4x4 pass, 2 rigs (Dec 28)`, camping: 50.00, fee: 3.18 },
@@ -414,14 +447,16 @@ window.TRIP = {
         { src: `img/merus/merus-site-311-aerial.jpg`, alt: `Aerial view of Site 311`, cap: `Aerial: Site 311 beside East Rise Camp.` },
         { src: `img/merus/merus-site-311-view.jpg`, alt: `Canyon view from Site 311`, cap: `View from Site 311.` }
       ],
-      extraLinks: [{ label: `Full MERUS map (PDF, 25 MB)`, url: `img/maps/merus-map.pdf` }, { label: `Park map image (14 MB)`, url: `img/merus/merus-park-map.png` }, { label: `Entrance coordinates in Google Maps`, url: `https://www.google.com/maps/search/?api=1&query=34.953799947592124%2C-101.46784182591728` }],
+      extraLinks: [{ label: `Full MERUS map (PDF, 25 MB)`, url: `img/maps/merus-map.pdf` }, { label: `Park map image (14 MB)`, url: `img/merus/merus-park-map.png` }, { label: `Entrance coordinates in Google Maps`,       url: `https://www.google.com/maps/search/?api=1&query=34.95439%2C-101.46856` }],
       sections: [
         { h: `Important note from MERUS`, p: [`"Thanks for reaching out! Since you'll be leaving first thing in the morning on the 29th, we do not require passes. If you are planning on hiking or off-roading, you will have to have passes that day. There is no electricity at 311; generators are allowed but have to be off by 10 pm for quiet hours."`] },
-        { h: `East Rise and Site 311`, ul: [`East Rise (Area 300) access requires a 4WD vehicle and a 4WD vehicle park pass. Area 300 has six camping areas.`, `Site 311 is a large site on the north side of East Rise with canyon views and easy access to MERUS 101. Rig capacity 5; no wind block; no shade.`, `Site GPS: 34.930048974379446, -101.45786800902884. Entrance GPS: 34.953799947592124, -101.46784182591728. Use the park's entrance-to-site directions, not an unverified GPS shortcut with a camper.`] },
-        { h: `Passes`, ul: [`The invoice lists two daily 4x4 passes and four adult entry passes for Dec 28.`, `MERUS's rates page says the vehicle pass applies only when a vehicle travels beyond the designated 4×4 boundary. Whether the Area 300 approach counts, and whether the Dec 29 "no passes if leaving first thing" exception covers the vehicle pass for Area 300 access, is NOT confirmed — ask MERUS.`] },
-        { h: `Power and quiet hours`, ul: [`No electrical hookup at Site 311. Generators allowed but off by 10:00 PM.`, `Plan battery, solar, water, and heating accordingly.`] }
+              { h: `East Rise and Site 311`, ul: [`East Rise (Area 300) access requires a 4WD vehicle and a 4WD vehicle park pass. Area 300 has six camping areas.`, `Site 311 is a large site on the north side of East Rise with canyon views and easy access to MERUS 101. Rig capacity 5; no wind block; no shade.`, `Site 311 has no water, no electric, and no dump. Generators are allowed but must be off by 10:00 PM.`, `Site GPS: 34.930048974379446, -101.45786800902884. Park address: 4510 County Road 9, Claude, TX 79019, geocoded Dec 2, 2026 to 34.95439, -101.46856.`] },
+              { ref: `merusDirections` },
+              { h: `Passes`, ul: [`Aaron bought 4 Daily Entry Passes and 2 Daily 4x4 Passes for Dec 28, 2026, with Reservation W2OVGA (MERUS payment receipt, Sep 28, 2026).`, `MERUS email, Sep 28, 2026: "Since you'll be leaving first thing in the morning on the 29th, we do not require passes. If you are planning on hiking or off-roading, you will have to have passes that day." So Dec 29 needs no passes if leaving first thing with no hiking or off-roading.`] },
+              { h: `Contact`, ul: [`Phone (806) 944-5393 and email info@merusadventure.com (MERUS's own emails to Aaron, Sep 28, 2026).`] },
+              { h: `Power and quiet hours`, ul: [`No water, electric, or dump at Site 311. Generators allowed but off by 10:00 PM; quiet hours are 10:00 PM–6:00 AM.`, `Plan battery, solar, water, and heating accordingly.`] }
       ],
-      confirm: [`merusPass`]
+            confirm: [`merusDropoff`, `merusTrailers`]
     },
     {
       id: `bigpines`, name: `Big Pines Campground, Tyler State Park`, nights: `Dec 29–31 (2 nights)`, dayRef: 5, short: `Tyler, TX`,
@@ -488,7 +523,7 @@ window.TRIP = {
   groceryPlaces: ['unitedAmarillo', 'unitedCanyon'],
   helpfulNotes: [
     `Ice: Territory Route 66 RV Park office sells ice for $2.50 per bag; its bathrooms, showers, and laundry are inside the office building.`,
-    `Propane: no propane refill locations have been researched or verified for this route. To confirm — Family B runs a propane heater.`,
+    `Propane: Ace Hardware, 900 23rd St, Canyon, TX 79015, (806) 655-7191, on Day 4 (propane refill or exchange, researched Nov 22, 2026; regular hours Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM). Holiday hours around Dec 28 are not verified: call ahead that week. Family B runs a propane heater. MERUS does not offer propane onsite.`,
     `Emergency: call 911. For campground help use the numbers on the Contacts page.`
   ],
 
@@ -502,9 +537,13 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d49meals`, text: `Meals for Days 4–9 are not planned yet (MERUS Days 4–5, Tyler / Big Pines Days 5–6, Dauphin Island Days 7–8, drive home Day 9). Restaurants and meal times are not chosen.` },
+    { id: `d49meals`, text: `Meals for Days 5–9 are not planned yet (Tyler / Big Pines Days 5–6, Dauphin Island Days 7–8, drive home Day 9). Day 4 meals are planned (see Day 4). Restaurants and meal times for Days 5–9 are not chosen.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
-    { id: `merusPass`, text: `Whether the MERUS vehicle pass for Area 300 access is covered, and whether the Dec 29 no-pass exception applies.` },
+    { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
+    { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },
+    { id: `aceHours`, text: `Ace Hardware Canyon holiday hours around Dec 28 are not verified (regular hours researched Nov 22, 2026: Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM). Call ahead that week to confirm propane refill or exchange.` },
+    { id: `unitedCanyonHours`, text: `United Supermarkets / United Express Canyon hours on Mon Dec 28 are not verified, and neither is trailer access to the lot.` },
+    { id: `d4meals`, text: `Day 4 breakfast (simple camp breakfast) and dinner (one-pot sausage pasta) are proposed, not locked. Dogs on the MERUS trails are not verified.` },
     { id: `bigPinesLate`, text: `Tyler State Park after-hours entry (gate code) for a ~5:30 PM arrival, and BP-306/BP-308 pad length and amperage.` },
     { id: `d5southfork`, text: `Southfork Ranch access and holiday conditions (optional stop).` },
     { id: `oilMuseum`, text: `East Texas Oil Museum Wed Dec 30 hours, admission, and parking.` },
@@ -531,17 +570,42 @@ window.TRIP = {
     { id: `leaving-home`, name: `Leaving Home Checklist`, docId: `1nFwyXPN-uJ1ZPcpvgWkvEatHyUbeSgCFAKr3aVDeiuk`, edit: `https://docs.google.com/document/d/1nFwyXPN-uJ1ZPcpvgWkvEatHyUbeSgCFAKr3aVDeiuk/edit` }
   ],
 
-  trailsIntro: `Planned outing: Dec 28, 1:30–4:00 PM at MERUS Site 311. Use only routes approved by MERUS. East Rise (Area 300) access requires a 4WD vehicle and a 4WD vehicle park pass; confirm current route access, vehicle limits, and conditions with the park. MERUS guide estimates exclude transitions and conditions can change difficulty.`,
+  trailsIntro: `Planned outing: Dec 28, 12:00–4:00 PM · MERUS Site 311 (both campers parked at the main gates until 4:00 PM). Pick from the list: nothing is locked and 0 routes are selected. Daylight only, with lunch on the trails (probable lunch spot: Mission Mars, about 1:30 PM). Vehicles: a stock 2025 Toyota Tacoma TRD Off-Road and a 2023 Ford Bronco Outer Banks with the Sasquatch package. Use only routes approved by MERUS. East Rise (Area 300) access requires a 4WD vehicle and a 4WD vehicle park pass; confirm current route access, vehicle limits, and conditions with the park. MERUS guide estimates exclude transitions and conditions can change difficulty. MERUS ratings: Green Circle = Beginner (stock 4x4 fine); Blue Square = Intermediate (slightly lifted, 32"+ tires recommended); Black Diamond = Advanced (2"+ lift and 35"+ tires); Double Black Diamond = 3"+ lift, 37"+ tires, lockers; Purple Hexagon = Expert (40"+ tires, lockers required).`,
+  trailsSource: `Sources: onX Offroad MERUS trail listings and Cali Raised LED, "Discovering Merus Adventure Park" (Jan 6, 2025), checked Dec 2, 2026; the rest from the MERUS trail guide as recorded earlier on this site.`,
+  merusInfo: {
+    source: { label: `MERUS Adventure Park, Hours & Directions`, url: `https://merusadventure.com/hours-directions/`, note: `checked Dec 2, 2026; the page says its hours were checked Aug 14, 2026, all times Central` },
+    warning: [
+      `Do not follow GPS onto nearby county roads.`,
+      `GPS may incorrectly suggest County Roads 10, 11, or 12. Stay on paved FM 1258 until County Road 9.`,
+      `1. Stay on FM 1258 until County Road 9 — At the sharp curve, turn south onto County Road 9.`,
+      `2. Pass Figure 3 Ranch — Continue past Figure 3 Ranch and the "Cowboy Morning" sign.`,
+      `3. Continue to the end of the road — Stay on County Road 9 for approximately one mile to the end of the road.`,
+      `4. Look for the MERUS entrance — A hay shed and double-swinging metal gates mark the park entrance.`
+    ],
+    arrival: [
+      `Reserved lodging guests may check in for park use beginning at 8:30 AM.`,
+      `Lodging check-in is 3:00–5:30 PM; accommodations may not be ready before 3:00 PM.`,
+      `Free truck-and-trailer parking is available at the main gates.`,
+      `Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites.`
+    ],
+    note: `MERUS already told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so the last line above is a question for MERUS's reply (see Confirm), not a ban on the teardrops.`
+  },
   trails: [
-    { id: `merus-101`, name: `MERUS 101`, color: `Green`, level: `beginner`, rating: 3, mi: 4.5, min: 40, desc: `Runs most of the park's length, beginning with the Drop-In into the canyon and crossing Salt Fork Creek several times. Expect short ledges, steep short climbs and drops, and tight rocky steps.`, consider: `The Drop-In is a 21-degree rock, sand, and gravel descent. Rain can make the route slick and crossings wet or muddy.`, access: `Connects to Deep Creek, Northbound, Salt Fork Sections 1 and 2, Middle Earth, Huckleberry, Sagissor Blue and Black, 101 Loop Back, Carnage, and Back 40.`, imgs: [`merus-101-1`, `merus-101-2`, `merus-101-3`, `merus-101-4`] },
-    { id: `landrys-landing`, name: `Landry's Landing`, color: `Green`, level: `beginner`, rating: 3, mi: 1, min: 15, desc: `Canyon-access descent from Camp Point toward MERUS 101 and the Drop In ridge, ending at an old cattle gate. The route sheet described it as one-way into the canyon while under construction.`, consider: `Drops up to 17 degrees and sharp turns, with soft trail edges and brush near the creek bed. Stay centered on the route.`, access: `Area 170 campsite on the south side of Camp Point Trail. No side trips listed; a canyon overlook follows the first descent.`, imgs: [`landrys-landing`, `landrys-landing-2`, `landrys-landing-3`, `landrys-landing-4`] },
+    { id: `merus-101`, name: `MERUS 101`, pick: `suggested`, onx: `onX says 4.4 mi, Easy (rating 3).`, why: `Scenic 4x4 trail running the length of the park: the essential MERUS route, best fit for a first afternoon.`, color: `Green`, level: `beginner`, rating: 3, mi: 4.5, min: 40, desc: `Runs most of the park's length, beginning with the Drop-In into the canyon and crossing Salt Fork Creek several times. Expect short ledges, steep short climbs and drops, and tight rocky steps.`, consider: `The Drop-In is a 21-degree rock, sand, and gravel descent. Rain can make the route slick and crossings wet or muddy.`, access: `Connects to Deep Creek, Northbound, Salt Fork Sections 1 and 2, Middle Earth, Huckleberry, Sagissor Blue and Black, 101 Loop Back, Carnage, and Back 40.`, imgs: [`merus-101-1`, `merus-101-2`, `merus-101-3`, `merus-101-4`] },
+    { id: `landrys-landing`, name: `Landry's Landing`, pick: `suggested`, onx: `onX says 0.9 mi, Easy.`, why: `Newest access trail into the canyon, designed to be the easiest access in, with a landing and vista at the top.`, color: `Green`, level: `beginner`, rating: 3, mi: 1, min: 15, desc: `Canyon-access descent from Camp Point toward MERUS 101 and the Drop In ridge, ending at an old cattle gate. The route sheet described it as one-way into the canyon while under construction.`, consider: `Drops up to 17 degrees and sharp turns, with soft trail edges and brush near the creek bed. Stay centered on the route.`, access: `Area 170 campsite on the south side of Camp Point Trail. No side trips listed; a canyon overlook follows the first descent.`, imgs: [`landrys-landing`, `landrys-landing-2`, `landrys-landing-3`, `landrys-landing-4`] },
     { id: `northbound`, name: `Northbound`, color: `Green`, level: `beginner`, rating: 3, mi: 1.5, min: 30, desc: `Scenic route through creek beds beside the canyon walls toward the back of the canyon, with native wildflowers, grasses, yucca, prickly pear, mesquite, cottonwood, western soapberry, and hackberry.`, consider: `Generally easy but requires 4-low; includes creek crossings, a few rocky climbs, and descents. Crossings are usually dry unless it is actively raining.`, access: `MERUS 101 near an open old gate; also accessible from Salt Fork Section 1, Tin Tin, and Kate the Great. Ends at shaded Meadows Campground.`, imgs: [`northbound-1`, `northbound-2`, `northbound-3`, `northbound-4`] },
     { id: `roundabout`, name: `Roundabout`, color: `Green`, level: `beginner`, rating: 3, mi: 0.5, min: 10, desc: `Scenic, tree-lined connector between Northbound and Tin Tin, with a creek crossing and panoramic canyon views. A beginner route suitable for a novice in a stock vehicle.`, consider: `A few descents and the creek crossing may challenge long-wheelbase vehicles with poor departure angles. The Tin Tin entrance/exit has soft sand that can be difficult to climb when dry.`, access: `From Tin Tin or Northbound. A good short-break route.`, imgs: [`roundabout-1`, `roundabout-2`, `roundabout-3`, `roundabout-4`] },
     { id: `spicy`, name: `Spicy`, color: `Green`, level: `beginner`, rating: 3, mi: 1, min: 30, desc: `Starts on MERUS 101 and climbs toward the Boulders hike trailhead, then follows arroyos along the park's eastern boundary with quick, tight turns. North-to-south travel is recommended because afternoon sun can be blinding.`, consider: `Still rated Green, but the tight turns demand attention and give beginners practice before harder Blue trails.`, access: `Starts and finishes on MERUS 101; the Boulders hike is an optional stop with views from the top.`, imgs: [`spicy-1`, `spicy-2`, `spicy-3`, `spicy-4`] },
     { id: `sidewinder`, name: `Sidewinder`, color: `Blue`, level: `intermediate`, rating: 5, mi: 1.54, min: 35, desc: `Runs along the canyon rim. From Park Road West it winds through mesquite brush with a mogul, tight turns, dips, and built-up hills; near MERUS 101 it descends steeply before a sharp turn into an incline with a two-foot wall.`, consider: `Tight turns and moguls challenge suspension. Longer-wheelbase vehicles may need three-point turns; assess the final descent and rock wall for your vehicle and experience. May also be run in reverse.`, access: `Left off Park Road West just past the V-notch, or begin from MERUS 101 in reverse.`, imgs: [`sidewinder`, `sidewinder-1`, `sidewinder-2`, `sidewinder-3`] },
     { id: `deep-creek`, name: `Deep Creek`, color: `Blue`, level: `intermediate`, rating: 4, mi: 1, min: 20, desc: `Narrow, rocky trail through a canyon riverbed with red sandstone and white Satin Spar Gypsum veins. Fragile cryptobiotic living soil covers the ground and rocks.`, consider: `Frequent small-to-medium rocks and narrow passages. Careful line choice and tire placement help avoid high-centering.`, access: `Enter from MERUS 101 and exit onto Salt Fork Section 2.`, imgs: [`deep-creek-1`, `deep-creek-2`, `deep-creek-3`, `deep-creek-4`] },
     { id: `the-chute`, name: `The Chute`, color: `Blue`, level: `intermediate`, rating: 4, mi: 1, min: 15, desc: `One-way descent into the north end of the canyon through two rock walls, followed by sharp turns to the canyon floor and a creek-bed run to Tin Tin.`, consider: `Starts with an immediate 22-degree descent. Soft dirt and soft edges; stay centered. Steep descents but no significant obstacles.`, access: `East side of Festival Hilltop camping area near the park entrance. Connects with Tin Tin near Kate the Great.`, imgs: [`the-chute-1`, `the-chute-2`, `the-chute-3`, `the-chute-4`] },
-    { id: `salt-fork-2`, name: `Salt Fork Section 2`, color: `Blue`, level: `intermediate`, rating: 5, mi: 0.38, min: 15, desc: `Short creek-bed route along the historic Salt Fork, with medium rocks, multiple lines, and a dry waterfall feature.`, consider: `Line choices range from easy to difficult. Rocks, sand, and red clay make tire placement important; the creek bed can be dangerous in rain.`, access: `MERUS 101, Deep Creek, Lonesome Dove, and Salt Fork Sections 1 and 3.`, imgs: [`salt-fork-section-2-1`, `salt-fork-section-2-2`, `salt-fork-section-2-3`, `salt-fork-section-2-4`] }
+    { id: `salt-fork-2`, name: `Salt Fork Section 2`, color: `Blue`, level: `intermediate`, rating: 5, mi: 0.38, min: 15, desc: `Short creek-bed route along the historic Salt Fork, with medium rocks, multiple lines, and a dry waterfall feature.`, consider: `Line choices range from easy to difficult. Rocks, sand, and red clay make tire placement important; the creek bed can be dangerous in rain.`, access: `MERUS 101, Deep Creek, Lonesome Dove, and Salt Fork Sections 1 and 3.`, imgs: [`salt-fork-section-2-1`, `salt-fork-section-2-2`, `salt-fork-section-2-3`,     `salt-fork-section-2-4`] },
+        { id: `mission-mars`, name: `Mission Mars`, pick: `suggested`, level: `easy`, mi: null, min: null, why: `Mars-like red-rock landscape with scenic views and photos. Probable lunch spot, about 1:30 PM (Aaron, Dec 2, 2026).`, desc: `Mars-like red-rock landscape, scenic views and photos. Easy. Suggested route, added from the Dec 2, 2026 research (it was not on this page before).`, consider: `Probable lunch spot, about 1:30 PM (Aaron, Dec 2, 2026). Distance and time were not given.`, access: `Not in our earlier trail-guide notes; confirm access, vehicle limits, and conditions with the park.`, imgs: [] },
+        { id: `park-road-west`, name: `Park Road West`, pick: `suggested`, level: `easy`, mi: 2.4, min: null, why: `Easy rim road (2.4 mi) with rim views and access to the East Rise / Area 300 campsites.`, desc: `Easy rim road giving rim views and access to East Rise / Area 300 campsites. Suggested rim option, added from the Dec 2, 2026 research.`, consider: `Time was not given.`, access: `Rim road; also the start of Sidewinder (left off Park Road West just past the V-notch).`, imgs: [] },
+        { id: `park-road-north`, name: `Park Road North`, pick: `suggested`, level: `easy`, mi: 1.2, min: null, why: `Easy rim road (1.2 mi) with rim views and access to the East Rise / Area 300 campsites.`, desc: `Easy rim road giving rim views and access to East Rise / Area 300 campsites. Suggested rim option, added from the Dec 2, 2026 research.`, consider: `Time was not given.`, access: `Rim road.`, imgs: [] },
+        { id: `east-rise-point`, name: `East Rise Point Trail`, pick: `suggested`, level: `easy`, mi: 0.6, min: null, why: `Easy (0.6 mi); overlooks the drop-in.`, desc: `Short Easy trail that overlooks the drop-in. Suggested rim option, added from the Dec 2, 2026 research.`, consider: `Time was not given.`, access: `Near the East Rise / Area 300 campsites.`, imgs: [] },
+        { id: `the-drop-in`, name: `The Drop-In`, pick: `avoid`, color: `Black Diamond`, level: `advanced`, mi: null, min: null, why: `Black Diamond (Advanced). Steep descents, large drop-offs, and a 35-degree off-camber slope. Not for a first afternoon and not with a stock Tacoma.`, desc: `Black Diamond (Advanced). Steep descents, large drop-offs, 35-degree off-camber slope.`, consider: `Not for a first afternoon, and not with a stock Tacoma.`, access: `Avoid for this outing.`, imgs: [] },
+        { id: `kate-the-great`, name: `Kate The Great`, pick: `avoid`, color: `Black Diamond`, level: `advanced`, mi: null, min: null, why: `Black Diamond (Advanced). Steep inclines, jagged rocks, and tight turns.`, desc: `Black Diamond (Advanced). Steep inclines, jagged rocks, tight turns.`,         consider: `Marked AVOID in the Dec 2, 2026 research.`, access: `Avoid for this outing.`, imgs: [] }
   ],
 
   weatherLocations: {
