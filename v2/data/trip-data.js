@@ -161,14 +161,14 @@ window.TRIP = {
     d7a1: { fuel: true, from: `bigpines`, to: `lovesMinden`, mi: 126.2, min: 139, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.5 },
     d7a2: { fuel: true, from: `lovesMinden`, to: `lovesVicksburg`, mi: 155.6, min: 172, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 14.1 },
     d7a3: { fuel: true, from: `lovesVicksburg`, to: `lovesHattiesburg565`, mi: 125.0, min: 152, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 11.4 },
-    d7a4: { from: `lovesHattiesburg565`, to: `dauphin`, mi: 124.4, min: 158, stop: 0, fuelUsed: 11.3 },
+    d7a4: { from: `lovesHattiesburg565`, to: `dauphin`, mi: 126.1, min: 162, stop: 0, fuelUsed: 11.5 },
     d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 14.4 },
     d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 15.5 },
     d7b3: { fuel: true, from: `lovesPortAllen`, to: `taSlidell`, mi: 95.3, min: 107, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 8.7 },
-    d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 },
+    d7b4: { from: `taSlidell`, to: `dauphin`, mi: 119.2, min: 150, stop: 0, fuelUsed: 10.8 },
 
-    d9f1: { from: `dauphin`, to: `fortGaines`, mi: 2.4, min: 6, stop: 105, stopNote: `Fort Gaines tour 9:00–10:30 AM (90 min) plus 15 min back to the vehicles; dogs wait in the tow vehicles` },
-    d9f2: { fuel: true, from: `fortGaines`, to: `chevronGreenville`, mi: 156.6, min: 179, stop: 20, stopNote: `Fuel, dogs out (regular gas station, not a truck stop)` },
+    d9f1: { from: `dauphin`, to: `fortGaines`, mi: 0.4, min: 3, stop: 105, stopNote: `Fort Gaines tour 9:00–10:30 AM (90 min) plus 15 min back to the vehicles; dogs wait in the vehicles` },
+    d9f2: { fuel: true, from: `fortGaines`, to: `chevronGreenville`, mi: 158.6, min: 183, stop: 20, stopNote: `Fuel, dogs out (regular gas station, not a truck stop)` },
     d9f3: { fuel: true, from: `chevronGreenville`, to: `loves877`, mi: 176.9, min: 195, stop: 45, stopNote: `Fuel + lunch, dogs out` },
     d9f4: { fuel: true, from: `loves877`, to: `flyingJAthens`, mi: 46.9, min: 54, stop: 15, stopNote: `Required top-off, dogs out` },
     d9f5: { fuel: true, from: `flyingJAthens`, to: `loves782`, mi: 161.4, min: 180, stop: 20, stopNote: `Fuel, dogs out` },
@@ -484,16 +484,16 @@ window.TRIP = {
     },
     {
       n: 7, date: `2026-12-31`, dow: `Thu`, title: `Move from Big Pines to Dauphin Island`, short: `Tyler to Dauphin Island`,
-      depart: `06:00`, arrive: `17:06`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`], includeOrigin: true,
-      alert: `ARRIVAL DEADLINE: Thursday gatehouse closing is 6:30 PM, and guests are advised to arrive at least 45 minutes early. Register by about 5:45 PM. Route A arrives about 5:06 PM, 39 minutes before that deadline; Route B arrives about 4:59 PM, 46 minutes before it. The margin is still modest. If anything runs long, use the campground's after-hours instructions once confirmed.`,
-      note: `Route A via I-20/I-59 is primary: {{dayMi:7}} miles / {{dayDrive:7}} driving, avoiding Baton Rouge and New Orleans. Route B via I-49/I-10 is the alternate and passes Baton Rouge before I-12 bypasses New Orleans. Both leave at 6:00 AM and include three 15-minute fuel/dog stops. Lunch is a packed lunch, organized during Day 6 dinner prep: get it out of the cooler at the midday fuel stop and eat on the road, with no separate lunch stop. Route A arrives about 5:06 PM, just after the 5:04 PM sunset; Route B arrives about 4:59 PM, just before it; setup finishes in the dark either way. Reference KML: day7-both-routes.kml (Route A red, Route B green, all 8 stops).`,
+      depart: `06:00`, arrive: `17:10`, sunset: `5:04 PM`, dark: `5:34 PM`, camp: `dauphin`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 533.0, totalMin: 627, weather: `dauphin_island`, kind: `drive`, services: [`planesudz`], includeOrigin: true,
+      alert: `ARRIVAL DEADLINE: Thursday gatehouse closing is 6:30 PM, and guests are advised to arrive at least 45 minutes early. Register by about 5:45 PM. Route A arrives about 5:10 PM, 35 minutes before that deadline; Route B arrives about 5:03 PM, 42 minutes before it. The margin is still modest. If anything runs long, use the campground's after-hours instructions once confirmed.`,
+      note: `Route A via I-20/I-59 is primary: {{dayMi:7}} miles / {{dayDrive:7}} driving, avoiding Baton Rouge and New Orleans. Route B via I-49/I-10 is the alternate and passes Baton Rouge before I-12 bypasses New Orleans. Both leave at 6:00 AM and include three 15-minute fuel/dog stops. Lunch is a packed lunch, organized during Day 6 dinner prep: get it out of the cooler at the midday fuel stop and eat on the road, with no separate lunch stop. Route A arrives about 5:10 PM, just after the 5:04 PM sunset; Route B arrives about 5:03 PM, just before it; setup finishes in the dark either way. Reference KML: day7-both-routes.kml (Route A red, Route B green, all 8 stops).`,
       rows: [
         { t: `Before 6:00 AM`, w: `Breakfast, break camp, and hitch both campers at Big Pines.`, n: `Start both tow vehicles fueled from the Day 6 top-off at Pilot on FM 14 in Tyler.` },
         { t: `6:00 AM`, w: `Depart Big Pines Campground, {{addr:bigpines}}.`, n: `Route A primary: I-20 / I-59 via Jackson and Hattiesburg.` },
         { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}, {{path:places.lovesMinden.phone}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used.` },
         { t: `11:26–11:41 AM`, w: `Fuel at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. No separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
         { t: `2:13–2:28 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
-        { t: `~5:06 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 39 minutes. Setup finishes in the dark.` },
+        { t: `~5:10 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.5 gal used. Register-by margin: 35 minutes. Setup finishes in the dark.` },
         { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
         { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
       ],
@@ -501,8 +501,8 @@ window.TRIP = {
       backupNote: `Backup only; not part of the primary schedule.`,
       routePlans: {
         A: {
-          planLabel: `Route A · PRIMARY · I-20 / I-59`, arrive: `17:06`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 531.3, totalMin: 623, includeOrigin: true,
-          after: `Route A total: 531.3 miles, 10 hr 23 min driving. At 11 mpg and $3.60/gal: 48.3 gal and $173.87 per vehicle, $347.74 combined. Longest fuel leg is 155.6 miles, using 14.1 gal and leaving about 4.1 gal in the Tacoma's 18.2-gal tank.`,
+          planLabel: `Route A · PRIMARY · I-20 / I-59`, arrive: `17:10`, legs: [`d7a1`, `d7a2`, `d7a3`, `d7a4`], totalMi: 533.0, totalMin: 627, includeOrigin: true,
+          after: `Route A total: 533.0 miles, 10 hr 27 min driving. At 11 mpg and $3.60/gal: 48.5 gal and $174.44 per vehicle, $348.87 combined. Longest fuel leg is 155.6 miles, using 14.1 gal and leaving about 4.1 gal in the Tacoma's 18.2-gal tank.`,
           backups: [`taTallulah`, `lovesTallulah`, `lovesFlowood`, `lovesHattiesburg294`, `pilotHattiesburg`, `pilotWestMonroe`],
           backupNote: `Backup only; not part of the primary schedule.`,
           rows: [
@@ -511,14 +511,14 @@ window.TRIP = {
             { t: `8:19–8:34 AM`, w: `Fuel and dog break at {{place:lovesMinden}}, {{addr:lovesMinden}}, {{path:places.lovesMinden.phone}}.`, n: `{{mi:d7a1}} miles / {{dur:d7a1}}; 11.5 gal used.` },
             { t: `11:26–11:41 AM`, w: `Fuel at {{place:lovesVicksburg}}, {{addr:lovesVicksburg}}, {{path:places.lovesVicksburg.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7a2}} miles / {{dur:d7a2}}; 14.1 gal used. No separate lunch stop. Eastbound approach uses two roundabouts, and an Aug 2026 review says I-20 narrows to one lane leaving—allow extra time.` },
             { t: `2:13–2:28 PM`, w: `Fuel and dog break at {{place:lovesHattiesburg565}}, {{addr:lovesHattiesburg565}}, {{path:places.lovesHattiesburg565.phone}}.`, n: `{{mi:d7a3}} miles / {{dur:d7a3}}; 11.4 gal used.` },
-            { t: `~5:06 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.3 gal used. Register-by margin: 39 minutes. Setup finishes in the dark.` },
+            { t: `~5:10 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7a4}} miles / {{dur:d7a4}}; 11.5 gal used. Register-by margin: 35 minutes. Setup finishes in the dark.` },
             { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
             { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
           ]
         },
         B: {
-          planLabel: `Route B · ALTERNATE · I-49 / I-10`, arrive: `16:59`, legs: [`d7b1`, `d7b2`, `d7b3`, `d7b4`], totalMi: 541.8, totalMin: 614, includeOrigin: true,
-          after: `Route B total: 541.8 miles, 10 hr 14 min driving. At 11 mpg and $3.60/gal: 49.3 gal and $177.31 per vehicle, $354.62 combined. Longest fuel leg is 170.2 miles, using 15.5 gal and leaving about 2.7 gal in the Tacoma's 18.2-gal tank. This route is longer and adds Baton Rouge and New Year's Eve metro traffic.`,
+          planLabel: `Route B · ALTERNATE · I-49 / I-10`, arrive: `17:03`, legs: [`d7b1`, `d7b2`, `d7b3`, `d7b4`], totalMi: 543.5, totalMin: 618, includeOrigin: true,
+          after: `Route B total: 543.5 miles, 10 hr 18 min driving. At 11 mpg and $3.60/gal: 49.4 gal and $177.87 per vehicle, $355.75 combined. Longest fuel leg is 170.2 miles, using 15.5 gal and leaving about 2.7 gal in the Tacoma's 18.2-gal tank. This route is longer and adds Baton Rouge and New Year's Eve metro traffic.`,
           backups: [`lovesGrosseTete`, `taPortAllen`, `pilotPortAllen`, `petroHammond`, `pilotHammond`, `quartersOpelousas`, `truckstop167`],
           backupNote: `Backup only. Quarters Casino & Travel Plaza or Truckstop 167 are mid-leg top-off options if the gauge drops between Natchitoches and Port Allen.`,
           rows: [
@@ -527,21 +527,21 @@ window.TRIP = {
             { t: `8:50–9:05 AM`, w: `Fuel and dog break at {{place:natchitochesPlaza}}, {{addr:natchitochesPlaza}}, {{path:places.natchitochesPlaza.phone}}.`, n: `{{mi:d7b1}} miles / {{dur:d7b1}}; 14.4 gal used. Chevron with truck parking; open 24 hours.` },
             { t: `12:16–12:31 PM`, w: `Fuel at {{place:lovesPortAllen}}, {{addr:lovesPortAllen}}, {{path:places.lovesPortAllen.phone}}; get the packed lunch out of the cooler here, eat on the road.`, n: `{{mi:d7b2}} miles / {{dur:d7b2}}; 15.5 gal used. No separate lunch stop.` },
             { t: `2:18–2:33 PM`, w: `Fuel and dog break at {{place:taSlidell}}, {{addr:taSlidell}}, {{path:places.taSlidell.phone}}.`, n: `{{mi:d7b3}} miles / {{dur:d7b3}}; 8.7 gal used. Open 24/7; Country Pride; 139 truck spaces.` },
-            { t: `~4:59 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.7 gal used. Register-by margin: 46 minutes. Setup finishes in the dark.` },
+            { t: `~5:03 PM`, w: `Arrive {{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.`, n: `{{mi:d7b4}} miles / {{dur:d7b4}}; 10.8 gal used. Register-by margin: 42 minutes. Setup finishes in the dark.` },
             { t: `6:30 PM`, w: `Early dinner at camp.`, n: `Keep the evening simple after the long tow.` },
             { t: `8:00 PM`, w: `Quiet New Year's Eve; secure camp.`, n: `Quiet time begins at 10:00 PM.` }
           ]
         }
       },
       fuelRoutes: {
-        A: { gallonsEach: 48.3, costEach: 173.87, combined: 347.74 },
-        B: { gallonsEach: 49.3, costEach: 177.31, combined: 354.62 }
+        A: { gallonsEach: 48.4545, costEach: 174.4364, combined: 348.8727 },
+        B: { gallonsEach: 49.4091, costEach: 177.8727, combined: 355.7455 }
       },
       meals: { b: `Quick camp breakfast`, l: `Packed lunch, eaten on the road`, d: `Camp` },
       foodNotes: [
         `Breakfast — Quick camp breakfast before the 6:00 AM departure.`,
         `Lunch — Packed lunch, eaten on the road: get it out of the cooler at the midday fuel stop (Love's #776 Vicksburg on Route A, Love's #240 Port Allen on Route B) and eat while driving; no takeout, no picnic stop, no separate lunch stop. The packed lunch is organized during Day 6 dinner prep.`,
-        `Dinner — Camp at Dauphin Island Campground after arrival (~5:06 PM Route A / ~4:59 PM Route B); eat on the road if delayed.`
+        `Dinner — Camp at Dauphin Island Campground after arrival (~5:10 PM Route A / ~5:03 PM Route B); eat on the road if delayed.`
       ],
       confirm: [`dauphinArrival`, `dauphinSites`]
     },
@@ -584,24 +584,24 @@ window.TRIP = {
     },
     {
       n: 9, date: `2027-01-02`, dow: `Sat`, title: `Dauphin Island to Evansville, IN — with Fort Gaines or an early start`, short: `Drive home to Evansville`,
-      depart: `08:50`, arrive: `00:24`, planLabel: `With Fort Gaines`, sunset: `4:42 PM`, dark: `5:12 PM`, camp: `dauphin`, legs: [`d9f1`, `d9f2`, `d9f3`, `d9f4`, `d9f5`, `d9f6`], totalMi: 640.4, totalMin: 725, includeOrigin: true, fixedMpg: 11, weather: `evansville`, kind: `drive`,
-      alert: `Either schedule arrives after dark. With Fort Gaines you leave the campground at 8:50 AM and reach Evansville about 12:24 AM (OSRM driving times run slower than real interstate pace, so a realistic arrival is about 11:00 PM–12:24 AM); the no-fort early start leaves at 6:45 AM and arrives about 8:28 PM. Choose with the toggle above.`,
-      note: `Route: Dauphin Island, the AL-193 causeway, I-10 E, I-65 N (448 mi), Nashville (I-40 Downtown Loop), I-24 W, I-169 (Pennyrile Pkwy), I-69 N, US-41, Evansville. Start FULL: both tow vehicles are fueled during Day 8 prep (4:00–5:00 PM Fri Jan 1). Planned at a flat 11 mpg for both vehicles, like Day 7 (the Tacoma 10/12 mpg toggle does not apply): the Tacoma's 18.2-gal tank is 200.2 mi absolute and the Bronco's 20.8 gal is 228.8 mi, so the Tacoma limits the leg lengths. Longest single leg: Chevron to Cullman, 176.9 mi (16.1 gal, about 2.1 gal in reserve). The Athens top-off is REQUIRED: Cullman to Oak Grove direct is 204.3 mi, over the Tacoma's 200.2-mi range; Athens splits it into 46.9 + 161.4 mi. Dogs are out at every fuel stop. This schedule (with Fort Gaines): 640.4 mi, 12 hr 05 min driving, about 1 hr 40 min of fuel stops, plus the 90-minute fort tour, 7:00 AM to about 12:24 AM; the header counts from leaving the campground at 8:50 AM (15 hr 34 min). Fuel at 11 mpg and $3.60/gal: 58.2 gal and $209.59 per vehicle, $419.17 combined. Reference KML: day9-dauphin-to-evansville.kml (one route via all stops including Fort Gaines). Fort Morgan is not an option on this day: the ferry out and back would eat the morning and push arrival to about 1–2:30 AM.`,
+      depart: `08:50`, arrive: `00:28`, planLabel: `With Fort Gaines`, sunset: `4:42 PM`, dark: `5:12 PM`, camp: `dauphin`, legs: [`d9f1`, `d9f2`, `d9f3`, `d9f4`, `d9f5`, `d9f6`], totalMi: 640.4, totalMin: 726, includeOrigin: true, fixedMpg: 11, weather: `evansville`, kind: `drive`,
+      alert: `Either schedule arrives after dark. With Fort Gaines you leave the campground at 8:50 AM and reach Evansville about 12:28 AM (OSRM driving times run slower than real interstate pace, so a realistic arrival is about 11:00 PM–12:28 AM); the no-fort early start leaves at 6:45 AM and arrives about 8:28 PM. Choose with the toggle above.`,
+      note: `Route: Dauphin Island, the AL-193 causeway, I-10 E, I-65 N (448 mi), Nashville (I-40 Downtown Loop), I-24 W, I-169 (Pennyrile Pkwy), I-69 N, US-41, Evansville. Start FULL: both tow vehicles are fueled during Day 8 prep (4:00–5:00 PM Fri Jan 1). Planned at a flat 11 mpg for both vehicles, like Day 7 (the Tacoma 10/12 mpg toggle does not apply): the Tacoma's 18.2-gal tank is 200.2 mi absolute and the Bronco's 20.8 gal is 228.8 mi, so the Tacoma limits the leg lengths. Longest single leg: Chevron to Cullman, 176.9 mi (16.1 gal, about 2.1 gal in reserve). The Athens top-off is REQUIRED: Cullman to Oak Grove direct is 204.3 mi, over the Tacoma's 200.2-mi range; Athens splits it into 46.9 + 161.4 mi. Dogs are out at every fuel stop. This schedule (with Fort Gaines): 640.4 mi, 12 hr 06 min driving, about 1 hr 40 min of fuel stops, plus the 90-minute fort tour, 7:00 AM to about 12:28 AM; the header counts from leaving the campground at 8:50 AM (15 hr 38 min). Fuel at 11 mpg and $3.60/gal: 58.2 gal and $209.59 per vehicle, $419.17 combined. Reference KML: day9-dauphin-to-evansville.kml (one route via all stops including Fort Gaines). Fort Morgan is not an option on this day: the ferry out and back would eat the morning and push arrival to about 1–2:30 AM.`,
       rows: [
         { t: `7:00–8:00 AM`, w: `Breakfast at camp (quick camp breakfast) and dog walk.`, n: `{{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.` },
         { t: `8:00–8:50 AM`, w: `Break camp and hitch both trailers.`, n: `50 minutes. Checkout time is unverified; leaving the site about 8:50 AM covers a normal 11 AM checkout.` },
         { t: `8:50–9:00 AM`, w: `Drive to Fort Gaines and park the rigs.`, n: `{{mi:d9f1}} miles / {{dur:d9f1}}. Confirm the lot fits two tow vehicles with teardrop trailers.` },
         { t: `9:00–10:30 AM`, w: `Fort Gaines tour (90 min), {{addr:fortGaines}}, {{path:places.fortGaines.phone}}.`, n: `Open 9 AM–5 PM Sat Jan 2 (closed only Thanksgiving, Christmas Eve, Christmas Day, and New Year's Day). Admission $10 adults (13+), $5 children 5–12: $40 for 4 adults. Ramparts, tunnels, museum, cannons. Dogs wait in the tow vehicles.` },
         { t: `10:30–10:45 AM`, w: `Back to the vehicles; depart about 10:45 AM.`, n: `Keep the dogs watered before leaving.` },
-        { t: `10:45 AM–1:44 PM`, w: `Fort Gaines → {{place:chevronGreenville}}.`, n: `{{mi:d9f2}} miles / {{dur:d9f2}}.` },
-        { t: `1:44–2:04 PM`, w: `Fuel at {{place:chevronGreenville}}, {{addr:chevronGreenville}}, {{path:places.chevronGreenville.phone}} (20 min), dogs out.`, n: `Open 24 hours; regular gasoline and diesel. A regular gas station, not a truck stop: no truck parking or dog park. The lot fits a 36-ft motorhome and goes around the store.` },
-        { t: `2:04–5:19 PM`, w: `Chevron → {{place:loves877}}.`, n: `{{mi:d9f3}} miles / {{dur:d9f3}}. Longest leg of the day; about 2.1 gal in reserve at 11 mpg.` },
-        { t: `5:19–6:04 PM`, w: `Fuel and LUNCH at {{place:loves877}}, {{addr:loves877}}, {{path:places.loves877.phone}} (45 min).`, n: `Packed lunch from camp supplies, or McDonald's or Subway at the Love's. 82 truck spaces. Dogs out.` },
-        { t: `6:04–6:58 PM`, w: `Cullman → {{place:flyingJAthens}}.`, n: `{{mi:d9f4}} miles / {{dur:d9f4}}.` },
-        { t: `6:58–7:13 PM`, w: `REQUIRED top-off at {{place:flyingJAthens}}, {{addr:flyingJAthens}} (15 min), dogs out.`, n: `The Flying J could not be confirmed in Pilot's directory (see Confirm before you go). Fallback: {{place:taAthens}}, {{addr:taAthens}}, at the same I-65 Exit 351; the leg structure and times do not change. Cullman to Oak Grove direct is 204.3 miles, more than the Tacoma's 200.2-mile range.` },
-        { t: `7:13–10:13 PM`, w: `Athens → {{place:loves782}}.`, n: `{{mi:d9f5}} miles / {{dur:d9f5}}.` },
-        { t: `10:13–10:33 PM`, w: `Fuel at {{place:loves782}}, {{addr:loves782}}, {{path:places.loves782.phone}} (20 min), dogs out.`, n: `Store open 24 hours. This Oak Grove complex is the Clarksville-area stop; there is no major truck stop directly in Clarksville on I-24.` },
-        { t: `10:33 PM–12:24 AM`, w: `Oak Grove → Home, Evansville, IN.`, n: `{{mi:d9f6}} miles / {{dur:d9f6}}. Arrive about 12:24 AM. Unload, plug in, reset.` }
+        { t: `10:45 AM–1:48 PM`, w: `Fort Gaines → {{place:chevronGreenville}}.`, n: `{{mi:d9f2}} miles / {{dur:d9f2}}.` },
+        { t: `1:48–2:08 PM`, w: `Fuel at {{place:chevronGreenville}}, {{addr:chevronGreenville}}, {{path:places.chevronGreenville.phone}} (20 min), dogs out.`, n: `Open 24 hours; regular gasoline and diesel. A regular gas station, not a truck stop: no truck parking or dog park. The lot fits a 36-ft motorhome and goes around the store.` },
+        { t: `2:08–5:23 PM`, w: `Chevron → {{place:loves877}}.`, n: `{{mi:d9f3}} miles / {{dur:d9f3}}. Longest leg of the day; about 2.1 gal in reserve at 11 mpg.` },
+        { t: `5:23–6:08 PM`, w: `Fuel and LUNCH at {{place:loves877}}, {{addr:loves877}}, {{path:places.loves877.phone}} (45 min).`, n: `Packed lunch from camp supplies, or McDonald's or Subway at the Love's. 82 truck spaces. Dogs out.` },
+        { t: `6:08–7:02 PM`, w: `Cullman → {{place:flyingJAthens}}.`, n: `{{mi:d9f4}} miles / {{dur:d9f4}}.` },
+        { t: `7:02–7:17 PM`, w: `REQUIRED top-off at {{place:flyingJAthens}}, {{addr:flyingJAthens}} (15 min), dogs out.`, n: `The Flying J could not be confirmed in Pilot's directory (see Confirm before you go). Fallback: {{place:taAthens}}, {{addr:taAthens}}, at the same I-65 Exit 351; the leg structure and times do not change. Cullman to Oak Grove direct is 204.3 miles, more than the Tacoma's 200.2-mile range.` },
+        { t: `7:17–10:17 PM`, w: `Athens → {{place:loves782}}.`, n: `{{mi:d9f5}} miles / {{dur:d9f5}}.` },
+        { t: `10:17–10:37 PM`, w: `Fuel at {{place:loves782}}, {{addr:loves782}}, {{path:places.loves782.phone}} (20 min), dogs out.`, n: `Store open 24 hours. This Oak Grove complex is the Clarksville-area stop; there is no major truck stop directly in Clarksville on I-24.` },
+        { t: `10:37 PM–12:28 AM`, w: `Oak Grove → Home, Evansville, IN.`, n: `{{mi:d9f6}} miles / {{dur:d9f6}}. Arrive about 12:28 AM. Unload, plug in, reset.` }
       ],
       fortPlans: {
         nofort: {
