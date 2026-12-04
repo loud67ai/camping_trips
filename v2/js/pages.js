@@ -81,7 +81,13 @@
       app.append(block('', h('div', { class: 'grid' }, T.campgrounds.map(V.cgCard))));
     },
     campground() {
-      const cg = WL.campOf(WL.params.get('id')) || T.campgrounds[0];
+      const wanted = WL.params.get('id'), cg = wanted ? WL.campOf(wanted) : T.campgrounds[0];
+      if (!cg) {
+        document.title = 'Campground not found | The Winter Loop';
+        WL.chrome({ title: 'Campground not found', eyebrow: 'Where we stay' });
+        app.append(block('', h('p', null, `There is no campground with the id "${wanted}" on this trip.`), h('div', { class: 'btnrow' }, T.campgrounds.map(c => h('a', { class: 'btn', href: 'campground.html?id=' + c.id }, c.name)), h('a', { class: 'btn primary', href: 'campgrounds.html' }, 'All campgrounds'))));
+        return;
+      }
       document.title = cg.name + ' | The Winter Loop';
       WL.chrome({ title: cg.name, eyebrow: cg.nights + ' · ' + cg.short });
       app.append(block('', ...V.campgroundPage(cg)));
@@ -132,8 +138,8 @@
           h('td', null, h('span', { class: 'status ' + r[3].toLowerCase().replace(/\s+/g, '-') }, r[3])))); })))),
         h('p', { class: 'small' }, 'Statuses: Planned, Proposed (a suggested dish, not locked), Pick on the day, Not planned. Detail for each day is below.'));
       app.append(mealTable, block('Meals, Days 1–' + decided[decided.length - 1].n, ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, (d.foodNotes || d.mealNotes).map(x => h('li', { html: tok(x) })))))),
-        block('Meals, Days 8–9: to be planned', h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
-          ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `Original outline: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
+        block('Meals, Days 8–9: to be planned', h('p', { class: 'small' }, 'Day 9 meals are planned. Day 8 lunch is planned; Day 8 breakfast and dinner are proposed, not locked.'),
+          ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, d.mealsPlanned ? h('span', { class: 'tag' }, 'planned') : h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `${d.mealsPlanned ? 'Meals' : 'Original outline'}: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
         block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'A grocery list lives on the day you buy, not the day you eat. Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; the shopping list for the Day 3 camp meals is on ', h('a', { href: 'day.html?d=2#groceries' }, 'the Day 2 page'), '. The Day 4 list (United in Canyon) is on ', h('a', { href: 'day.html?d=4#groceries' }, 'the Day 4 page'), '.'), V.confirmList(['unitedHours', 'unitedCanyonHours', 'firewood'])));
     },
     helpful() { WL.chrome({ title: 'Emergency / Helpful stops', eyebrow: 'Services, fuel, ice' }); app.append(block('', ...V.helpfulStops())); if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } },
@@ -166,7 +172,12 @@
       const t = WL.totals(false), driveDays = T.days.filter(d => d.kind === 'drive').length, campDays = T.days.length - driveDays;
       app.append(block('Trip at a glance',
         h('p', null, 'This nine-day loop travels from Evansville through Oklahoma and the Texas Panhandle to MERUS, Tyler, and Dauphin Island before returning home. Long travel days alternate with basecamp days for hiking, overlanding, beach walks, and relaxed campsite meals. Two nights each at Palo Duro, Tyler, and Dauphin Island frame the one-night stays in Hinton and at MERUS.'),
-        h('div', { class: 'stats' }, [[driveDays, 'Driving days'], [campDays, 'Basecamp days'], [T.days.length - 1, 'Campground nights'], [WL.mi1(t.mi) + ' mi', 'Mapped road miles']].map(s => h('div', { class: 'stat' }, h('strong', null, String(s[0])), h('span', null, s[1])))),
+        h('div', { class: 'stats' }, [[driveDays, 'Driving days'], [campDays, 'Basecamp days'], [T.days.length - 1, 'Campground nights'], [null, 'Mapped road miles']].map(s => {
+          const num = h('strong', null, s[0] === null ? '' : String(s[0]));
+          // The mileage total follows the Tacoma MPG toggle (Day 5 plan A/B), so refresh it on every toggle.
+          if (s[0] === null) { const upd = () => { num.textContent = WL.mi1(WL.totals(false).mi) + ' mi'; }; upd(); document.addEventListener('wl-mpg', upd); }
+          return h('div', { class: 'stat' }, num, h('span', null, s[1]));
+        })),
         h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.loopUrl() }, ext), 'Open full loop in Google Maps'), h('a', { class: 'btn', href: '#weather' }, 'Weather'), h('a', { class: 'btn', href: '#helpful' }, 'Laundry & helpful stops'), h('a', { class: 'btn', href: '#confirm' }, 'Confirm before you go')),
         h('div', { class: 'timeline' }, [[1, 1], [2, 4], [5, 6], [7, 8]].map(g => h('div', { class: 'tgroup' }, h('b', null, g[0] === g[1] ? 'Night ' + g[0] : `Nights ${g[0]}–${g[1]}`),
           T.days.filter(d => d.n >= g[0] && d.n <= g[1]).map(d => h('div', { class: 'tnight' }, h('strong', null, `Night ${d.n}`), ' · ', WL.dateLabel(d), h('br'), h('a', { href: 'campground.html?id=' + d.camp }, WL.campOf(d.camp).name), h('br'), WL.campOf(d.camp).short, ' · ', d.kind === 'drive' ? (d.camp === 'merus' ? 'Boondock' : 'Drive in') : 'Basecamp')))))),

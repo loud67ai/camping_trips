@@ -92,7 +92,7 @@ window.TRIP = {
     pirates: { name: `Pirate's Bar & Grill`, addr: `918 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-2969`, tel: `+12518612969`, hours: `Daily 11 AM–9 PM per listings; Jan 1 hours not verified` },
     skinners: { name: `Skinner's Seafood`, addr: `1012 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-4221`, tel: `+12518614221`, hours: `Fresh shrimp and oysters, steamed to order; Jan 1 hours not verified, call ahead` },
     shipShore: { name: `JG Ship & Shore`, addr: `401 Lemoyne Dr, Dauphin Island, AL 36528`, hours: `Island general store: basics, frozen foods, snacks (pricey, limited selection); Jan 1 hours not verified, call ahead` },
-    publicBeach: { name: `Dauphin Island Public Beach (Middle Beach)`, addr: `1501 Bienville Blvd, Dauphin Island, AL 36528`, hours: `Dogs on leash; open 8 AM–6 PM; parking $5/car via ParkMobile` },
+    publicBeach: { name: `Dauphin Island Public Beach (Middle Beach)`, addr: `1551 Bienville Blvd, Dauphin Island, AL 36528`, hours: `Dogs on leash; open 8 AM–5 PM; parking $5.35/vehicle (winter rate) via ParkMobile Zone 95202` },
     greers: { name: `Greer's Old Bay Market (fallback, off-island)`, addr: `10835 Dauphin Island Pkwy, Theodore, AL 36582`, phone: `(251) 973-0309`, tel: `+12519730309`, hours: `Deli/bakery, produce, meat; about 15 mi / 25 min off-island` },
     fortGaines: { name: `Fort Gaines`, addr: `51 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-6992`, tel: `+12518616992`, hours: `Sat Jan 2: 9 AM–5 PM; $10 adults (13+), $5 children 5–12` },
     chevronGreenville: { name: `Pineapple Hwy. Chevron`, addr: `2390 Pineapple Hwy, Greenville, AL 36037 (I-65 Exit 128)`, phone: `(334) 371-4302`, tel: `+13343714302`, ll: `31.82347,-86.662551`, hours: `Open 24 hours`, gas: `Regular gasoline and diesel`, parking: `Regular gas station, not a truck stop: no truck parking or dog park; the lot fits a 36-ft motorhome` },
@@ -324,9 +324,9 @@ window.TRIP = {
         { t: `9:00–9:28 AM`, w: `Drive Hackberry to Canyon.`, n: `{{mi:d4l1}} miles / {{dur:d4l1}} mapped; allow 35 minutes towing.` },
         { t: `9:28–10:35 AM`, w: `Canyon stop (about {{stop:d4l1}} minutes): fuel both vehicles and shop at {{place:unitedCanyon}}, {{addr:unitedCanyon}}. Propane at {{place:aceCanyon}}, {{addr:aceCanyon}}, {{path:places.aceCanyon.phone}}.`, n: `Groceries: trail lunch and dinner, Day 5 breakfast, drinks, dog supplies, water, ice (see the grocery list below). Ace Hardware is on the same street, about a mile from United: propane refill or exchange. Hours researched Nov 22, 2026 are Mon–Sat 7:30 AM–8 PM and Sun 9 AM–5 PM; holiday hours around Dec 28 are not verified, so call ahead that week.` },
         { t: `10:35–11:50 AM`, w: `Drive Canyon to MERUS ({{mi:d4l2}} miles).`, n: `{{dur:d4l2}} mapped; allow about 75 minutes. Do not follow GPS onto nearby county roads: see the MERUS directions below.` },
-        { t: `About 11:50 AM`, w: `Arrive at {{place:merus}}, {{addr:merus}}. Drop both campers in the free truck-and-trailer parking at the main gates.`, n: `Park use begins 8:30 AM. Check in at the office, pick up the park passes, and confirm the GMRS channel.` },
+        { t: `About 11:50 AM`, w: `Arrive at {{place:merus}}, {{addr:merus}}. Drop both campers in the free truck-and-trailer parking at the main gates.`, n: `Park use begins 8:30 AM (MERUS's published rule, quoted from its Hours & Directions page). For this reservation, MERUS confirmed entry at 8:00 AM on Dec 28. Check in at the office, pick up the park passes, and confirm the GMRS channel.` },
         { t: `12:00–4:00 PM`, w: `Trails, with lunch on the trails.`, n: `Pick from the trail list below (nothing is locked). Probable lunch spot: Mission Mars, about 1:30 PM. Daylight only.` },
-        { t: `4:00–4:45 PM`, w: `Back to the main-gate parking lot, get the campers, take them to Site 311, and set up.`, n: `Lodging check-in is 3:00–5:30 PM (MERUS's published rule). Site 311 early drop-off and setup has not been confirmed by MERUS (see Confirm below).` },
+        { t: `4:00–4:45 PM`, w: `Back to the main-gate parking lot, get the campers, take them to Site 311, and set up.`, n: `Lodging check-in is 3:00–5:30 PM (MERUS's published rule). Confirmed Dec 3, 2026 (MERUS reply, Reservation W2OVGA): you may enter at 8:00 AM on Dec 28, stage both campers in the parking area, go off-roading, and set up at Site 311 later.` },
         { t: `4:45–6:30 PM`, w: `Finish setup and dinner prep.`, n: `Check battery, solar, water, heat, and leveling. Sunset is {{sunset:4}} and darkness {{dark:4}}.` },
         { t: `6:30–8:30 PM`, w: `Dinner at camp, Site 311 (boondock).`, n: `Generator quiet hours start at 10:00 PM. Prepare for the Day 5 drive.` }
       ],
@@ -368,7 +368,7 @@ window.TRIP = {
       n: 5, date: `2026-12-29`, dow: `Tue`, title: `Move from MERUS to Big Pines Campground, Tyler`, short: `MERUS to Tyler`,
       depart: `07:15`, sunset: `5:25 PM`, dark: `5:55 PM`, camp: `bigpines`, weather: `tyler`, kind: `drive`, services: [`washateria`],
       alert: `Dark setup: arrival is about {{arrive:5}}, after the {{sunset:5}} sunset. Tyler State Park's gates stay open until 10:00 PM, so either plan enters normally. Gate code 7358 is needed only after 10:00 PM.`,
-      note: `Southfork Ranch is a scheduled 30-minute photo stop in both plans. The 12 mpg Tacoma plan needs no extra fuel stops and arrives about 6:03 PM; the 10 mpg plan adds Tacoma top-offs in Vernon and Decatur and arrives about 6:44 PM. The Bronco stays at 11 mpg. Laundry is nearby at the Washateria — see Day 6.`,
+      note: `Southfork Ranch is a scheduled 30-minute photo stop in both plans. The 12 mpg Tacoma plan needs no extra fuel stops and arrives about 6:03 PM; the 10 mpg plan adds Tacoma top-offs in Vernon and Decatur and arrives about 6:44 PM. The Bronco stays at 11 mpg. Plan B's route is 0.1 mi longer (462.2 mi against 462.1 mi) because it runs via Vernon and Decatur; the trip total uses Plan A. Laundry is nearby at the Washateria — see Day 6.`,
       plans: {
         mpg12: {
           planLabel: `Plan A · Tacoma 12 mpg`, arrive: `18:03`, legs: [`d5a1`, `d5a2`, `d5a3`, `d5a4`, `d5a5`],
@@ -555,7 +555,7 @@ window.TRIP = {
         { t: `9:00–11:00 AM`, w: `East End Beach walk with the dogs, past Fort Gaines, plus the Audubon Bird Sanctuary trails.`, n: `Exterior views and photos of Fort Gaines only; the fort is closed. The sanctuary is 137 acres with about 3 mi of trails, free, dogs on leash.` },
         { t: `11:00 AM–12:30 PM`, w: `Lunch out at {{place:islanders}}, {{addr:islanders}}.`, n: `Family-owned, fresh Gulf seafood, shrimp and grits, catch of the day; the front deck is dog-friendly. Tue–Sun 11 AM–9 PM. CALL AHEAD to confirm Jan 1 hours (no phone number could be verified from the restaurant's own listing). Backup: {{place:pirates}}, {{addr:pirates}}, {{path:places.pirates.phone}}; daily 11 AM–9 PM per listings, Jan 1 hours not verified.` },
         { t: `12:30–1:00 PM`, w: `Groceries for dinner, on the island: {{place:skinners}}, {{addr:skinners}}, {{path:places.skinners.phone}}, and {{place:shipShore}}, {{addr:shipShore}}.`, n: `Skinner's has fresh shrimp and oysters and will steam to order. JG Ship & Shore is the island's small general store: basics, frozen foods, snacks; pricey, limited selection. Jan 1 hours for both are not verified, so call ahead. Full-shop fallback: {{place:greers}}, {{addr:greers}}, {{path:places.greers.phone}} — about 15 mi / 25 min off-island.` },
-        { t: `1:00–4:00 PM`, w: `Beach time with the dogs at {{place:publicBeach}}, {{addr:publicBeach}}.`, n: `Dogs on leash; open 8 AM–6 PM; parking $5/car via ParkMobile (one daily payment covers all beach lots). Do NOT take the dogs to West End Beach (bird nesting habitat; no dogs). Island-wide leash law; clean up after the dogs; no glass, fires, or grills on the sand; no lifeguards.` },
+        { t: `1:00–4:00 PM`, w: `Beach time with the dogs at {{place:publicBeach}}, {{addr:publicBeach}}.`, n: `Open 8 AM–5 PM; dogs on leash. Parking is $5.35 per vehicle (winter rate, Oct 1–Mar 31) via ParkMobile Zone 95202, enforced 8 AM–5 PM; one payment covers all four town beaches the same day. Do NOT take the dogs to West End Beach (bird nesting habitat; no dogs). Island-wide leash law; clean up after the dogs; no glass, fires, or grills on the sand; no lifeguards.` },
         { t: `4:00–5:00 PM`, w: `Back to camp; Day 9 prep.`, n: `Fuel both vehicles, tire pressure, hitch, lights, batteries, water, food, and weather; confirm the 6:45 AM departure.` },
         { t: `5:00–6:30 PM`, w: `Dinner at camp.`, n: `Proposed, not locked: grilled shrimp skewers with foil-packet potatoes and corn, from Skinner's and Ship & Shore.` },
         { t: `6:30 PM on`, w: `Quiet New Year's Day evening at camp.`, n: `Early night; Day 9 departs at 6:45 AM.` }
@@ -583,7 +583,7 @@ window.TRIP = {
       confirm: [`d8islanders`, `d8pirates`, `d8groceries`, `d8bakery`, `d8forecast`, `d8beach`, `dauphinHours`]
     },
     {
-      n: 9, date: `2027-01-02`, dow: `Sat`, title: `Dauphin Island to Evansville, IN — with Fort Gaines or an early start`, short: `Drive home to Evansville`,
+      n: 9, date: `2027-01-02`, dow: `Sat`, title: `Dauphin Island to Evansville, IN — with Fort Gaines or without (early start)`, short: `Drive home to Evansville`, mealsPlanned: true,
       depart: `08:50`, arrive: `00:28`, planLabel: `With Fort Gaines`, sunset: `4:42 PM`, dark: `5:12 PM`, camp: `dauphin`, legs: [`d9f1`, `d9f2`, `d9f3`, `d9f4`, `d9f5`, `d9f6`], totalMi: 640.4, totalMin: 726, includeOrigin: true, fixedMpg: 11, weather: `evansville`, kind: `drive`,
       alert: `Either schedule arrives after dark. With Fort Gaines you leave the campground at 8:50 AM and reach Evansville about 12:28 AM (OSRM driving times run slower than real interstate pace, so a realistic arrival is about 11:00 PM–12:28 AM); the no-fort early start leaves at 6:45 AM and arrives about 8:28 PM. Choose with the toggle above.`,
       note: `Route: Dauphin Island, the AL-193 causeway, I-10 E, I-65 N (448 mi), Nashville (I-40 Downtown Loop), I-24 W, I-169 (Pennyrile Pkwy), I-69 N, US-41, Evansville. Start FULL: both tow vehicles are fueled during Day 8 prep (4:00–5:00 PM Fri Jan 1). Planned at a flat 11 mpg for both vehicles, like Day 7 (the Tacoma 10/12 mpg toggle does not apply): the Tacoma's 18.2-gal tank is 200.2 mi absolute and the Bronco's 20.8 gal is 228.8 mi, so the Tacoma limits the leg lengths. Longest single leg: Chevron to Cullman, 176.9 mi (16.1 gal, about 2.1 gal in reserve). The Athens top-off is REQUIRED: Cullman to Oak Grove direct is 204.3 mi, over the Tacoma's 200.2-mi range; Athens splits it into 46.9 + 161.4 mi. Dogs are out at every fuel stop. This schedule (with Fort Gaines): 640.4 mi, 12 hr 06 min driving, about 1 hr 40 min of fuel stops, plus the 90-minute fort tour, 7:00 AM to about 12:28 AM; the header counts from leaving the campground at 8:50 AM (15 hr 38 min). Fuel at 11 mpg and $3.60/gal: 58.2 gal and $209.59 per vehicle, $419.17 combined. Reference KML: day9-dauphin-to-evansville.kml (one route via all stops including Fort Gaines). Fort Morgan is not an option on this day: the ferry out and back would eat the morning and push arrival to about 1–2:30 AM.`,
@@ -732,9 +732,9 @@ window.TRIP = {
       extraLinks: [{ label: `Campground guidelines`, url: `https://www.townofdauphinisland.org/campground-guidelines` }],
       sections: [
         { h: `What we have`, ul: [`A card-charge record of $162.24 for Dec 31–Jan 2 (2 nights). It lists no site numbers and no itemized hookup specification, and the Town's page says reservations are by phone only (no online or email booking).`, `Site numbers and hookups were NOT found in any source I could check; they are left to-confirm and not invented.`, `The Town's page says a two-night minimum payment is non-refundable and the balance is due on arrival; whether $162.24 is the full amount is to-confirm.`] },
-        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours verified Dec 3, 2026 from the Town pages: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Guests are advised to arrive at least 45 minutes before closing, so register by about 5:45 PM on Thu Dec 31. Route A arrives about 5:06 PM (39-minute margin); Route B about 4:59 PM (46-minute margin).`, `New Year's Eve hours, check-in time, and after-hours instructions if delayed remain TO CONFIRM. An email asking all three was sent Dec 3, 2026; no reply yet.`] },
+        { h: `Arrival and contact`, ul: [`(251) 861-2742 is the official reservation and information number. Email: thecampground@townofdauphinisland.org (information only).`, `Gatehouse hours verified Dec 3, 2026 from the Town pages: Sun–Thu 7:00 AM–6:30 PM; Fri–Sat 7:00 AM–7:00 PM. Guests are advised to arrive at least 45 minutes before closing, so register by about 5:45 PM on Thu Dec 31. Route A arrives about 5:10 PM (35-minute margin); Route B about 5:03 PM (42-minute margin).`, `New Year's Eve hours, check-in time, and after-hours instructions if delayed remain TO CONFIRM. An email asking all three was sent Dec 3, 2026; no reply yet.`] },
         { h: `Verified campground rules`, ul: [`Pets are allowed, must be leashed, and owners must clean up after them.`, `Balance is due on arrival. Quiet time is 10:00 PM–7:00 AM.`, `Maximum 6 persons and 2 cars per site. Source: Town of Dauphin Island campground and guidelines pages, verified Dec 3, 2026.`] },
-        { h: `Basecamp`, ul: [`The Town lists access to a secluded beach, the Audubon Bird Sanctuary, and public boat launches; verify current access and pet restrictions.`, `Day 8 keeps the campers here. Check fort and ferry holiday operations before choosing Fort Gaines or Fort Morgan. Refuel before the early Day 9 return.`] }
+        { h: `Basecamp`, ul: [`The Town lists access to a secluded beach, the Audubon Bird Sanctuary, and public boat launches; verify current access and pet restrictions.`, `Day 8 keeps the campers here. Both forts, the Mobile Bay Ferry, and the Alabama Aquarium are all closed on New Year's Day, so Day 8 is a beach-and-dogs day on the island (see the Day 8 page). Refuel before the early Day 9 return.`] }
       ],
       confirm: [`dauphinSites`, `dauphinArrival`, `fortFerry`]
     }
@@ -796,12 +796,12 @@ window.TRIP = {
       ['Dinner', 'Camp', 'Dauphin Island Campground', 'Planned']] },
     { n: 8, rows: [
       ['Breakfast', 'Eggs, bacon, toast + coffee, or Aaron breakfast sandwich', 'Dauphin Island camp', 'Proposed'],
-      ['Lunch', `Islanders Restaurant & Bar (Pirate's backup)`, 'Dauphin Island', 'Planned'],
+      ['Lunch', `Islanders Restaurant & Bar (Pirate's backup)`, `1504 Bienville Blvd, 11:00 AM–12:30 PM`, 'Planned'],
       ['Dinner', 'Grilled shrimp skewers + foil-packet potatoes and corn', 'Dauphin Island camp', 'Proposed']] },
     { n: 9, rows: [
-      ['Breakfast', 'Quick breakfast at camp', 'Camp', 'Not planned'],
-      ['Lunch', 'Packed lunch on the road', 'On the road', 'Not planned'],
-      ['Dinner', 'Home', 'Home', 'Not planned']] }
+      ['Breakfast', 'Quick breakfast at camp', 'Dauphin Island camp', 'Planned'],
+      ['Lunch', 'On the road at the Cullman stop', 'Love\'s #877 Cullman', 'Planned'],
+      ['Dinner', 'At home in Evansville', 'Home', 'Planned']] }
   ],
   helpfulNotes: [
     `Ice: Territory Route 66 RV Park office sells ice for $2.50 per bag; its bathrooms, showers, and laundry are inside the office building.`,
@@ -826,9 +826,9 @@ window.TRIP = {
     { id: `d9checkout`, text: `Dauphin Island Campground check-out time, with Fort Gaines (leaving the site about 8:50 AM covers a normal 11 AM check-out, but the time itself is unverified).` },
     { id: `d9checkoutEarly`, text: `Dauphin Island Campground check-out time, no-fort early start (leaving at 6:45 AM covers a normal 11 AM check-out, but the time itself is unverified).` },
     { id: `d9forecast`, text: `Jan 2 forecast for the drive and the dogs-in-vehicles fort plan (the 16-day forecast reaches Jan 2 around Dec 17; the weather page shows "forecast not yet available" until then).` },
-    { id: `d49meals`, text: `Meals for Day 8 are not planned yet (Dauphin Island Day 8). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day; Day 7 is a packed lunch eaten on the road. Day 9 meals are planned: breakfast at camp, lunch on the road at the Cullman stop, dinner at home.` },
+    { id: `d49meals`, text: `Day 8 breakfast and dinner are proposed, not locked; lunch at Islanders is planned (Jan 1 hours to confirm). Day 9 meals are planned: breakfast at camp, lunch on the road at the Cullman stop, dinner at home. Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day; Day 7 is a packed lunch eaten on the road.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
-    { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
+    { id: `merusDropoff`, resolved: true, text: `Confirmed Dec 3, 2026 (MERUS reply, Reservation W2OVGA): with a Dec 28 reservation you may enter when the park opens at 8:00 AM; if you arrive before standard check-in you can stage both campers in the parking area, go off-roading, and set up at Site 311 later; if there is no prior booking you may set up camp early; leaving first thing Dec 29 needs no passes and nothing extra.` },
     { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },
     { id: `aceHours`, text: `Ace Hardware Canyon holiday hours around Dec 28 are not verified (regular hours researched Nov 22, 2026: Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM). Call ahead that week to confirm propane refill or exchange.` },
     { id: `unitedCanyonHours`, text: `United Supermarkets / United Express Canyon hours on Mon Dec 28 are not verified, and neither is trailer access to the lot.` },
@@ -844,10 +844,10 @@ window.TRIP = {
     { id: `d8groceries`, text: `Skinner's Seafood and JG Ship & Shore Jan 1 hours. JG Ship & Shore's phone could not be verified from its own site, so none is shown.` },
     { id: `d8bakery`, text: `Lighthouse Bakery is CLOSED Dec 24–Jan 4 (reopens Jan 5) — no bakery stop.` },
     { id: `d8forecast`, text: `Jan 1 forecast for the beach plan (check closer to the date; the 16-day forecast reaches Jan 1 around Dec 16).` },
-    { id: `d8beach`, text: `Public Beach hours: the plan says 8 AM–6 PM, but the Town's beach page lists 8 AM–5 PM and the address 1551 Bienville Blvd (Google Maps places the beach at 1501). The 1:00–4:00 PM visit fits either set of hours.` },
+    { id: `d8beach`, resolved: true, text: `Resolved Dec 4, 2026 from the Town of Dauphin Island's Middle Beach page: 1551 Bienville Blvd, open 8 AM–5 PM.` },
     { id: `dauphinArrival`, text: `Dauphin Island Campground New Year's Eve hours, check-in time, and after-hours instructions if delayed. Email sent Dec 3, 2026; no reply yet.` },
     { id: `dauphinSites`, text: `Dauphin Island site numbers, hookups, check-out time, whether the two sites are together, access route for both under-14-ft campers, and whether $162.24 is the full balance.` },
-    { id: `fortFerry`, text: `Fort Gaines / Fort Morgan and Mobile Bay Ferry holiday operations (ferry may not run Jan 1; fares conflict).` }
+    { id: `fortFerry`, resolved: true, text: `Verified Dec 3, 2026: Fort Gaines CLOSED Jan 1; Fort Morgan CLOSED Jan 1; Mobile Bay Ferry does NOT run Jan 1; Alabama Aquarium CLOSED Jan 1 (and Dec 31).` }
   ],
 
   dogs: {
