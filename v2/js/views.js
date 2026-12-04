@@ -188,7 +188,7 @@
 
   function fortToggle() {
     const wrap = h('div', { class: 'mpg-toggle', role: 'group', 'aria-label': 'Day 9 schedule' });
-    const opts = [['fort', 'With Fort Gaines'], ['nofort', 'No fort, early departure']];
+    const opts = [['fort', 'With Fort Gaines'], ['nofort', 'Without Fort Gaines (early start)']];
     const buttons = opts.map(o => h('button', { type: 'button', class: 'btn', onclick: () => WL.setFortChoice(o[0]) }, o[1]));
     const sync = () => buttons.forEach((b, i) => { const on = opts[i][0] === WL.fortChoice(); b.classList.toggle('primary', on); b.setAttribute('aria-pressed', String(on)); });
     document.addEventListener('wl-fort', sync);
@@ -319,7 +319,7 @@
         })));
       const d9 = T.days.find(d => d.n === 9), nf = WL.dayStats(Object.assign({}, d9, { fortPlans: null }, d9.fortPlans.nofort)), nfGal = nf.mi / d9.fixedMpg;
       const day9Note = h('div', { class: 'note' }, h('strong', null, 'Day 9 variants. '),
-        `With Fort Gaines (the row above and the trip total): ${WL.mi1(rows.find(r => r.d.n === 9).st.mi)} mi / ${WL.fmtDur(rows.find(r => r.d.n === 9).st.drive)} driving, ${rows.find(r => r.d.n === 9).tGal.toFixed(1)} gal per vehicle, ${WL.money(rows.find(r => r.d.n === 9).tCost)} per vehicle, ${WL.money(rows.find(r => r.d.n === 9).combined)} combined. No fort, early departure: ${WL.mi1(nf.mi)} mi / ${WL.fmtDur(nf.drive)} driving, ${nfGal.toFixed(1)} gal per vehicle, ${WL.money(nfGal * price)} per vehicle, ${WL.money(nfGal * price * 2)} combined. Method: OSRM legs, a flat ${d9.fixedMpg} mpg for both vehicles on Day 9 (the Tacoma 10/12 mpg toggle does not apply), $${price.toFixed(2)}/gal.`);
+        `With Fort Gaines (the row above and the trip total): ${WL.mi1(rows.find(r => r.d.n === 9).st.mi)} mi / ${WL.fmtDur(rows.find(r => r.d.n === 9).st.drive)} driving, ${rows.find(r => r.d.n === 9).tGal.toFixed(1)} gal per vehicle, ${WL.money(rows.find(r => r.d.n === 9).tCost)} per vehicle, ${WL.money(rows.find(r => r.d.n === 9).combined)} combined. Without Fort Gaines (early start): ${WL.mi1(nf.mi)} mi / ${WL.fmtDur(nf.drive)} driving, ${nfGal.toFixed(1)} gal per vehicle, ${WL.money(nfGal * price)} per vehicle, ${WL.money(nfGal * price * 2)} combined. Method: OSRM legs, a flat ${d9.fixedMpg} mpg for both vehicles on Day 9 (the Tacoma 10/12 mpg toggle does not apply), $${price.toFixed(2)}/gal.`);
       const selPlan = mT === T.meta.tacomaMpgChoices[0] ? 'A' : 'B', otherMpg = T.meta.tacomaMpgChoices.find(m => m !== mT), otherPlan = selPlan === 'A' ? 'B' : 'A';
       const totalNote = h('div', { class: 'note' }, h('strong', null, `Trip total: ${WL.mi1(tot.mi)} mi`),
         ` = ${rows.filter(r => !r.local).map(r => `Day ${r.d.n} ${WL.mi1(r.st.mi)}`).join(' + ')}. Method: Tacoma ${mT} mpg from Day 5 forward (Plan ${selPlan}); each day's mapped legs added together (Day 7 uses primary Route A, Day 9 uses the with-fort schedule). The Plan ${otherPlan} (Tacoma ${otherMpg} mpg) total would be ${WL.mi1(tripFor(otherMpg).mi)} mi. Plan B's route is 0.1 mi longer because it runs via Vernon and Decatur; the trip total follows the selected Tacoma plan (Plan A at 12 mpg). See the Plan A / Plan B comparison above. Drive time totals ${WL.fmtDur(tot.drive)} and travel with stops ${WL.fmtDur(tot.el)}. Day 6's local Kilgore loop is included. Day 3 and Day 8 outings, trailhead and island drives, and off-road miles are not measured.`);

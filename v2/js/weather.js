@@ -114,12 +114,16 @@
       nodes.push(h('div', { class: 'wx-big' }, h('div', null, h('span', null, 'High'), h('strong', null, Number.isFinite(d.high) ? Math.round(d.high) + '°F' : '—')), h('div', null, h('span', null, 'Low'), h('strong', null, Number.isFinite(d.low) ? Math.round(d.low) + '°F' : '—')),
         h('div', null, h('span', null, r.kind === 'actual' ? 'Precipitation' : 'Precip chance'), h('strong', null, r.kind === 'actual' ? (Number.isFinite(d.precipSum) ? d.precipSum.toFixed(2) + ' in' : '—') : (Number.isFinite(d.precip) ? d.precip + '%' : '—')))));
       nodes.push(h('p', { style: 'font:700 1.1rem Arial,sans-serif' }, w[0] + ' ' + w[1]));
-      const arr = day.arrive && day.kind === 'drive' ? Math.floor(WL.toMin(day.arrive) / 60) : null;
+      const shown = WL.dayForDisplay(day);
+      // An arrival earlier than the departure is after midnight (next day), which this day's hourly chart does not cover.
+      const pastMidnight = !!(shown.arrive && shown.depart && WL.toMin(shown.arrive) < WL.toMin(shown.depart));
+      const arr = shown.arrive && day.kind === 'drive' && !pastMidnight ? Math.floor(WL.toMin(shown.arrive) / 60) : null;
       const at = hr => { const p = r.hourly.find(x => x.hour === hr); return p && Number.isFinite(p.temperature) ? Math.round(p.temperature) + '°F' : '—'; };
       if (r.hourly.length) {
         const hrs = [6, 9, 12, 15, 18, 21].concat(arr != null && ![6, 9, 12, 15, 18, 21].includes(arr) ? [arr] : []).sort((a, b) => a - b);
         nodes.push(h('div', { class: 'wx-strip' }, hrs.map(hr => h('div', { class: hr === arr ? 'arr' : null }, at(hr), h('small', null, hourLabel(hr) + (hr === arr ? ' · arrive' : ''))))));
         if (arr != null) nodes.push(h('p', { class: 'small' }, `When we get there: arriving about ${WL.arriveText(day)} at ${WL.placeOf(WL.campOf(day.camp).place).name} — expect about ${at(arr)} (the dashed line on the chart marks the arrival hour).`));
+        else if (pastMidnight) nodes.push(h('p', { class: 'small' }, `This schedule arrives about ${WL.arriveText(day)}, after midnight, so there is no arrival marker on this day's chart.`));
       }
       const svg = document.createElementNS(SVG, 'svg'); svg.setAttribute('class', 'temperature-chart'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Hourly temperatures for ' + loc.label);
       nodes.push(h('div', { class: 'scroll' }, svg));

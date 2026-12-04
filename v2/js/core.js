@@ -197,6 +197,7 @@
         case 'extra': return String(T.legs[a].extraStop);
         case 'cum': return String(cum(a));
         case 'dayMi': return num(dayStats(dy()).mi);
+        case 'dayMi1': return mi1(dayStats(dy()).mi);
         case 'dayDrive': return fmtDur(dayStats(dy()).drive);
         case 'dayElapsed': return fmtDur(dayStats(dy()).elapsed);
         case 'depart': return fmtClock(toMin(dy().depart));
