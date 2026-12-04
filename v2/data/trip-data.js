@@ -94,6 +94,16 @@ window.TRIP = {
     shipShore: { name: `JG Ship & Shore`, addr: `401 Lemoyne Dr, Dauphin Island, AL 36528`, hours: `Island general store: basics, frozen foods, snacks (pricey, limited selection); Jan 1 hours not verified, call ahead` },
     publicBeach: { name: `Dauphin Island Public Beach (Middle Beach)`, addr: `1501 Bienville Blvd, Dauphin Island, AL 36528`, hours: `Dogs on leash; open 8 AM–6 PM; parking $5/car via ParkMobile` },
     greers: { name: `Greer's Old Bay Market (fallback, off-island)`, addr: `10835 Dauphin Island Pkwy, Theodore, AL 36582`, phone: `(251) 973-0309`, tel: `+12519730309`, hours: `Deli/bakery, produce, meat; about 15 mi / 25 min off-island` },
+    fortGaines: { name: `Fort Gaines`, addr: `51 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-6992`, tel: `+12518616992`, hours: `Sat Jan 2: 9 AM–5 PM; $10 adults (13+), $5 children 5–12` },
+    loves441: { name: `Love's Travel Stop #441`, addr: `1601 S Bypass St, Greenville, AL 36037 (I-65 Exit 130)`, hours: `NOT VERIFIED: loves.com lists no Greenville AL store, and #441 is a Santa Nella, CA store` },
+    loves877: { name: `Love's Travel Stop #877`, addr: `497 County Road 222, Cullman, AL 35055 (I-65 Exit 305)`, phone: `(256) 615-6360`, tel: `+12566156360`, hours: `Store open 24 hours`, parking: `82 truck spaces; McDonald's (24 h), Subway` },
+    flyingJAthens: { name: `Flying J Travel Plaza`, addr: `16387 Blackburn Rd, Athens, AL 35611 (I-65 Exit 351)`, hours: `NOT VERIFIED: Pilot's Alabama directory lists no Athens location` },
+    loves782: { name: `Love's Travel Stop #782`, addr: `11700 Ft Campbell Blvd, Oak Grove, KY 42262 (I-24 Exit 86)`, phone: `(270) 640-6053`, tel: `+12706406053`, hours: `Store open 24 hours`, parking: `84 truck spaces; Hardee's` },
+    lovesHopeHull: { name: `Love's Travel Stop #718`, addr: `1127 Tyson Rd, Hope Hull, AL 36043 (I-65 Exit 158)`, phone: `(334) 280-0009`, tel: `+13342800009`, hours: `Store open 24 hours` },
+    lovesClanton: { name: `Love's Travel Stop #368`, addr: `300 Arby Dr, Clanton, AL 35046 (I-65 Exit 208)`, phone: `(205) 755-8104`, tel: `+12057558104`, hours: `Store open 24 hours` },
+    lovesPriceville: { name: `Love's Travel Stop #381 (Falkville)`, addr: `64 E Pike Rd, Falkville, AL 35622 (I-65 Exit 322)`, phone: `(256) 784-6106`, tel: `+12567846106`, hours: `Replaces the planned #444 Priceville, which loves.com does not list` },
+    pilotOakGrove: { name: `Pilot Travel Center #49`, addr: `8190 Pembroke Oak Grove Rd, Oak Grove, KY 42262 (I-24 Exit 89)`, hours: `Open 24 hours; phone listings conflict, so none is shown` },
+    lovesHanson: { name: `Love's Travel Stop #725`, addr: `325 Veterans Dr, Hanson, KY 42413 (I-69 Exit 120)`, phone: `(270) 322-9001`, tel: `+12703229001`, hours: `Store open 24 hours` },
     washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708` },
     planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542` },
     southfork: { name: `Southfork Ranch`, addr: `3700 Hogge Dr, Parker, TX 75002` },
@@ -154,12 +164,15 @@ window.TRIP = {
     d7b1: { fuel: true, from: `bigpines`, to: `natchitochesPlaza`, mi: 158.7, min: 170, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 14.4 },
     d7b2: { fuel: true, from: `natchitochesPlaza`, to: `lovesPortAllen`, mi: 170.2, min: 191, stop: 15, stopNote: `Fuel; get the packed lunch out of the cooler and eat on the road`, fuelUsed: 15.5 },
     d7b3: { fuel: true, from: `lovesPortAllen`, to: `taSlidell`, mi: 95.3, min: 107, stop: 15, stopNote: `Fuel + dog break`, fuelUsed: 8.7 },
-    d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 }
-  },
+    d7b4: { from: `taSlidell`, to: `dauphin`, mi: 117.5, min: 146, stop: 0, fuelUsed: 10.7 },
 
-  // mapped totals for days where the leg-by-leg stops are not yet chosen
-  mappedOnly: {
-    d9: { from: `dauphin`, to: `evansville`, mi: 639, min: 578, note: `Fuel-stop locations still to be chosen along the confirmed northbound route.` }
+    d9f1: { from: `dauphin`, to: `fortGaines`, mi: 2.4, min: 6, stop: 105, stopNote: `Fort Gaines tour 9:00–10:30 AM (90 min) plus 15 min back to the vehicles; dogs wait in the tow vehicles` },
+    d9f2: { fuel: true, from: `fortGaines`, to: `loves441`, mi: 160.4, min: 188, stop: 20, stopNote: `Fuel, dogs out` },
+    d9f3: { fuel: true, from: `loves441`, to: `loves877`, mi: 178.5, min: 202, stop: 45, stopNote: `Fuel + lunch, dogs out` },
+    d9f4: { fuel: true, from: `loves877`, to: `flyingJAthens`, mi: 46.9, min: 54, stop: 15, stopNote: `Required top-off, dogs out` },
+    d9f5: { fuel: true, from: `flyingJAthens`, to: `loves782`, mi: 161.4, min: 180, stop: 20, stopNote: `Fuel, dogs out` },
+    d9f6: { from: `loves782`, to: `evansville`, mi: 96.2, min: 111, stop: 0 },
+    d9n1: { fuel: true, from: `dauphin`, to: `loves441`, mi: 162.1, min: 192, stop: 20, stopNote: `Fuel, dogs out` }
   },
 
   days: [
@@ -569,23 +582,50 @@ window.TRIP = {
       confirm: [`d8islanders`, `d8pirates`, `d8groceries`, `d8bakery`, `d8forecast`, `d8beach`, `dauphinHours`]
     },
     {
-      n: 9, date: `2027-01-02`, dow: `Sat`, title: `Return from Dauphin Island to Evansville`, short: `Drive home`,
-      depart: `06:45`, arrive: `18:38`, sunset: `4:42 PM`, dark: `5:12 PM`, camp: `dauphin`, legs: [], mapped: `d9`, weather: `evansville`, kind: `drive`,
-      alert: `Expect to arrive after dark. Keep the planned 7:30–9:00 PM arrival/unloading window as a buffer; no fort or island detour is scheduled.`,
-      note: `Plan about {{dayMi:9}} miles / {{dayDrive:9}} moving, plus the listed fuel, dog and lunch stops: {{dayElapsed:9}} before towing, traffic and weather buffers. A {{depart:9}} departure gives a {{arrive:9}} earliest estimated arrival. Work resumes January 4, 2027; January 2–3 are recovery and weather-buffer days.`,
+      n: 9, date: `2027-01-02`, dow: `Sat`, title: `Dauphin Island to Evansville, IN — with Fort Gaines or an early start`, short: `Drive home to Evansville`,
+      depart: `10:45`, arrive: `00:40`, planLabel: `With Fort Gaines`, sunset: `4:42 PM`, dark: `5:12 PM`, camp: `dauphin`, legs: [`d9f1`, `d9f2`, `d9f3`, `d9f4`, `d9f5`, `d9f6`], totalMi: 645.8, totalMin: 741, includeOrigin: true, fixedMpg: 11, weather: `evansville`, kind: `drive`,
+      alert: `Either schedule arrives after dark. With Fort Gaines you reach Evansville about 12:40 AM (OSRM driving times run slower than real interstate pace, so a realistic arrival is about 11:00 PM–12:40 AM); the no-fort early start arrives about 8:44 PM. Choose with the toggle above.`,
+      note: `Route: Dauphin Island, the AL-193 causeway, I-10 E, I-65 N (448 mi), Nashville (I-40 Downtown Loop), I-24 W, I-169 (Pennyrile Pkwy), I-69 N, US-41, Evansville. Start FULL: both tow vehicles are fueled during Day 8 prep (4:00–5:00 PM Fri Jan 1). Planned at a flat 11 mpg for both vehicles, like Day 7 (the Tacoma 10/12 mpg toggle does not apply): the Tacoma's 18.2-gal tank is 200.2 mi absolute and the Bronco's 20.8 gal is 228.8 mi, so the Tacoma limits the leg lengths. Longest single leg: Greenville to Cullman, 178.5 mi (16.2 gal, about 2.0 gal in reserve). The Flying J top-off at Athens is REQUIRED: Cullman to Oak Grove direct is 204.3 mi, over the Tacoma's 200.2-mi range; Athens splits it into 46.9 + 161.4 mi. Dogs are out at every fuel stop. This schedule (with Fort Gaines): 645.8 mi, 12 hr 21 min driving, about 1 hr 40 min of fuel stops, plus the 90-minute fort tour, 7:00 AM to about 12:40 AM. Fuel at 11 mpg and $3.60/gal: 58.7 gal and $211.35 per vehicle, $422.71 combined. Reference KML: day9-dauphin-to-evansville.kml (one route via all stops including Fort Gaines). Fort Morgan is not an option on this day: the ferry out and back would eat the morning and push arrival to about 1–2:30 AM.`,
       rows: [
-        { t: `4:45–5:15 AM`, w: `Wake, walk the dogs, and prepare a quick breakfast.`, n: `Secure the campsite and pack a cooler with water, snacks, and lunch supplies.` },
-        { t: `5:15–6:00 AM`, w: `Final dog walk and campsite check.`, n: `Secure food, check the weather, and confirm the return route before breaking camp.` },
-        { t: `6:00–6:45 AM`, w: `Break camp and hitch both campers.`, n: `Leveling, water, power, lights, tires, hitch, and brake checks.` },
-        { t: `6:45 AM`, w: `Depart Dauphin Island for Evansville.`, n: `Keep the return drive moving; no fort or island detour is planned.` },
-        { t: `8:45–9:10 AM`, w: `Fuel, restroom, and dog break along the confirmed northbound route.`, n: `Trailer-accessible station; inspect tires and hitch.` },
-        { t: `11:30 AM–12:30 PM`, w: `Picnic lunch at a safe roadside stop.`, n: `Keep lunch efficient; preserve the daylight and arrival margin.` },
-        { t: `1:45–2:15 PM`, w: `Fuel, restroom, and dog break along the confirmed northbound route.`, n: `Top off before the final long leg; refill dog water.` },
-        { t: `4:30–4:50 PM`, w: `Final fuel and restroom break along the confirmed northbound route.`, n: `Keep it short and check the remaining arrival estimate.` },
-        { t: `7:30–9:00 PM`, w: `Arrive home in Evansville, unload essentials, secure the campers.`, n: `Actual arrival depends on traffic, weather, and stops.` }
+        { t: `7:00–8:00 AM`, w: `Breakfast at camp (quick camp breakfast) and dog walk.`, n: `{{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.` },
+        { t: `8:00–8:50 AM`, w: `Break camp and hitch both trailers.`, n: `50 minutes. Checkout time is unverified; leaving the site about 8:50 AM covers a normal 11 AM checkout.` },
+        { t: `8:50–9:00 AM`, w: `Drive to Fort Gaines and park the rigs.`, n: `{{mi:d9f1}} miles / {{dur:d9f1}}. Confirm the lot fits two tow vehicles with teardrop trailers.` },
+        { t: `9:00–10:30 AM`, w: `Fort Gaines tour (90 min), {{addr:fortGaines}}, {{path:places.fortGaines.phone}}.`, n: `Open 9 AM–5 PM Sat Jan 2 (closed only Thanksgiving, Christmas Eve, Christmas Day, and New Year's Day). Admission $10 adults (13+), $5 children 5–12: $40 for 4 adults. Ramparts, tunnels, museum, cannons. Dogs wait in the tow vehicles.` },
+        { t: `10:30–10:45 AM`, w: `Back to the vehicles; depart about 10:45 AM.`, n: `Keep the dogs watered before leaving.` },
+        { t: `10:45 AM–1:53 PM`, w: `Fort Gaines → {{place:loves441}}.`, n: `{{mi:d9f2}} miles / {{dur:d9f2}}.` },
+        { t: `1:53–2:13 PM`, w: `Fuel at {{place:loves441}}, {{addr:loves441}} (20 min), dogs out.`, n: `STOP NOT VERIFIED: loves.com lists no Greenville, AL store (see Confirm before you go). No phone is shown.` },
+        { t: `2:13–5:35 PM`, w: `Greenville → {{place:loves877}}.`, n: `{{mi:d9f3}} miles / {{dur:d9f3}}. Longest leg of the day; about 2.0 gal in reserve at 11 mpg.` },
+        { t: `5:35–6:20 PM`, w: `Fuel and LUNCH at {{place:loves877}}, {{addr:loves877}}, {{path:places.loves877.phone}} (45 min).`, n: `Packed lunch from camp supplies, or McDonald's or Subway at the Love's. 82 truck spaces. Dogs out.` },
+        { t: `6:20–7:14 PM`, w: `Cullman → {{place:flyingJAthens}}.`, n: `{{mi:d9f4}} miles / {{dur:d9f4}}.` },
+        { t: `7:14–7:29 PM`, w: `REQUIRED top-off at {{place:flyingJAthens}}, {{addr:flyingJAthens}} (15 min), dogs out.`, n: `STOP NOT VERIFIED: Pilot's Alabama directory lists no Flying J in Athens (see Confirm before you go). Cullman to Oak Grove direct is 204.3 miles, more than the Tacoma's 200.2-mile range, so a verified top-off stop is needed in this stretch.` },
+        { t: `7:29–10:29 PM`, w: `Athens → {{place:loves782}}.`, n: `{{mi:d9f5}} miles / {{dur:d9f5}}.` },
+        { t: `10:29–10:49 PM`, w: `Fuel at {{place:loves782}}, {{addr:loves782}}, {{path:places.loves782.phone}} (20 min), dogs out.`, n: `Store open 24 hours. This Oak Grove complex is the Clarksville-area stop; there is no major truck stop directly in Clarksville on I-24.` },
+        { t: `10:49 PM–12:40 AM`, w: `Oak Grove → Home, Evansville, IN.`, n: `{{mi:d9f6}} miles / {{dur:d9f6}}. Arrive about 12:40 AM. Unload, plug in, reset.` }
       ],
-      meals: { b: `Quick breakfast at camp`, l: `Packed lunch on the road`, d: `Home` },
-      confirm: [`dauphinHours`]
+      fortPlans: {
+        nofort: {
+          planLabel: `No fort, early departure`, depart: `06:45`, arrive: `20:44`, legs: [`d9n1`, `d9f3`, `d9f4`, `d9f5`, `d9f6`], totalMi: 645.1, totalMin: 739,
+          alert: `Either schedule arrives after dark. This early start reaches Evansville about 8:44 PM (OSRM driving times run slower than real interstate pace, so the real arrival may be a little earlier). Choose with the toggle above.`,
+          note: `Same route and the same four fuel stops as the Fort Gaines schedule; only the morning changes. Depart 6:45 AM, home about 8:44 PM. Route: Dauphin Island, the AL-193 causeway, I-10 E, I-65 N (448 mi), Nashville (I-40 Downtown Loop), I-24 W, I-169 (Pennyrile Pkwy), I-69 N, US-41, Evansville. Start FULL: both tow vehicles are fueled during Day 8 prep (4:00–5:00 PM Fri Jan 1). Flat 11 mpg for both vehicles; the Tacoma's 18.2-gal tank is 200.2 mi absolute and limits the leg lengths. Longest single leg: Greenville to Cullman, 178.5 mi (16.2 gal, about 2.0 gal in reserve). The Flying J top-off at Athens is REQUIRED (Cullman to Oak Grove direct is 204.3 mi, over the Tacoma's 200.2-mi range). Dogs are out at every fuel stop. This schedule (no fort): 645.1 mi, 12 hr 19 min driving, about 1 hr 40 min of fuel stops, 6:00 AM to about 8:44 PM. Fuel at 11 mpg and $3.60/gal: 58.6 gal and $211.12 per vehicle, $422.25 combined. Reference KML: day9-dauphin-to-evansville.kml (the same file; use the stops without Fort Gaines).`,
+          rows: [
+            { t: `6:00–6:45 AM`, w: `Breakfast at camp (quick camp breakfast), break camp, and hitch.`, n: `{{place:dauphin}}, {{addr:dauphin}}, {{path:campgrounds.dauphin.phone}}.` },
+            { t: `6:45 AM`, w: `Depart Dauphin Island Campground.`, n: `No fort stop on this schedule.` },
+            { t: `6:45–9:57 AM`, w: `Dauphin Island → {{place:loves441}}.`, n: `{{mi:d9n1}} miles / {{dur:d9n1}}.` },
+            { t: `9:57–10:17 AM`, w: `Fuel at {{place:loves441}}, {{addr:loves441}} (20 min), dogs out.`, n: `STOP NOT VERIFIED: loves.com lists no Greenville, AL store (see Confirm before you go). No phone is shown.` },
+            { t: `10:17 AM–1:39 PM`, w: `Greenville → {{place:loves877}}.`, n: `{{mi:d9f3}} miles / {{dur:d9f3}}. Longest leg of the day; about 2.0 gal in reserve at 11 mpg.` },
+            { t: `1:39–2:24 PM`, w: `Fuel and LUNCH at {{place:loves877}}, {{addr:loves877}}, {{path:places.loves877.phone}} (45 min).`, n: `Packed lunch from camp supplies, or McDonald's or Subway at the Love's. 82 truck spaces. Dogs out.` },
+            { t: `2:24–3:18 PM`, w: `Cullman → {{place:flyingJAthens}}.`, n: `{{mi:d9f4}} miles / {{dur:d9f4}}.` },
+            { t: `3:18–3:33 PM`, w: `REQUIRED top-off at {{place:flyingJAthens}}, {{addr:flyingJAthens}} (15 min), dogs out.`, n: `STOP NOT VERIFIED: Pilot's Alabama directory lists no Flying J in Athens (see Confirm before you go). Cullman to Oak Grove direct is 204.3 miles, more than the Tacoma's 200.2-mile range, so a verified top-off stop is needed in this stretch.` },
+            { t: `3:33–6:33 PM`, w: `Athens → {{place:loves782}}.`, n: `{{mi:d9f5}} miles / {{dur:d9f5}}.` },
+            { t: `6:33–6:53 PM`, w: `Fuel at {{place:loves782}}, {{addr:loves782}}, {{path:places.loves782.phone}} (20 min), dogs out.`, n: `Store open 24 hours. This Oak Grove complex is the Clarksville-area stop; there is no major truck stop directly in Clarksville on I-24.` },
+            { t: `6:53–8:44 PM`, w: `Oak Grove → Home, Evansville, IN.`, n: `{{mi:d9f6}} miles / {{dur:d9f6}}. Arrive about 8:44 PM. Unload, plug in, reset.` }
+          ]
+        }
+      },
+      backups: [`lovesHopeHull`, `lovesClanton`, `lovesPriceville`, `pilotOakGrove`, `lovesHanson`],
+      backupNote: `Backups only; not part of either schedule. Love's #718 Hope Hull (I-65 Exit 158), Love's #368 Clanton (Exit 208), Love's #381 Falkville (I-65 Exit 322; used instead of the planned #444 Priceville, which loves.com does not list), Pilot #49 Oak Grove (I-24 Exit 89), and Love's #725 Hanson (I-69 Exit 120). There is no major truck stop directly in Clarksville on I-24; the Oak Grove complex (Exits 86/89) is the Clarksville-area stop.`,
+      meals: { b: `Quick camp breakfast`, l: `On the road at the Cullman stop: packed lunch from camp supplies (or McDonald's/Subway at the Love's)`, d: `At home in Evansville` },
+      confirm: [`d9unverified`, `d9phones`, `d9flyingJ`, `d9fortLot`, `d9checkout`, `d9forecast`]
     }
   ],
 
@@ -777,7 +817,13 @@ window.TRIP = {
     { id: `lucillesAddr`, text: `Lucille's Service Station, Hydro: the Dec 2 plan says "Old 66 Rd" with no street number. Official listings give only "Route 66, Hydro, OK 73048" (about half a mile west of the Hwy 58 / I-40 junction); Google Maps pins it at 3004 U.S. Route 66, which the links use. Check the pin when planning.` },
     { id: `hackberryLate`, text: `Hackberry late-arrival/gate instructions for a ~6:17 PM arrival.` },
     { id: `firewood`, text: `Firewood availability and Palo Duro fire/ban status.` },
-    { id: `d49meals`, text: `Meals for Days 8–9 are not planned yet (Dauphin Island Day 8, drive home Day 9). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day; Day 7 is a packed lunch eaten on the road.` },
+    { id: `d9unverified`, text: `Day 9 stops that could NOT be verified on the operator's own site: Love's #441 "Greenville, AL" (loves.com has no Greenville, AL store; #441 is in Santa Nella, CA) and Flying J "Athens, AL" at 16387 Blackburn Rd (Pilot's Alabama directory lists no Athens location). The schedule times and leg miles were routed to those pins. Before Jan 2, confirm each stop exists or replace it with a verified stop near the same exit (Greenville is near I-65 Exit 130; Athens near Exit 351, and the Athens stop is REQUIRED so the Tacoma never runs a 204-mile leg). Do not rely on either stop until then.` },
+    { id: `d9phones`, text: `Phones: none could be verified for Love's #441 Greenville or the Flying J Athens stop, so none is shown. Pilot #49 Oak Grove's phone listings conflict, so none is shown. Love's #877 Cullman (256) 615-6360 and Love's #782 Oak Grove (270) 640-6053 are from loves.com. Love's Fresh Kitchen is not listed at Cullman; McDonald's and Subway are.` },
+    { id: `d9flyingJ`, text: `Flying J Athens pin: the supplied KML pin is only an I-65 Exit 351 proxy, and no operator listing was found to check it against. Correct the pin before relying on it.` },
+    { id: `d9fortLot`, text: `Fort Gaines lot: does it fit two tow vehicles with teardrop trailers? Call (251) 861-6992 (the Town's page lists that number as the group-tour contact, not a main line). The Town's page gives no street address for the fort; 51 Bienville Blvd comes from map listings. Hours and admission (9 AM–5 PM Sat Jan 2, $10 adults 13+, $5 children 5–12) are from the Town's fort page.` },
+    { id: `d9checkout`, text: `Dauphin Island Campground check-out time (leaving the site about 8:50 AM covers a normal 11 AM check-out, but the time itself is unverified).` },
+    { id: `d9forecast`, text: `Jan 2 forecast for the drive and the dogs-in-vehicles fort plan (the 16-day forecast reaches Jan 2 around Dec 17; the weather page shows "forecast not yet available" until then).` },
+    { id: `d49meals`, text: `Meals for Day 8 are not planned yet (Dauphin Island Day 8). Day 5 and Day 6 breakfasts and dinners are proposed, not locked; the Day 6 lunch is chosen on the day; Day 7 is a packed lunch eaten on the road. Day 9 meals are planned: breakfast at camp, lunch on the road at the Cullman stop, dinner at home.` },
     { id: `lighthouse`, text: `Lighthouse Trail conditions and dog rules.` },
     { id: `merusDropoff`, text: `Site 311 early drop-off and setup: MERUS's published lodging check-in is 3:00–5:30 PM. Aaron emailed MERUS on Dec 2, 2026 (Reservation W2OVGA) asking for Site 311-specific confirmation; MERUS has not replied yet.` },
     { id: `merusTrailers`, text: `MERUS's Hours & Directions page says "Towing trailers are not permitted at campsites or cabins; RVs may proceed to assigned RV sites." MERUS told Aaron in Sep 2026 that his 2023 T@G Boondock XL can reach rim Site 311, so this is a question for MERUS's reply, not a rule: confirm both teardrops can be towed to Site 311.` },

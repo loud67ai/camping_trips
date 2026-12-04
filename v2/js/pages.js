@@ -45,7 +45,7 @@
   function recap() {
     const t = WL.totals(false);
     return h('div', { class: 'today-card' }, h('h2', null, 'Trip recap'),
-      h('p', null, `The Winter Loop ran ${WL.dateLabel(T.days[0])} to ${WL.dateLabel(T.days[8])}: ${T.days.length} days, ${T.days.length - 1} campground nights, ${WL.num(t.mi)} planned road miles.`),
+      h('p', null, `The Winter Loop ran ${WL.dateLabel(T.days[0])} to ${WL.dateLabel(T.days[8])}: ${T.days.length} days, ${T.days.length - 1} campground nights, ${WL.mi1(t.mi)} planned road miles.`),
       h('div', { class: 'btnrow' }, h('a', { class: 'btn primary', href: 'weather.html' }, 'Actual weather by day'), h('a', { class: 'btn', href: 'fuel.html' }, 'Fuel & costs'), h('a', { class: 'btn', href: 'routes.html' }, 'Routes & maps')),
       h('div', { class: 'tiles days' }, T.days.map(d => h('a', { class: 'tile', href: 'day.html?d=' + d.n }, h('b', null, 'Day ' + d.n), h('span', null, WL.dateLabel(d) + ' · ' + d.short)))),
       h('p', { class: 'small' }, 'Recap shows the plan and recorded weather; it does not store what actually happened beyond your device\'s checklist ticks.'));
@@ -90,9 +90,9 @@
       WL.chrome({ title: 'Routes & Maps', eyebrow: 'Google Maps' });
       const sel = h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.loopUrl() }, ext), 'Full loop in Google Maps'));
       app.append(block('', sel), ...T.days.map(d => {
-        const s = WL.dayStats(d);
+        const s = WL.dayStats(d), shown0 = WL.dayForDisplay(d);
         return h('section', { class: 'block' }, h('h2', null, `Day ${d.n} · ${d.short}`),
-          s.mi ? h('p', null, `${WL.num(s.mi)} mi · ${WL.fmtDur(s.drive)} mapped · depart ${WL.fmtClock(WL.toMin(d.depart))}, arrive ${WL.arriveText(d)}`) : h('p', { class: 'small' }, 'No towing day; local drives only.'),
+          s.mi ? h('p', null, `${WL.mi1(s.mi)} mi · ${WL.fmtDur(s.drive)} mapped · depart ${WL.fmtClock(WL.toMin(shown0.depart))}, arrive ${WL.arriveText(d)}`) : h('p', { class: 'small' }, 'No towing day; local drives only.'),
           ...V.mapsBlock(d), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'day.html?d=' + d.n }, 'Day plan')),
           (() => { const shown = WL.dayForDisplay(d); return shown.legs && shown.legs.length ? V.legsList(shown.legs) : null; })());
       }));
@@ -166,7 +166,7 @@
       const t = WL.totals(false), driveDays = T.days.filter(d => d.kind === 'drive').length, campDays = T.days.length - driveDays;
       app.append(block('Trip at a glance',
         h('p', null, 'This nine-day loop travels from Evansville through Oklahoma and the Texas Panhandle to MERUS, Tyler, and Dauphin Island before returning home. Long travel days alternate with basecamp days for hiking, overlanding, beach walks, and relaxed campsite meals. Two nights each at Palo Duro, Tyler, and Dauphin Island frame the one-night stays in Hinton and at MERUS.'),
-        h('div', { class: 'stats' }, [[driveDays, 'Driving days'], [campDays, 'Basecamp days'], [T.days.length - 1, 'Campground nights'], [WL.num(t.mi) + ' mi', 'Mapped road miles']].map(s => h('div', { class: 'stat' }, h('strong', null, String(s[0])), h('span', null, s[1])))),
+        h('div', { class: 'stats' }, [[driveDays, 'Driving days'], [campDays, 'Basecamp days'], [T.days.length - 1, 'Campground nights'], [WL.mi1(t.mi) + ' mi', 'Mapped road miles']].map(s => h('div', { class: 'stat' }, h('strong', null, String(s[0])), h('span', null, s[1])))),
         h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.loopUrl() }, ext), 'Open full loop in Google Maps'), h('a', { class: 'btn', href: '#weather' }, 'Weather'), h('a', { class: 'btn', href: '#helpful' }, 'Laundry & helpful stops'), h('a', { class: 'btn', href: '#confirm' }, 'Confirm before you go')),
         h('div', { class: 'timeline' }, [[1, 1], [2, 4], [5, 6], [7, 8]].map(g => h('div', { class: 'tgroup' }, h('b', null, g[0] === g[1] ? 'Night ' + g[0] : `Nights ${g[0]}–${g[1]}`),
           T.days.filter(d => d.n >= g[0] && d.n <= g[1]).map(d => h('div', { class: 'tnight' }, h('strong', null, `Night ${d.n}`), ' · ', WL.dateLabel(d), h('br'), h('a', { href: 'campground.html?id=' + d.camp }, WL.campOf(d.camp).name), h('br'), WL.campOf(d.camp).short, ' · ', d.kind === 'drive' ? (d.camp === 'merus' ? 'Boondock' : 'Drive in') : 'Basecamp')))))),

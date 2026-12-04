@@ -64,15 +64,24 @@
     document.dispatchEvent(new CustomEvent('wl-mpg', { detail: { mpg: Number(mpg) } }));
   };
   const dayForDisplay = (day, mpg) => {
+    if (day && day.fortPlans && fortChoice() === 'nofort') return Object.assign({}, day, { fortPlans: null }, day.fortPlans.nofort);
     if (!day || !day.plans) return day;
     const selected = Number(mpg || tacomaMpg());
     return Object.assign({}, day, { plans: null }, day.plans['mpg' + selected]);
   };
+  // Fort Gaines choice (Day 9). The base day entry is the with-fort schedule; 'nofort' overrides it.
+  const fortChoice = () => (LS.get('wl2-fort', 'fort') === 'nofort' ? 'nofort' : 'fort');
+  const setFortChoice = v => {
+    LS.set('wl2-fort', v === 'nofort' ? 'nofort' : 'fort');
+    document.dispatchEvent(new CustomEvent('wl-fort', { detail: { choice: fortChoice() } }));
+  };
+  // Trip totals (fuel page, home page) always use the default with-fort Day 9, whatever the device's toggle says.
+  const canonical = d => (d && d.fortPlans ? Object.assign({}, d, { fortPlans: null }) : d);
   const legDay = id => T.days.find(d => (d.legs || []).includes(id));
   const placeOf = id => T.places[id];
   const campOf = id => T.campgrounds.find(c => c.id === id);
   const serviceOf = id => T.services.find(s => s.id === id);
-  Object.assign(WL, { get, dayOf, placeOf, campOf, serviceOf, tacomaMpg, setTacomaMpg, dayForDisplay });
+  Object.assign(WL, { get, dayOf, placeOf, campOf, serviceOf, tacomaMpg, setTacomaMpg, dayForDisplay, fortChoice, setFortChoice, canonical });
 
   function cum(id) {
     const d = legDay(id); let t = 0;
@@ -87,7 +96,8 @@
     else (day.legs || []).forEach(id => { const l = T.legs[id]; mi += l.mi; drive += l.min + (l.wait || 0); stops += (l.stop || 0) + (l.extraStop || 0); });
     if (day.totalMi != null) mi = day.totalMi;
     if (day.totalMin != null) drive = day.totalMin;
-    const elapsed = day.depart && day.arrive ? toMin(day.arrive) - toMin(day.depart) : null;
+    let elapsed = day.depart && day.arrive ? toMin(day.arrive) - toMin(day.depart) : null;
+    if (elapsed != null && elapsed < 0) elapsed += 1440; // arrival after midnight
     return { mi: r1(mi), drive, stops, elapsed };
   }
 
@@ -118,7 +128,7 @@
   function totals() {
     let mi = 0, drive = 0, elapsed = 0, gallonsBase = 0;
     T.days.forEach(d => {
-      const s = dayStats(d); mi += s.mi; drive += s.drive; elapsed += s.elapsed || 0;
+      const s = dayStats(canonical(d)); mi += s.mi; drive += s.drive; elapsed += s.elapsed || 0;
     });
     return { mi: r1(mi), drive, elapsed, gallonsBase };
   }
