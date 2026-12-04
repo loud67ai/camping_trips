@@ -1,5 +1,5 @@
 /* Optional offline cache for the V2 site (stretch goal). Network-first for pages/code/data so edits show up; cached copy when offline. */
-const CACHE = 'winter-loop-v2-14';
+const CACHE = 'winter-loop-v2-15';
 const CORE = ['./', 'index.html', 'trip.html', 'today.html', 'day.html', 'campgrounds.html', 'campground.html', 'routes.html', 'fuel.html', 'weather.html', 'checklists.html', 'contacts.html', 'dogs.html', 'food.html', 'helpful.html', 'confirm.html', 'trails.html',
   'css/app.css', 'js/core.js', 'js/views.js', 'js/weather.js', 'js/checklists.js', 'js/pages.js', 'data/trip-data.js', 'data/weather-curves.js'];
 

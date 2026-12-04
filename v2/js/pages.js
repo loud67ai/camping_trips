@@ -99,6 +99,8 @@
         const s = WL.dayStats(d), shown0 = WL.dayForDisplay(d);
         return h('section', { class: 'block' }, h('h2', null, `Day ${d.n} · ${d.short}`),
           s.mi ? h('p', null, `${WL.mi1(s.mi)} mi · ${WL.fmtDur(s.drive)} mapped · depart ${WL.fmtClock(WL.toMin(shown0.depart))}, arrive ${WL.arriveText(d)}`) : h('p', { class: 'small' }, 'No towing day; local drives only.'),
+          d.fortPlans ? (() => { const alt = WL.fortChoice() === 'fort' ? Object.assign({}, d, { fortPlans: null }, d.fortPlans.nofort) : WL.canonical(d), as = WL.dayStats(alt);
+            return h('p', { class: 'small' }, `Showing the "${shown0.planLabel}" schedule, as chosen with the toggle on the `, h('a', { href: 'day.html?d=9' }, 'Day 9 page'), `. The other schedule ("${alt.planLabel}"): ${WL.mi1(as.mi)} mi, ${WL.fmtDur(as.drive)} mapped, depart ${WL.fmtClock(WL.toMin(alt.depart))}, arrive ${WL.arriveText(alt)}.`); })() : null,
           ...V.mapsBlock(d), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'day.html?d=' + d.n }, 'Day plan')),
           (() => { const shown = WL.dayForDisplay(d); return shown.legs && shown.legs.length ? V.legsList(shown.legs) : null; })());
       }));
