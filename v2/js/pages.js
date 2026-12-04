@@ -121,10 +121,18 @@
     },
     food() {
       WL.chrome({ title: 'Food & Groceries', eyebrow: 'Meals and stores' });
-      const decided = T.days.filter(d => d.mealNotes), toPlan = T.days.filter(d => !d.mealNotes);
+      const decided = T.days.filter(d => d.foodNotes || d.mealNotes), toPlan = T.days.filter(d => !(d.foodNotes || d.mealNotes));
       const dayCard = (d, body) => h('div', { class: 'card', style: 'margin:8px 0' }, h('h3', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n} · ${WL.dateLabel(d)}`)), h('p', { class: 'small' }, d.title), body);
-      app.append(block(`Meals, Days 1–${decided[decided.length - 1].n}`, ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, d.mealNotes.map(x => h('li', { html: tok(x) })))))),
-        block(`Meals, Days ${toPlan[0].n}–9: to be planned`, h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
+      // At-a-glance table: one meal per row; the same four status labels everywhere.
+      const mealTable = block('Meals at a glance', h('div', { class: 'scroll' }, h('table', { class: 'meal-table' },
+        h('thead', null, h('tr', null, ['Day', 'Meal', 'What it is', 'Where', 'Status'].map(x => h('th', null, x)))),
+        h('tbody', null, T.mealTable.flatMap(g => { const d = WL.dayOf(g.n); return g.rows.map(r => h('tr', null,
+          h('td', null, h('a', { href: 'day.html?d=' + d.n }, `Day ${d.n}`), h('br'), h('span', { class: 'small' }, WL.dateLabel(d))),
+          h('td', null, r[0]), h('td', null, r[1]), h('td', null, r[2]),
+          h('td', null, h('span', { class: 'status ' + r[3].toLowerCase().replace(/\s+/g, '-') }, r[3])))); })))),
+        h('p', { class: 'small' }, 'Statuses: Planned, Proposed (a suggested dish, not locked), Pick on the day, Not planned. Detail for each day is below.'));
+      app.append(mealTable, block('Meals, Days 1–' + decided[decided.length - 1].n, ...decided.map(d => dayCard(d, h('ul', { class: 'check' }, (d.foodNotes || d.mealNotes).map(x => h('li', { html: tok(x) })))))),
+        block('Meals, Days 8–9: to be planned', h('p', { class: 'small' }, 'No meals are planned yet for these days, and no restaurants or meal times have been chosen. The outline under each day is what the original itinerary already said, not a final plan.'),
           ...toPlan.map(d => dayCard(d, h('div', null, h('p', null, h('span', { class: 'tag confirm' }, 'to be planned')), h('p', { class: 'small' }, `Original outline: Breakfast — ${d.meals.b}. Lunch — ${d.meals.l}. Dinner — ${d.meals.d}.`)))), V.confirmList(['d49meals'])),
         block('Grocery stops', h('ul', { class: 'check' }, T.groceryPlaces.map(p => h('li', null, h('a', Object.assign({ href: WL.mapsPlace(p) }, ext), T.places[p].name), ' — ' + T.places[p].addr))), h('p', { class: 'small' }, 'A grocery list lives on the day you buy, not the day you eat. Day 2 groceries are at United Supermarkets in Amarillo (not Canyon), with the fuel top-off at the Phillips 66 (United Express) in the same lot; the shopping list for the Day 3 camp meals is on ', h('a', { href: 'day.html?d=2#groceries' }, 'the Day 2 page'), '. The Day 4 list (United in Canyon) is on ', h('a', { href: 'day.html?d=4#groceries' }, 'the Day 4 page'), '.'), V.confirmList(['unitedHours', 'unitedCanyonHours', 'firewood'])));
     },

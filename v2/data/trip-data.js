@@ -86,6 +86,14 @@ window.TRIP = {
     quartersOpelousas: { name: `Quarters Casino & Travel Plaza`, addr: `165 Hwy 744, Opelousas, LA (I-49 Exit 23)`, phone: `(337) 948-1946`, tel: `+13379481946` },
     truckstop167: { name: `Truckstop 167`, addr: `227 Hwy 167, Opelousas, LA`, phone: `(337) 594-8782`, tel: `+13375948782` },
     dauphin: { name: `Dauphin Island Campground`, addr: `109 Bienville Blvd, Dauphin Island, AL 36528` },
+    eastEnd: { name: `East End Beach (behind Fort Gaines)`, addr: `East end of Bienville Blvd, Dauphin Island, AL 36528`, mapq: `East End Beach, Dauphin Island, AL` },
+    audubon: { name: `Audubon Bird Sanctuary`, addr: `213 Bienville Blvd, Dauphin Island, AL 36528`, hours: `137 acres, about 3 mi of trails; free; dogs on leash` },
+    islanders: { name: `Islanders Restaurant & Bar`, addr: `1504 Bienville Blvd, Dauphin Island, AL 36528`, hours: `Tue–Sun 11 AM–9 PM; Jan 1 hours not verified, call ahead`, parking: `Front deck is dog-friendly` },
+    pirates: { name: `Pirate's Bar & Grill`, addr: `918 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-2969`, tel: `+12518612969`, hours: `Daily 11 AM–9 PM per listings; Jan 1 hours not verified` },
+    skinners: { name: `Skinner's Seafood`, addr: `1012 Bienville Blvd, Dauphin Island, AL 36528`, phone: `(251) 861-4221`, tel: `+12518614221`, hours: `Fresh shrimp and oysters, steamed to order; Jan 1 hours not verified, call ahead` },
+    shipShore: { name: `JG Ship & Shore`, addr: `401 Lemoyne Dr, Dauphin Island, AL 36528`, hours: `Island general store: basics, frozen foods, snacks (pricey, limited selection); Jan 1 hours not verified, call ahead` },
+    publicBeach: { name: `Dauphin Island Public Beach (Middle Beach)`, addr: `1501 Bienville Blvd, Dauphin Island, AL 36528`, hours: `Dogs on leash; open 8 AM–6 PM; parking $5/car via ParkMobile` },
+    greers: { name: `Greer's Old Bay Market (fallback, off-island)`, addr: `10835 Dauphin Island Pkwy, Theodore, AL 36582`, phone: `(251) 973-0309`, tel: `+12519730309`, hours: `Deli/bakery, produce, meat; about 15 mi / 25 min off-island` },
     washateria: { name: `Washateria`, addr: `12580 Chapman Rd, Tyler, TX 75708` },
     planesudz: { name: `Plane Sudz Laundromat`, addr: `15849 AL-180, Gulf Shores, AL 36542` },
     southfork: { name: `Southfork Ranch`, addr: `3700 Hogge Dr, Parker, TX 75002` },
@@ -516,25 +524,49 @@ window.TRIP = {
         B: { gallonsEach: 49.3, costEach: 177.31, combined: 354.62 }
       },
       meals: { b: `Quick camp breakfast`, l: `Packed lunch, eaten on the road`, d: `Camp` },
+      foodNotes: [
+        `Breakfast — Quick camp breakfast before the 6:00 AM departure.`,
+        `Lunch — Packed lunch, eaten on the road: get it out of the cooler at the midday fuel stop (Love's #776 Vicksburg on Route A, Love's #240 Port Allen on Route B) and eat while driving; no takeout, no picnic stop, no separate lunch stop. The packed lunch is organized during Day 6 dinner prep.`,
+        `Dinner — Camp at Dauphin Island Campground after arrival (~5:06 PM Route A / ~4:59 PM Route B); eat on the road if delayed.`
+      ],
       confirm: [`dauphinArrival`, `dauphinSites`]
     },
     {
-      n: 8, date: `2027-01-01`, dow: `Fri`, title: `Dauphin Island basecamp, fort, beach walks, and Airbnb scouting`, short: `Island day`,
-      depart: ``, arrive: ``, sunset: `5:05 PM`, dark: `5:35 PM`, camp: `dauphin`, legs: [], weather: `dauphin_island`, kind: `camp`, services: [`planesudz`], stopPlaces: [`planesudz`],
-      note: `Keep the campers at the campground while the group tours one nearby fort, walks the beach, eats seafood, and scouts the island for a future Airbnb. Choose Fort Gaines or Fort Morgan based on ferry, holiday hours, weather, parking, and dog logistics. The Mobile Bay Ferry takes about 40 minutes and, per one secondary source, does not run on New Year's Day — confirm before planning Fort Morgan. Laundry option: {{svc:planesudz|Plane Sudz}} in Gulf Shores is across the bay (see its card for the route).`,
+      n: 8, date: `2027-01-01`, dow: `Fri`, title: `Dauphin Island basecamp, beach walks, and New Year's Day on the island`, short: `Island day`,
+      depart: ``, arrive: ``, sunset: `5:05 PM`, dark: `5:35 PM`, camp: `dauphin`, legs: [], weather: `dauphin_island`, kind: `camp`, services: [], stopPlaces: [`eastEnd`, `audubon`, `islanders`, `skinners`, `shipShore`, `publicBeach`],
+      note: `Keep the campers at the campground all day. Both forts, the Mobile Bay Ferry, and the Alabama Aquarium are closed on New Year's Day, so this is a beach-and-dogs day on the island: East End Beach past Fort Gaines, the Audubon Bird Sanctuary, lunch out at Islanders, groceries on the island, and the Public Beach in the afternoon. Sunrise is about 6:59 AM and sunset about 5:05 PM. Day 9 departs at 6:45 AM, so finish Day 9 prep before dinner.`,
       rows: [
-        { t: `7:00–8:00 AM`, w: `Breakfast at the campground and dog walk.`, n: `Pack water, beach gear, sunscreen, towels, waste bags, and a small cooler.` },
-        { t: `8:00–9:00 AM`, w: `Beach walk and first island exploration loop.`, n: `Note beach access, parking, quiet areas, grocery distance, possible rental neighborhoods.` },
-        { t: `9:00 AM–12:00 PM`, w: `Tour Fort Gaines or Fort Morgan.`, n: `Choose one; verify holiday hours, ferry or driving logistics, admission, parking, dog rules.` },
-        { t: `12:00–1:30 PM`, w: `Seafood lunch.`, n: `Practical parking and a dog plan; reserve if needed.` },
-        { t: `1:30–3:30 PM`, w: `Explore Dauphin Island for future Airbnb planning.`, n: `Compare beach access, restaurants, groceries, neighborhoods, parking, pet policies, storm exposure.` },
-        { t: `3:30–4:30 PM`, w: `Second beach walk or relaxed shoreline time.`, n: `Photos and a final look at potential vacation areas.` },
-        { t: `4:30–6:00 PM`, w: `Return to camp and rest.`, n: `Refresh the dogs, secure purchases, prepare dinner.` },
-        { t: `6:00–7:30 PM`, w: `Dinner at camp or a seafood dinner alternative.`, n: `Flexible based on lunch and group energy.` },
-        { t: `7:30–8:30 PM`, w: `Review island notes and prepare for Day 9.`, n: `Check fuel, weather, checkout, hitch, lights, tires, water.` }
+        { t: `7:30–8:30 AM`, w: `Breakfast at camp.`, n: `Proposed, not locked: eggs, bacon, toast, and coffee — or repeat the Aaron breakfast sandwich.` },
+        { t: `8:30–9:00 AM`, w: `Dog care, then drive to the east end (about 3 mi).`, n: `Leash, waste bags, and water for every dog.` },
+        { t: `9:00–11:00 AM`, w: `East End Beach walk with the dogs, past Fort Gaines, plus the Audubon Bird Sanctuary trails.`, n: `Exterior views and photos of Fort Gaines only; the fort is closed. The sanctuary is 137 acres with about 3 mi of trails, free, dogs on leash.` },
+        { t: `11:00 AM–12:30 PM`, w: `Lunch out at {{place:islanders}}, {{addr:islanders}}.`, n: `Family-owned, fresh Gulf seafood, shrimp and grits, catch of the day; the front deck is dog-friendly. Tue–Sun 11 AM–9 PM. CALL AHEAD to confirm Jan 1 hours (no phone number could be verified from the restaurant's own listing). Backup: {{place:pirates}}, {{addr:pirates}}, {{path:places.pirates.phone}}; daily 11 AM–9 PM per listings, Jan 1 hours not verified.` },
+        { t: `12:30–1:00 PM`, w: `Groceries for dinner, on the island: {{place:skinners}}, {{addr:skinners}}, {{path:places.skinners.phone}}, and {{place:shipShore}}, {{addr:shipShore}}.`, n: `Skinner's has fresh shrimp and oysters and will steam to order. JG Ship & Shore is the island's small general store: basics, frozen foods, snacks; pricey, limited selection. Jan 1 hours for both are not verified, so call ahead. Full-shop fallback: {{place:greers}}, {{addr:greers}}, {{path:places.greers.phone}} — about 15 mi / 25 min off-island.` },
+        { t: `1:00–4:00 PM`, w: `Beach time with the dogs at {{place:publicBeach}}, {{addr:publicBeach}}.`, n: `Dogs on leash; open 8 AM–6 PM; parking $5/car via ParkMobile (one daily payment covers all beach lots). Do NOT take the dogs to West End Beach (bird nesting habitat; no dogs). Island-wide leash law; clean up after the dogs; no glass, fires, or grills on the sand; no lifeguards.` },
+        { t: `4:00–5:00 PM`, w: `Back to camp; Day 9 prep.`, n: `Fuel both vehicles, tire pressure, hitch, lights, batteries, water, food, and weather; confirm the 6:45 AM departure.` },
+        { t: `5:00–6:30 PM`, w: `Dinner at camp.`, n: `Proposed, not locked: grilled shrimp skewers with foil-packet potatoes and corn, from Skinner's and Ship & Shore.` },
+        { t: `6:30 PM on`, w: `Quiet New Year's Day evening at camp.`, n: `Early night; Day 9 departs at 6:45 AM.` }
       ],
-      meals: { b: `Camp`, l: `Seafood lunch`, d: `Camp or a second seafood meal` },
-      confirm: [`fortFerry`, `dauphinHours`, `laundryHours`]
+      facts: [{
+        h: `New Year's Day closures (verified Dec 3, 2026)`,
+        source: `Operator and Town of Dauphin Island listings, read Dec 3, 2026.`,
+        items: [
+          `Fort Gaines: CLOSED Jan 1. Normally open 9 AM–5 PM daily; closed Thanksgiving, Christmas Eve, Christmas Day, and New Year's Day. 51 Bienville Blvd, (251) 861-6992 (phone from a map listing; the fort's own site shows none). Admission normally $10 adults / $5 children 5–12.`,
+          `Fort Morgan: CLOSED Jan 1. Grounds 8 AM–5 PM, museum 9 AM–4 PM; closed Thanksgiving, Christmas, and January 1. Gulf Shores, (251) 540-5257. Admission normally $8 adults.`,
+          `Mobile Bay Ferry: does NOT run Jan 1 (closed Thanksgiving, Christmas Day, and New Year's Day). Otherwise the winter schedule is every 90 min, Dauphin Island 8:00 AM–5:00 PM, Fort Morgan 8:45 AM–5:45 PM; a car under 22 ft is $15 each way plus $6 per person, good all day.`,
+          `Alabama Aquarium (Estuarium): CLOSED Jan 1 (and New Year's Eve). Normally 9 AM–5 PM.`,
+          `There is no other day for the forts: Day 7 arrives after dark Dec 31 (Fort Gaines closes at 5 PM) and Day 9 departs at 6:45 AM Jan 2. Driving around the bay to Fort Morgan on Jan 1 would be about 2 hours each way to a closed fort, so it is not planned.`,
+          `What IS possible: see Fort Gaines from the outside. East End Beach runs right past the fort walls, and the Audubon Bird Sanctuary next door is open for walking. The fort interior waits for a future trip.`
+        ]
+      }],
+      backups: [`pirates`, `greers`],
+      backupNote: `Backups only: Pirate's Bar & Grill is the lunch backup; Greer's Old Bay Market in Theodore is the full-shop grocery fallback, off-island.`,
+      meals: { b: `Camp (proposed: eggs, bacon, toast + coffee, or Aaron breakfast sandwich)`, l: `Out at Islanders Restaurant & Bar (call ahead for Jan 1 hours; Pirate's Bar & Grill backup)`, d: `Camp (proposed: grilled shrimp skewers + foil-packet potatoes and corn)` },
+      foodNotes: [
+        `PROPOSED — Breakfast, 7:30–8:30 AM at camp: eggs, bacon, toast, and coffee; or repeat the Aaron breakfast sandwich.`,
+        `Lunch, 11:00 AM–12:30 PM: out at Islanders Restaurant & Bar, 1504 Bienville Blvd (family-owned, fresh Gulf seafood, shrimp and grits, catch of the day; dog-friendly front deck). Call ahead to confirm Jan 1 hours. Backup: Pirate's Bar & Grill, 918 Bienville Blvd, (251) 861-2969.`,
+        `PROPOSED — Dinner, 5:00–6:30 PM at camp: grilled shrimp skewers with foil-packet potatoes and corn. Groceries on the island, 12:30–1:00 PM: Skinner's Seafood (fresh shrimp and oysters, will steam to order) and JG Ship & Shore (basics, frozen foods, snacks). Full-shop fallback: Greer's Old Bay Market in Theodore, about 15 mi off-island. Jan 1 hours are not verified; call ahead.`
+      ],
+      confirm: [`d8islanders`, `d8pirates`, `d8groceries`, `d8bakery`, `d8forecast`, `d8beach`, `dauphinHours`]
     },
     {
       n: 9, date: `2027-01-02`, dow: `Sat`, title: `Return from Dauphin Island to Evansville`, short: `Drive home`,
@@ -677,7 +709,7 @@ window.TRIP = {
       notVerified: `Prices, machine counts, and payment methods were not verified. Holiday hours are not confirmed.`
     },
     {
-      id: `planesudz`, type: `Coin laundry`, name: `Plane Sudz Laundromat`, area: `Gulf Shores, AL (across Mobile Bay from Dauphin Island)`, days: [7, 8], near: `dauphin`,
+      id: `planesudz`, type: `Coin laundry`, name: `Plane Sudz Laundromat`, area: `Gulf Shores, AL (across Mobile Bay from Dauphin Island)`, days: [7], near: `dauphin`,
       address: `15849 AL-180 (State Hwy 180 W, Unit C, Ft. Morgan Rd.), Gulf Shores, AL 36542`, phone: `(251) 224-1074`, tel: `+12512241074`, website: `https://laundromatgulfshores.com/`, email: `planesudz@gmail.com`,
       hours: `7:00 AM – 9:00 PM daily`, rating: `4.9 stars (15 reviews)`, ratingNote: `Per Aaron's screenshot and listings, Dec 1, 2026 (one directory showed 4.8 / 13 reviews in 2025).`,
       services: `Self-service / coin laundry, wash & fold, commercial laundry, pickup and delivery (from listings).`,
@@ -688,6 +720,47 @@ window.TRIP = {
   ],
 
   groceryPlaces: ['unitedAmarillo', 'unitedCanyon'],
+
+  // Food page at-a-glance table: [meal, what it is, where, status]. Statuses: Planned | Proposed | Pick on the day | Not planned.
+  mealTable: [
+    { n: 1, rows: [
+      ['Breakfast', 'Windmill doughnuts', 'At Windmill, Evansville', 'Planned'],
+      ['Lunch', 'Picnic lunch', `Love's #458 Strafford`, 'Planned'],
+      ['Dinner', `McDonald's / Godfather's Pizza / Love's Fresh Kitchen`, `Love's #169 Stroud`, 'Planned']] },
+    { n: 2, rows: [
+      ['Breakfast', 'No breakfast, or simple camp breakfast', 'Camp', 'Planned'],
+      ['Lunch', 'Picnic lunch', 'Elk City', 'Planned'],
+      ['Late lunch / early dinner', 'Big Texan Steak Ranch', 'Amarillo', 'Planned'],
+      ['Snacks at camp', 'From United Amarillo groceries', 'Hackberry camp', 'Planned']] },
+    { n: 3, rows: [
+      ['Breakfast', 'Aaron Breakfast Sandwiches (English muffin, 450 cal each)', 'Hackberry camp', 'Planned'],
+      ['Lunch', 'Hot chili + grilled cheese', 'Hackberry camp', 'Planned'],
+      ['Dinner', 'Skillet tacos', 'Hackberry camp', 'Planned']] },
+    { n: 4, rows: [
+      ['Breakfast', 'Coffee, oatmeal or cereal, fruit', 'Hackberry camp', 'Proposed'],
+      ['Lunch', 'Packed turkey sandwiches, fruit, chips, water', 'On the trails (probable spot Mission Mars)', 'Planned'],
+      ['Dinner', 'One-pot sausage pasta', 'MERUS Site 311 camp', 'Proposed']] },
+    { n: 5, rows: [
+      ['Breakfast', 'Oatmeal or cereal + coffee', 'MERUS camp', 'Proposed'],
+      ['Lunch', 'Packed turkey sandwiches, fruit, chips, water', `Love's #269 Wichita Falls`, 'Proposed'],
+      ['Dinner', 'One-pot beef stew + bread', 'Big Pines camp', 'Proposed']] },
+    { n: 6, rows: [
+      ['Breakfast', 'Eggs, bacon, toast + coffee, or Aaron breakfast sandwich', 'Big Pines camp', 'Proposed'],
+      ['Lunch', 'Out in Kilgore (dropdown pick)', 'Kilgore', 'Pick on the day'],
+      ['Dinner', 'Camp burgers + chips', 'Big Pines camp', 'Proposed']] },
+    { n: 7, rows: [
+      ['Breakfast', 'Quick camp breakfast', 'Big Pines camp', 'Planned'],
+      ['Lunch', 'Packed lunch, eaten on the road', 'On the road', 'Planned'],
+      ['Dinner', 'Camp', 'Dauphin Island Campground', 'Planned']] },
+    { n: 8, rows: [
+      ['Breakfast', 'Eggs, bacon, toast + coffee, or Aaron breakfast sandwich', 'Dauphin Island camp', 'Proposed'],
+      ['Lunch', `Islanders Restaurant & Bar (Pirate's backup)`, 'Dauphin Island', 'Planned'],
+      ['Dinner', 'Grilled shrimp skewers + foil-packet potatoes and corn', 'Dauphin Island camp', 'Proposed']] },
+    { n: 9, rows: [
+      ['Breakfast', 'Quick breakfast at camp', 'Camp', 'Not planned'],
+      ['Lunch', 'Packed lunch on the road', 'On the road', 'Not planned'],
+      ['Dinner', 'Home', 'Home', 'Not planned']] }
+  ],
   helpfulNotes: [
     `Ice: Territory Route 66 RV Park office sells ice for $2.50 per bag; its bathrooms, showers, and laundry are inside the office building.`,
     `Propane: Ace Hardware, 900 23rd St, Canyon, TX 79015, (806) 655-7191, on Day 4 (propane refill or exchange, researched Nov 22, 2026; regular hours Mon–Sat 7:30 AM–8 PM, Sun 9 AM–5 PM). Holiday hours around Dec 28 are not verified: call ahead that week. Family B runs a propane heater. MERUS does not offer propane onsite.`,
@@ -717,6 +790,12 @@ window.TRIP = {
     { id: `d6lunch`, text: `Kilgore lunch options on Wed Dec 30: Circle Cafe and McKay's Ranch House close at 2:00 PM, and Country Tavern's hours are not verified (cell service drops out on FM 2767). Check hours on the day.` },
     { id: `laundryHours`, text: `Laundromat holiday hours; prices, machine counts, and payment methods were not verified.` },
     { id: `dauphinHours`, text: `Dauphin Island Campground New Year's Day hours.` },
+    { id: `d8islanders`, text: `Islanders Restaurant & Bar Jan 1 hours (call ahead). No phone number could be verified from the restaurant's own listing, so none is shown.` },
+    { id: `d8pirates`, text: `Pirate's Bar & Grill Jan 1 hours.` },
+    { id: `d8groceries`, text: `Skinner's Seafood and JG Ship & Shore Jan 1 hours. JG Ship & Shore's phone could not be verified from its own site, so none is shown.` },
+    { id: `d8bakery`, text: `Lighthouse Bakery is CLOSED Dec 24–Jan 4 (reopens Jan 5) — no bakery stop.` },
+    { id: `d8forecast`, text: `Jan 1 forecast for the beach plan (check closer to the date; the 16-day forecast reaches Jan 1 around Dec 16).` },
+    { id: `d8beach`, text: `Public Beach hours: the plan says 8 AM–6 PM, but the Town's beach page lists 8 AM–5 PM and the address 1551 Bienville Blvd (Google Maps places the beach at 1501). The 1:00–4:00 PM visit fits either set of hours.` },
     { id: `dauphinArrival`, text: `Dauphin Island Campground New Year's Eve hours, check-in time, and after-hours instructions if delayed. Email sent Dec 3, 2026; no reply yet.` },
     { id: `dauphinSites`, text: `Dauphin Island site numbers, hookups, check-out time, whether the two sites are together, access route for both under-14-ft campers, and whether $162.24 is the full balance.` },
     { id: `fortFerry`, text: `Fort Gaines / Fort Morgan and Mobile Bay Ferry holiday operations (ferry may not run Jan 1; fares conflict).` }
@@ -729,7 +808,7 @@ window.TRIP = {
       `Palo Duro (Days 2–4): 6-foot leash; never left alone in a vehicle or tied up; not allowed in buildings (secondary source citing TPWD). Confirm Lighthouse Trail dog rules.`,
       `Territory RV Park: keep dogs leashed outside the campers and pick up after them.`,
       `Day 6: dogs wait in the tow vehicles at the Oil Museum (do a dog check at about 11:00 AM with same-day re-entry) and at Kilgore lunch spots other than Edgar's, about 45 min in cool weather. Late-December Kilgore highs are normally in the 50s; check the Dec 30 forecast.`,
-      `Dauphin Island: pet rules and beach restrictions to confirm.`,
+      `Dauphin Island (Day 8): island-wide leash law, always. Dogs are allowed on leash at East End Beach, the Public Beach (Middle Beach), and the Audubon Bird Sanctuary, but NOT at West End Beach (bird nesting habitat). Dogs are not allowed inside Fort Morgan's museum or fort interior (moot on Jan 1, closed). Fort Gaines' dog policy for the grounds is not stated; the beach walk is the dog plan, not the fort.`,
       `Carry water for every dog on every drive day; walk dogs at each fuel stop.`
     ]
   },
