@@ -94,7 +94,7 @@
     },
     routes() {
       WL.chrome({ title: 'Routes & Maps', eyebrow: 'Google Maps' });
-      const sel = h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.loopUrl() }, ext), 'Full loop in Google Maps'));
+      const sel = h('div', { class: 'btnrow' }, h('a', Object.assign({ class: 'btn primary', href: WL.loopUrl() }, ext), 'Full loop in Google Maps'), h('a', { class: 'btn', href: 'driving.html' }, 'Driving summary (depart, arrive, stops, gas)'));
       app.append(block('', sel), ...T.days.map(d => {
         const s = WL.dayStats(d), shown0 = WL.dayForDisplay(d);
         return h('section', { class: 'block' }, h('h2', null, `Day ${d.n} · ${d.short}`),
@@ -107,7 +107,56 @@
     },
     fuel() {
       WL.chrome({ title: 'Fuel & Costs', eyebrow: 'Gallons and dollars' });
-      app.append(block('Daily fuel estimate', V.fuelView()), block('Campground costs', V.costView(), h('p', { class: 'small' }, 'Split evenly between Eric and Aaron. Receipt details are on each campground page.')));
+      app.append(h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'driving.html' }, 'Driving summary (depart, arrive, stops, gas)')), block('Daily fuel estimate', V.fuelView()), block('Campground costs', V.costView(), h('p', { class: 'small' }, 'Split evenly between Eric and Aaron. Receipt details are on each campground page.')));
+    },
+    driving() {
+      WL.chrome({ title: 'Driving Summary', eyebrow: 'Depart, arrive, stops, miles, gas' });
+      const price = T.meta.fuelPrice, bMpg = T.meta.mpg;
+      const tenth = v => Math.round(v * 10);
+      const fmt = t => (t / 10).toFixed(1);
+      const cityOf = id => { const m = /,\s*([^,]+),\s*[A-Z]{2}\b/.exec(T.places[id].addr || ''); return m ? m[1] : ''; };
+      const label = id => { const p = T.places[id], c = cityOf(id); return c && !p.name.includes(c) ? `${p.name} (${c})` : p.name; };
+      // One entry per schedule shown: [day, variant day object, Tacoma mpg, primary?]
+      const entries = [];
+      T.days.filter(d => d.kind === 'drive').forEach(d => {
+        if (d.plans) T.meta.tacomaMpgChoices.forEach((mpg, i) => entries.push({ d, shown: WL.dayForDisplay(d, mpg), tMpg: mpg, primary: i === 0 }));
+        else if (d.routePlans) Object.keys(d.routePlans).forEach((id, i) => entries.push({ d, shown: Object.assign({}, d, { routePlans: null }, d.routePlans[id]), tMpg: d.fixedMpg || bMpg, primary: i === 0 }));
+        else if (d.fortPlans) {
+          entries.push({ d, shown: WL.canonical(d), tMpg: d.fixedMpg || bMpg, primary: true });
+          entries.push({ d, shown: Object.assign({}, d, { fortPlans: null }, d.fortPlans.nofort), tMpg: d.fixedMpg || bMpg, primary: false });
+        } else entries.push({ d, shown: d, tMpg: d.fixedMpg || bMpg, primary: true });
+      });
+      const rows = entries.map(e => {
+        const s = e.shown, st = WL.dayStats(s), legs = s.legs.map(id => T.legs[id]);
+        // A stop is any leg that ends with time spent off the road. A "+ picnic" at a non-fuel stop (Day 2's museum) is its own scheduled stop; a picnic at a fuel stop (Day 1) is part of that stop.
+        const stops = legs.reduce((n, l) => n + ((l.stop || 0) + (l.extraStop || 0) > 0 ? 1 + (!l.fuel && /\+\s*picnic/i.test(l.stopNote || '') ? 1 : 0) : 0), 0);
+        const tGal = tenth(st.mi / e.tMpg), bGal = tenth(st.mi / bMpg);
+        const overnight = s.arrive && WL.toMin(s.arrive) < WL.toMin(s.depart);
+        return Object.assign(e, { st, stops, mi: tenth(st.mi), tGal, bGal, overnight,
+          from: label(legs[0].from), to: label(legs[legs.length - 1].to),
+          variant: s.planLabel || '' });
+      });
+      const multi = n => rows.filter(r => r.d.n === n).length > 1;
+      const note = r => r.d.n === 4 ? 'Arrives at the MERUS main gate, where the campers are dropped in the lot. Camp setup at Site 311 is 4:00 PM, after the trails.' : '';
+      const trow = r => h('tr', null,
+        h('td', null, 'Day ' + r.d.n), h('td', null, WL.dateLabel(r.d)),
+        h('td', null, `${r.from} → ${r.to}`, multi(r.d.n) ? h('div', { class: 'small' }, r.variant) : null, note(r) ? h('div', { class: 'small' }, note(r)) : null),
+        h('td', { class: 'n' }, WL.fmtClock(WL.toMin(r.shown.depart))),
+        h('td', { class: 'n' }, WL.arriveText(r.shown), r.overnight ? h('div', { class: 'small' }, '(next day)') : null),
+        h('td', { class: 'n' }, String(r.stops)), h('td', { class: 'n' }, fmt(r.mi)),
+        h('td', { class: 'n' }, fmt(r.tGal)), h('td', { class: 'n' }, fmt(r.bGal)), h('td', { class: 'n' }, fmt(r.tGal + r.bGal)));
+      const prim = rows.filter(r => r.primary);
+      const sum = k => prim.reduce((a, r) => a + r[k], 0);
+      const totalRow = h('tr', null, h('th', { colspan: 5 }, 'Total (Day 5 Plan A, Day 7 Route A, Day 9 With Fort Gaines)'),
+        h('th', { class: 'n' }, String(sum('stops'))), h('th', { class: 'n' }, WL.num(Number(fmt(sum('mi'))))), h('th', { class: 'n' }, fmt(sum('tGal'))), h('th', { class: 'n' }, fmt(sum('bGal'))), h('th', { class: 'n' }, fmt(sum('tGal') + sum('bGal'))));
+      const heads = ['Day', 'Date', 'Route', 'Depart', 'Arrive', 'Stops', 'Distance (miles)', 'Gas Tacoma (gal)', 'Gas Bronco (gal)', 'Gas combined (gal)'];
+      const table = h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, heads.map(x => h('th', null, x)))), h('tbody', null, rows.map(trow)), h('tfoot', null, totalRow)));
+      const d6 = T.days.find(d => d.n === 6), d6st = WL.dayStats(d6), trip = WL.totals(false);
+      app.append(block('Driving days', h('p', { class: 'small' }, 'Only the days the convoy moves to a new destination. Days 3, 6 and 8 are basecamp days and are not listed. Every variant of Days 5, 7 and 9 is shown as its own row.'), table,
+        h('div', { class: 'note' }, h('strong', null, 'How to read this. '),
+          `Stops are the scheduled pull-offs (fuel, food, sightseeing, groceries, museums); the departure point, the final arrival, and drive-bys are not counted. Gas is miles divided by the mpg in effect (Tacoma ${bMpg} mpg through Day 4, ${T.meta.tacomaMpgChoices.join(' or ')} mpg on Day 5 for Plan A or Plan B, ${bMpg} mpg on Days 6, 7 and 9; Bronco ${bMpg} mpg), rounded to 0.1 gal per vehicle; combined is the sum of the two rounded figures, and the total adds the rounded rows shown. `,
+          `The total excludes basecamp-day local driving (Day 6 local loop, ${WL.mi1(d6st.mi)} mi and about ${(d6st.mi / (d6.fixedMpg || bMpg)).toFixed(1)} gal per vehicle; Day 8 island outings are not measured), which is why it is less than the ${WL.mi1(trip.mi)} mi trip total on the home page and Fuel & Costs page.`),
+        h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'routes.html' }, 'Routes & maps'), h('a', { class: 'btn', href: 'fuel.html' }, 'Fuel & costs'))));
     },
     weather() {
       WL.chrome({ title: 'Weather', eyebrow: 'Forecast · then actuals after Jan 2' });
