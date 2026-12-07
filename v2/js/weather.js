@@ -143,6 +143,114 @@
     return wrap;
   };
 
+  /* ---------- weather page: Planning = full v1 page, Trip Mode = actuals only ---------- */
+  const longDate = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
+  const shortDate = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const isNum = Number.isFinite;
+
+  WL.weatherPage = function (focusDay) {
+    const root = h('div'), today = WL.todayStr(), over = today > T.meta.end;
+    const tripDates = T.days.map(d => d.date);
+    const campLoc = day => T.weatherByCamp[day.camp] || T.weatherPicker[0];
+    const st = { loc: null, date: null, touched: false };
+    let seq = 0;
+
+    function applyDefaults(trip) {
+      if (focusDay) { st.loc = campLoc(focusDay); st.date = focusDay.date; return; }
+      const s = WL.todayState();
+      if (trip) { st.loc = campLoc(s.kind === 'after' ? T.days[0] : s.day); st.date = s.kind === 'after' ? T.days[0].date : today; return; }
+      st.loc = T.weatherPicker[0]; st.date = today;
+    }
+
+    // Dates with real forecast data, today through the end of the 16-day window.
+    const forecastDates = f => f.dates.filter(d => d >= today && d <= addDays(today, FORECAST_DAYS - 1) && f.daily[d] && isNum(f.daily[d].high) && (f.hourly[d] || []).length);
+
+    function render() {
+      const trip = WL.mode() === 'trip';
+      if (st.loc === null || (!st.touched && !focusDay)) applyDefaults(trip);
+      const actuals = trip && over;
+      const result = h('div', { 'aria-live': 'polite' });
+      const locSelect = h('select', { id: 'wx-loc', onchange: () => { st.loc = locSelect.value; st.touched = true; refresh(); } },
+        T.weatherPicker.map(k => h('option', { value: k }, T.weatherLocations[k].label)));
+      locSelect.value = st.loc;
+      const dateSelect = h('select', { id: 'wx-date', onchange: () => { if (!dateSelect.value) return; st.date = dateSelect.value; st.touched = true; refresh(); } });
+      const pickers = h('div', { class: 'wx-pick' }, h('label', null, h('span', null, 'Location'), locSelect), h('label', null, h('span', null, trip ? 'Day' : 'Forecast date'), dateSelect));
+      const nodes = [];
+      if (!trip) {
+        const data = window.WEATHER_CURVES, yrs = data && data.locations.palo_duro.years_used;
+        nodes.push(h('h2', null, 'Historical temperature scenarios'),
+          h('p', { class: 'small' }, 'Two fixed 24-hour profiles, midnight to midnight, each with a colder than average, average and warmer than average line. They do not change with the pickers below. ' + (yrs ? `NOAA/NCEI Global Hourly, ${yrs.length} years (${yrs[0]}–${yrs[yrs.length - 1]}), generated ${longDate(data.generated_on)}. Colder and warmer are the 25th and 75th percentiles of annual anomalies. The stations are regional airport proxies and may not capture campsite microclimates. ` : '') + 'All temperatures are °F.'),
+          WL.scenarioCharts(), h('h2', null, 'Live forecast'));
+      }
+      nodes.push(pickers, result);
+      root.replaceChildren(...nodes);
+
+      function msg(text, bad) { return h('div', { class: 'statusline' + (bad ? ' bad' : '') }, text); }
+      function cards(d) {
+        return h('div', { class: 'wx-big two' }, h('div', null, h('span', null, 'Daytime high'), h('strong', null, isNum(d.high) ? Math.round(d.high) + '°F' : '—')), h('div', null, h('span', null, 'Overnight low'), h('strong', null, isNum(d.low) ? Math.round(d.low) + '°F' : '—')));
+      }
+      function chart(entries, color, label, aria) {
+        const svg = document.createElementNS(SVG, 'svg'); svg.setAttribute('class', 'temperature-chart'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', aria);
+        const box = h('div', { class: 'scroll' }, svg); drawChart(svg, entries, color, label); return box;
+      }
+      function fiveDay(f, dates, date) {
+        const i = dates.indexOf(date);
+        return h('div', { class: 'wx-five' }, dates.slice(i, i + 5).map(d => { const x = f.daily[d], w = describe(x.code);
+          return h('article', null, h('h4', null, shortDate(d)), h('span', { class: 'ico', role: 'img', 'aria-label': w[1] }, w[0]), h('small', null, w[1]),
+            h('span', null, 'High ' + (isNum(x.high) ? Math.round(x.high) + '°F' : '—')), h('span', null, 'Low ' + (isNum(x.low) ? Math.round(x.low) + '°F' : '—')), h('small', null, 'Precip ' + (isNum(x.precip) ? x.precip + '%' : '—'))); }));
+      }
+      function travelWeek(f, dates) {
+        const travel = dates.filter(d => d >= T.meta.start && d <= '2027-01-01'), src = travel.length ? travel : dates.slice(-7), avg = [];
+        for (let hr = 0; hr < 24; hr++) {
+          const v = src.map(d => (f.hourly[d].find(p => p.hour === hr) || {}).temperature).filter(isNum);
+          if (v.length) avg.push({ hour: hr, temperature: v.reduce((a, b) => a + b, 0) / v.length });
+        }
+        return [h('h3', null, 'Expected travel-week temperature curve'),
+          h('p', { class: 'small' }, src.length ? `${travel.length ? 'Travel-window forecast' : 'Nearest available seven-day forecast'} · ${src.length} day${src.length === 1 ? '' : 's'} averaged · ${fmtDate(src[0])} through ${fmtDate(src[src.length - 1])}` : 'No hourly forecast dates are available to calculate the average.'),
+          chart(avg, '#a94736', 'Average forecast', 'Average hourly forecast temperature for the travel week')];
+      }
+
+      async function refresh() {
+        const my = ++seq, loc = st.loc, label = T.weatherLocations[loc].label;
+        result.replaceChildren(msg('Loading weather for ' + label + '…'));
+        let f = null, dates;
+        try {
+          if (actuals) dates = tripDates;
+          else { f = await once('fc' + loc, () => forecast(loc)); dates = forecastDates(f); }
+        } catch (e) { if (my === seq) result.replaceChildren(msg('Could not load weather. Check your connection and try again; weather needs signal.', true)); return; }
+        if (my !== seq) return;
+        const ok = dates.includes(st.date);
+        dateSelect.replaceChildren(...(ok ? [] : [h('option', { value: '' }, 'Choose an available day…')]), ...dates.map(d => { const dn = T.days.find(x => x.date === d); return h('option', { value: d }, fmtDate(d) + (d === today ? ' (today)' : '') + (trip && dn ? ' · Day ' + dn.n : '')); }));
+        dateSelect.value = ok ? st.date : '';
+        const title = h('h3', null, label + ' · ' + fmtDate(st.date));
+        if (!ok) {
+          const last = dates[dates.length - 1];
+          result.replaceChildren(title, msg(st.date < today && !actuals ? `${fmtDate(st.date)} has already passed. Choose an available day from the list.` : `Forecast not yet available for ${fmtDate(st.date)}.` + (last ? ` The 16-day forecast currently reaches ${fmtDate(last)}; this date should appear around ${fmtDate(addDays(st.date, -(FORECAST_DAYS - 1)))}. Choose an available day from the list.` : '')));
+          return;
+        }
+        if (actuals) {
+          let r; try { r = await loadDay({ date: st.date, weather: loc }); } catch (e) { r = null; }
+          if (my !== seq) return;
+          if (!r || r.kind !== 'actual') { result.replaceChildren(title, msg('The trip is over, but observed weather for this date is not published yet (historical data usually arrives within a few days). Check back soon.', true)); return; }
+          result.replaceChildren(title, msg('Actual (observed / reanalysis) · Open-Meteo historical weather' + (r.data.stale ? ' · OFFLINE: showing the copy saved ' + new Date(r.data.at).toLocaleString() : '')), cards(r.daily), h('h3', null, 'Hourly temperature'), chart(r.hourly, '#a94736', 'Actual', 'Hourly temperatures for ' + label));
+          return;
+        }
+        const d = f.daily[st.date], updated = f.stale ? 'OFFLINE: showing the copy saved ' + new Date(f.at).toLocaleString() : 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const out = [title, msg(`Open-Meteo forecast · ${updated} · ${dates.length} date${dates.length === 1 ? '' : 's'} available (${fmtDate(dates[0])} through ${fmtDate(dates[dates.length - 1])})`), cards(d)];
+        if (!trip) out.push(h('h3', null, 'Five-day outlook'), fiveDay(f, dates, st.date));
+        out.push(h('h3', null, 'Hourly forecast · ' + fmtDate(st.date)), chart(f.hourly[st.date], '#28647a', 'Hourly forecast', 'Hourly forecast temperatures for ' + label));
+        if (!trip) out.push(...travelWeek(f, dates));
+        out.push(h('p', { class: 'small' }, 'Forecasts are model-based guidance, not observations. All temperatures are °F. Source: ', h('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Open-Meteo'), '.'));
+        result.replaceChildren(...out);
+      }
+      refresh();
+    }
+
+    document.addEventListener('wl-mode', render);
+    render();
+    return root;
+  };
+
   /* ---------- NOAA historical scenario curves (from V1) ---------- */
   WL.scenarioCharts = function () {
     const data = window.WEATHER_CURVES; if (!data) return h('p', { class: 'small' }, 'Historical scenario data unavailable.');

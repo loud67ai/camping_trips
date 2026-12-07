@@ -195,6 +195,19 @@ html[data-mode="trip"] .wx-big strong{font-size:1.9rem}
   details.day-detail>summary .lab{margin-left:0}
 }
 @media print{.topbar,.sitenav,.bottomnav,.btnrow{display:none!important}body{background:#fff}}
+
+/* weather page: pickers, high/low pair, five-day outlook */
+.wx-pick{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0;padding:14px;background:var(--card);border:1px solid var(--line)}
+.wx-pick label{display:grid;gap:5px;font:700 .82rem Arial,sans-serif}
+.wx-pick select{min-height:44px;min-width:min(100%,260px);max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:700 .9rem Arial,sans-serif}
+.wx-big.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wx-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.wx-five article{padding:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);font:700 .76rem Arial,sans-serif}
+.wx-five h4{margin:0 0 6px;font-size:.76rem}
+.wx-five .ico{display:block;font-size:1.8rem;line-height:1.1}
+.wx-five small{display:block;margin:4px 0;color:var(--muted);font:400 12px Arial,sans-serif}
+.wx-five span{display:block}
+@media(max-width:760px){.wx-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* header link back to the trip menu */
 a.pill{display:inline-flex;align-items:center;text-decoration:none}

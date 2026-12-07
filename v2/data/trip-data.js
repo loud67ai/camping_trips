@@ -923,6 +923,10 @@ window.TRIP = {
         { id: `kate-the-great`, name: `Kate The Great`, pick: `avoid`, color: `Black Diamond`, level: `advanced`, mi: null, min: null, why: `Black Diamond (Advanced). Steep inclines, jagged rocks, and tight turns.`, desc: `Black Diamond (Advanced). Steep inclines, jagged rocks, tight turns.`,         consider: `Marked AVOID in the Dec 2, 2026 research.`, access: `Avoid for this outing.`, imgs: [] }
   ],
 
+  // Weather-page pickers: the four overnight stops, and which one each campground (day.camp) maps to.
+  weatherPicker: [`hinton`, `palo_duro`, `tyler`, `dauphin_island`],
+  weatherByCamp: { territory: `hinton`, hackberry: `palo_duro`, merus: `palo_duro`, bigpines: `tyler`, dauphin: `dauphin_island` },
+
   weatherLocations: {
     hinton: { label: `Hinton, Oklahoma`, lat: 35.5369521, lon: -98.3827146 },
     palo_duro: { label: `Palo Duro Canyon, Texas`, lat: 34.9670, lon: -101.6713 },

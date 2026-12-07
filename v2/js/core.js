@@ -286,6 +286,7 @@
       LS.set('wl2-mode', next);
       if (isHome || isTripHome) { location.href = (next === 'trip' ? 'trip.html' : 'index.html') + (params.get('today') ? '?today=' + params.get('today') : ''); return; }
       applyEnv(); label();
+      document.dispatchEvent(new Event('wl-mode'));
     });
     themeBtn.addEventListener('click', () => { LS.set('wl2-theme', WL.theme() === 'dark' ? 'light' : 'dark'); applyEnv(); label(); document.dispatchEvent(new Event('wl-theme')); });
     label();

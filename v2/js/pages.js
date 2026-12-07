@@ -161,7 +161,7 @@
     weather() {
       WL.chrome({ title: 'Weather', eyebrow: 'Forecast · then actuals after Jan 2' });
       const n = dayNum();
-      app.append(block('', WL.weatherWidget(n ? WL.dayOf(n) : (() => { const s = WL.todayState(); return s.kind === 'after' ? T.days[0] : s.day; })())));
+      app.append(block('', WL.weatherPage(n ? WL.dayOf(n) : null)));
     },
     checklists() { WL.chrome({ title: 'Checklists', eyebrow: 'Live from Google Docs' }); app.append(WL.checklists(), h('p', { class: 'small' }, 'Checks are saved on this device only. Ticking an item never edits the Google Doc; Reset clears this device\'s ticks only.')); },
     contacts() {
