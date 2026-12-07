@@ -107,7 +107,7 @@
     },
     fuel() {
       WL.chrome({ title: 'Fuel & Costs', eyebrow: 'Gallons and dollars' });
-      app.append(h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'driving.html' }, 'Driving summary (depart, arrive, stops, gas)')), block('Daily fuel estimate', V.fuelView()), block('Campground costs', V.costView(), h('p', { class: 'small' }, 'Split evenly between Eric and Aaron. Receipt details are on each campground page.')));
+      app.append(h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'driving.html' }, 'Driving summary (depart, arrive, stops, gas)')), block('Daily fuel estimate', V.fuelView()), block('Campground and toll costs', V.costView(), h('p', { class: 'small' }, 'Split evenly between Eric and Aaron. Receipt details are on each campground page. Tolls are Day 1 only, paid by PlatePay (bill by mail).')), block('Trip grand total', V.costSummary()));
     },
     driving() {
       WL.chrome({ title: 'Driving Summary', eyebrow: 'Depart, arrive, stops, miles, gas' });
@@ -241,7 +241,7 @@
       block('Reservations', h('div', { class: 'grid' }, T.campgrounds.map(V.cgCard)), h('p', { class: 'small' }, 'Reservations are confirmed; separately verify site fit, hookup access, late-arrival instructions, and park-road conditions before travel.')),
       h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', onclick: () => document.querySelectorAll('details.day-detail').forEach(x => (x.open = true)) }, 'Expand all days'), h('button', { class: 'btn', type: 'button', onclick: () => document.querySelectorAll('details.day-detail').forEach(x => (x.open = false)) }, 'Collapse all days')),
       ...T.days.map(d => { const det = h('details', { class: 'day-detail', id: 'day-' + d.n }, h('summary', null, h('h2', null, `Day ${d.n}: ${WL.dateLabel(d)}`), h('p', { class: 'sub' }, d.title), h('span', { class: 'lab' }, 'Expand details')), ...V.dayBody(d)); if (d.n === 2 || location.hash === '#day-' + d.n) det.open = true; return det; }),
-      h('section', { class: 'block', id: 'fuel' }, h('h2', null, 'Fuel and Costs'), V.fuelView(), h('h3', null, 'Campground costs'), V.costView()),
+      h('section', { class: 'block', id: 'fuel' }, h('h2', null, 'Fuel and Costs'), V.fuelView(), h('h3', null, 'Campground and toll costs'), V.costView(), h('h3', null, 'Trip grand total'), V.costSummary()),
       h('section', { class: 'block', id: 'campgrounds' }, h('h2', null, 'Campgrounds'), h('p', { class: 'small' }, 'Full arrival guides, receipts, and maps are on each campground page.'), h('div', { class: 'grid' }, T.campgrounds.map(V.cgCard)), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: 'campgrounds.html' }, 'All campground pages'), h('a', { class: 'btn', href: 'trails.html' }, 'MERUS trail guide'))),
       h('section', { class: 'block', id: 'weather' }, h('h2', null, 'Weather'), WL.weatherWidget(T.days[0]), h('h3', null, 'Historical temperature scenarios'), WL.scenarioCharts()),
       h('section', { class: 'block', id: 'helpful' }, h('h2', null, 'Helpful stops & services'), ...V.helpfulStops()),

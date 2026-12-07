@@ -176,6 +176,7 @@
     if (day.facts) [].concat(day.facts).forEach(f => n.push(factsBlock(f)));
     if (day.legs && day.legs.length) { n.push(h('h3', null, 'Leg by leg')); n.push(legsList(day.legs)); }
     else if (day.mapped) n.push(h('p', { class: 'small', html: tok(T.mappedOnly[day.mapped].note) }));
+    if (T.tolls && day.n === T.tolls.day) n.push(tollsBlock());
     if (day.after) n.push(h('div', { class: 'note', html: tok(day.after) }));
     n.push(...mapsBlock(day));
     n.push(links(day));
@@ -184,6 +185,21 @@
     if (day.lateArrival) { n.push(h('h3', null, 'Tyler State Park late arrival')); n.push(h('ul', { class: 'check' }, day.lateArrival.map(x => h('li', null, x)))); }
     if (day.confirm && day.confirm.length) { n.push(h('h3', null, 'Confirm before you go')); n.push(confirmList(day.confirm)); }
     return n;
+  }
+
+  // Tolls: totals are derived from T.tolls so the Day 1 page and the Fuel & Costs page always agree.
+  function tollTotals() {
+    const t = T.tolls, perRig = t.roads.reduce((a, r) => a + r.platePay, 0), pikePerRig = t.roads.reduce((a, r) => a + r.pikePass, 0);
+    return { perRig, both: perRig * t.rigs, pikePerRig };
+  }
+  V.tollTotals = tollTotals;
+
+  function tollsBlock() {
+    const t = T.tolls, s = tollTotals();
+    return h('div', { id: 'tolls' }, h('h3', null, 'Tolls (Oklahoma turnpikes)'),
+      h('ul', { class: 'check' }, t.roads.map(r => h('li', null, `${r.name}, ${r.route}: ${WL.money(r.platePay)} per rig`)),
+        h('li', null, h('strong', null, `Day ${t.day} toll total: ${WL.money(s.perRig)} per rig, ${WL.money(s.both)} both rigs`))),
+      h('p', { class: 'small' }, `Payment: ${t.payment} ${t.rigNote} For reference only, PikePass would be ${WL.money(s.pikePerRig)} per rig; neither rig has one.`));
   }
 
   function fortToggle() {
@@ -233,6 +249,8 @@
   function cgReservationTotal(cg) { return cg.reservations.reduce((a, r) => a + (r.total != null ? r.total : (r.camping || 0) + (r.fee || 0) + (r.entry || 0)), 0); }
   V.cgTotal = cgReservationTotal;
 
+  let fuelCombined = 0;
+
   V.fuelView = function () {
     const wrap = h('div');
     const price = T.meta.fuelPrice;
@@ -269,6 +287,7 @@
         return a;
       }, { mi: 0, drive: 0, el: 0, tGal: 0, tCost: 0, bGal: 0, bCost: 0, combined: 0 });
       tot.mi = WL.r1(tot.mi);
+      fuelCombined = tot.combined;
       const d9 = T.days.find(d => d.n === 9), nf = WL.dayStats(Object.assign({}, d9, { fortPlans: null }, d9.fortPlans.nofort)), nfGal = nf.mi / d9.fixedMpg;
       const nfRow = h('tr', { class: 'alt-row' }, h('td', null, 'Day 9 alternate: without Fort Gaines (not in the total)'), h('td', { class: 'n' }, WL.mi1(nf.mi)), h('td', { class: 'n' }, WL.fmtDur(nf.drive)), h('td', { class: 'n' }, WL.fmtDur(nf.elapsed)),
         h('td', { class: 'n' }, nfGal.toFixed(2)), h('td', { class: 'n' }, WL.money(nfGal * price)), h('td', { class: 'n' }, nfGal.toFixed(2)), h('td', { class: 'n' }, WL.money(nfGal * price)), h('td', { class: 'n' }, WL.money(nfGal * price * 2)));
@@ -334,10 +353,29 @@
   V.costView = function () {
     const rows = T.campgrounds.map(cg => ({ cg, total: cgReservationTotal(cg) }));
     const sum = rows.reduce((a, r) => a + r.total, 0);
-    return h('div', { class: 'scroll' }, h('table', null,
+    const toll = tollTotals();
+    return h('div', null, h('div', { class: 'scroll' }, h('table', null,
       h('thead', null, h('tr', null, ['Campground', 'Eric', 'Aaron', 'Total'].map(x => h('th', null, x)))),
       h('tbody', null, rows.map(r => h('tr', null, h('td', null, h('a', { href: 'campground.html?id=' + r.cg.id }, r.cg.name), h('br'), h('span', { class: 'small' }, r.cg.nights)), h('td', { class: 'n' }, WL.money(r.total / 2)), h('td', { class: 'n' }, WL.money(r.total / 2)), h('td', { class: 'n' }, WL.money(r.total))))),
-      h('tfoot', null, h('tr', null, h('th', null, 'Total confirmed campground costs'), h('th', { class: 'n' }, WL.money(sum / 2)), h('th', { class: 'n' }, WL.money(sum / 2)), h('th', { class: 'n' }, WL.money(sum))))));
+      h('tfoot', null, h('tr', null, h('th', null, 'Total confirmed campground costs'), h('th', { class: 'n' }, WL.money(sum / 2)), h('th', { class: 'n' }, WL.money(sum / 2)), h('th', { class: 'n' }, WL.money(sum)))))),
+      h('h3', null, `Tolls (Day ${T.tolls.day})`),
+      h('div', { class: 'scroll' }, h('table', null,
+        h('thead', null, h('tr', null, ['Item', 'Eric', 'Aaron', 'Total'].map(x => h('th', null, x)))),
+        h('tbody', null, h('tr', null, h('td', null, `Oklahoma turnpikes, PlatePay (${T.tolls.roads.map(r => r.name).join(' + ')})`, h('br'), h('span', { class: 'small' }, `${WL.money(toll.perRig)} per rig · bill by mail, no cash`)), h('td', { class: 'n' }, WL.money(toll.perRig)), h('td', { class: 'n' }, WL.money(toll.perRig)), h('td', { class: 'n' }, WL.money(toll.both)))),
+        h('tfoot', null, h('tr', null, h('th', null, 'Total tolls'), h('th', { class: 'n' }, WL.money(toll.perRig)), h('th', { class: 'n' }, WL.money(toll.perRig)), h('th', { class: 'n' }, WL.money(toll.both)))))));
+  };
+
+  // Trip grand total: fuel + campgrounds + tolls. Fuel follows the Tacoma mpg toggle, so redraw after fuelView does.
+  V.costSummary = function () {
+    const wrap = h('div');
+    const draw = () => {
+      const camp = T.campgrounds.reduce((a, cg) => a + cgReservationTotal(cg), 0), toll = tollTotals().both;
+      wrap.replaceChildren(h('div', { class: 'scroll' }, h('table', null,
+        h('tbody', null, [['Fuel (both vehicles, mapped legs)', fuelCombined], ['Campgrounds (confirmed)', camp], ['Tolls (Day ' + T.tolls.day + ', PlatePay)', toll]].map(r => h('tr', null, h('td', null, r[0]), h('td', { class: 'n' }, WL.money(r[1]))))),
+        h('tfoot', null, h('tr', null, h('th', null, 'Trip grand total'), h('th', { class: 'n' }, WL.money(fuelCombined + camp + toll)))))));
+    };
+    document.addEventListener('wl-mpg', draw); draw();
+    return wrap;
   };
 
   /* ---------- campgrounds ---------- */

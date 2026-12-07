@@ -18,6 +18,19 @@ window.TRIP = {
     sources: `Sources: the repository's trip files (docs/route-option-1.md, docs/trip-inputs.md, the V1 pages and receipts), the Day 1 and Day 2 drive plans and meal planning of Dec 2, 2026, the Dec 3 Day 5 and Day 7 OSRM plans, Tyler State Park's Dec 3 late-arrival email, and Town of Dauphin Island pages verified Dec 3. Verification sources are cited beside each fact.`
   },
 
+  // Day 1 is the only toll day. Planned cost is PlatePay (neither rig has a PikePass); PikePass is reference only.
+  tolls: {
+    day: 1,
+    rigs: 2,
+    axles: 3,
+    roads: [
+      { name: `Will Rogers Turnpike`, route: `I-44, Missouri border to Tulsa, full length`, platePay: 17.50, pikePass: 9.84 },
+      { name: `Turner Turnpike`, route: `I-44, Tulsa to Oklahoma City, full length`, platePay: 17.50, pikePass: 10.80 }
+    ],
+    payment: `PlatePay, bill by mail, no cash. Oklahoma turnpikes are 100% cashless: cameras read the license plate and an invoice is mailed to the registered owner of the truck, payable at platepay.com or by mail. E-ZPass does not work in Oklahoma.`,
+    rigNote: `Each rig is 3 axles (truck plus single-axle teardrop trailer), the Medium class at double the car rate.`
+  },
+
   travelers: [
     { family: `Family A`, people: `Aaron and Lisa`, dogs: `1 large dog`, vehicle: `2025 Toyota Tacoma TRD Off-Road 4x4 Double Cab, 5-ft bed`, camper: `2023 nuCamp T@G Boondock XL (under 14 ft)`, tank: `tankTacoma`, heat: `Electric heater; diesel heater planned for winter` },
     { family: `Family B`, people: `Eric and Victoria`, dogs: `2 German Shepherds`, vehicle: `2023 Ford Bronco Outer Banks with Sasquatch package, V6, 4WD`, camper: `Custom-built T@G-like teardrop (under 14 ft)`, tank: `tankBronco`, heat: `Propane heater` }
